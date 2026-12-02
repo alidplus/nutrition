@@ -1,0 +1,76 @@
+# nutrition-ml v1: food detection + volume (mL) estimation from 1..N photos of a dish.
+version: v1
+seed: 42
+
+classes:
+  foods: [polo, ghormeh, gheymeh, estamboli]
+  food_names_fa: {polo: "پلو", ghormeh: "قورمه", gheymeh: "قیمه", estamboli: "استانبولی"}
+  # 3 colors x 2 plate types. Placeholder names: rename to the real colors/shapes when the dataset arrives.
+  plates: [color1_type1, color1_type2, color2_type1, color2_type2, color3_type1, color3_type2]
+
+paths:
+  # Bulk data lives on the HDD (vfat: no symlinks, 4 GB max file). Code/runs stay on the SSD.
+  data_root: /run/media/ali/STORAGE/nutrition
+  samples_dir: /run/media/ali/STORAGE/nutrition/samples
+  dataset_dir: /run/media/ali/STORAGE/nutrition/v1/raw        # incoming 3000+ labeled photos
+  manifest: /run/media/ali/STORAGE/nutrition/v1/manifest.csv   # one row per photo (see data/dataset.py)
+  yolo_dir: /run/media/ali/STORAGE/nutrition/v1/yolo           # generated YOLO-seg dataset
+  runs_dir: runs                                               # relative to project root (SSD)
+
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+  stratify_by: [food_class, plate_type]   # falls back to food_class, then random, if too few dishes
+
+preprocess:
+  mask_threshold: 127   # masks are JPEG-compressed -> threshold > 127
+  crop_pad: 0.08        # padding around the dish bbox for the square crop
+  img_size: 224         # crop side fed to the volume net
+
+# Stage 1: detection/segmentation of food (4 classes) + plate (6 classes) -> YOLO-seg
+seg:
+  model: yolo11n-seg.pt   # fastest; switch to yolo11s-seg.pt if accuracy needs it
+  imgsz: 640
+  epochs: 100
+  batch: 8                # GTX 1050 4 GB
+  amp: auto              # auto = fp16 only on GPUs with tensor cores (sm_70+); off on the GTX 1050
+  workers: 4
+  cache: false            # "ram" to cache decoded images (HDD is slow)
+  overlap_mask: false     # plate and food masks overlap; keep full plate mask
+  patience: 30
+  polygon_epsilon: 0.002  # contour simplification (fraction of perimeter)
+  min_polygon_area: 0.0005  # drop specks (fraction of image area)
+
+# Stage 2: multi-view volume regressor
+volume:
+  backbone: mobilenetv3_large_100   # fast; alternatives: efficientnet_b0, mobilenetv4_conv_small
+  pretrained: true
+  embed_dim: 256
+  geo_hidden: 64
+  class_embed_dim: 16
+  attn_hidden: 128
+  dropout: 0.2
+  class_dropout: 0.15     # randomly hide food/plate label so the net also works if stage 1 is unsure
+  volume_scale_ml: 250.0  # output = softplus(x) * scale
+  max_views: 4
+  p_single_view: 0.5      # fraction of training samples that use K=1
+
+train:
+  device: cuda
+  amp: auto               # auto = fp16 only on sm_70+; measured on GTX 1050 (sm_61): fp16 is ~2.5x SLOWER and uses MORE VRAM
+  epochs: 60
+  batch_size: 8           # dishes per batch; each has up to max_views photos
+  lr: 3.0e-4
+  backbone_lr_mult: 0.5
+  min_lr_frac: 0.02
+  weight_decay: 0.05
+  warmup_epochs: 2
+  num_workers: 4
+  cache_in_ram: true      # pre-crop every photo once (HDD reads are slow)
+  loss: smooth_l1         # smooth_l1 | l1   (on volume / volume_scale_ml)
+  smooth_l1_beta: 0.05
+  aux_cls_weight: 0.1     # image-only food/plate classification auxiliary heads
+  grad_clip: 2.0
+
+export:
+  opset: 17
