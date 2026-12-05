@@ -1,0 +1,81 @@
+# Research journal
+
+Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 were **back-filled on 2026-12-05** from the working session and from file timestamps; where an exact time or raw value was not saved this is stated. New entries must be appended at the end, with objective, method (commands/scripts, commit), results (numbers + file), interpretation, decisions (-> `decisions.md`), open issues, next steps.
+
+---
+## 2026-12-02 (Wed)
+
+### J-001 Repository and paper study (afternoon; clone dir timestamp 15:46)
+- **Objective:** understand Nutrition5k and what it offers before choosing an approach.
+- **Method:** cloned `google-research-datasets/Nutrition5k` to `~/www/Nutrition5k`; read all files; read the CVPR 2021 paper (arXiv:2103.03375) in full.
+- **Findings:** the repo is a data release only (README, sample images, two ffmpeg frame-extraction scripts, `compute_eval_statistics.py`, no training code or weights); full dataset 181.4 GB on `gs://nutrition5k_dataset/...`, dominated by 20,000 raw 1080p side-angle videos. Paper key numbers are in `literature/nutrition5k_thames2021.md` (e.g. direct 2D calories MAE 26.1%, with depth-volume 16.5%; per-gram model 9.5%; human mass error 41% nutritionists / 53% amateurs).
+- Ali archived-repo note: since the upstream repo is archived by its owner he forked it (`alidplus/Nutrition5k`); `origin` was switched to the fork, Google's repo became `upstream`.
+
+### J-002 What is needed to run the project; data scope (decision to drop video)
+- Question from Ali: what is needed, should the full dataset be downloaded, what is `gsutil`. Answer: the repo has no model code, so our own pipeline is needed; do not download 181 GB; `gsutil` is Google's CLI for Cloud Storage buckets. Ali then decided: **only simple images, no videos** -> download metadata, splits and overhead images only (decisions D-001, D-002).
+- Environment facts gathered: GTX 1050 4 GB, 103 GB free on the SSD.
+
+### J-003 Geo-block on Google Cloud Storage and VPN download
+- First download attempt from Ali's machine failed with `403: not available in your location` (GCS geo-restriction); the bucket was reachable from the assistant's own computer, which allowed sizing the non-video subset: `metadata/`+`dish_ids/` ~2.6 MB; `imagery/realsense_overhead/` 3,490 dishes = 1.45 GB (rgb only) or 3.18 GB (rgb + depth).
+- Ali enabled a VPN; the download then succeeded: **10,481 files, 3.18 GB, zero errors, no videos.** Raw per-file listing was not saved; integrity was re-verified by full image decode (J-005, `datasets/nutrition5k/data/image_integrity.csv`).
+
+### J-004 Storage on the HDD (vfat)
+- Ali offered `/run/media/ali/STORAGE/nutrition` (918 GB free then) for all data, with code/runtime in `~/www`. Checked: read/write OK. The partition is **vfat (FAT32)**: 4 GB max file, no symlinks, no POSIX permissions. Decision D-003: data on the HDD, code/venv/checkpoints on the SSD; do not bind MinIO/Garage to vfat (needs POSIX features); any future service via Docker on the SSD.
+- Data placed in `/run/media/ali/STORAGE/nutrition/nutrition5k/`.
+
+### J-005 Nutrition5k audit (first run)
+- **Method:** `scripts/prepare_manifest.py` (written in the old `Nutrition5k` clone; the clone was deleted later the same day, so the script itself is not preserved) parsed metadata, joined with overhead folders and official splits, decoded every image, computed statistics and a mean baseline, and wrote `processed/{dishes_overhead_all,train_overhead,test_overhead,groundtruth_test_overhead}.csv` + `sanity_report.json` on the HDD. The laptop went offline near the end of the first run; the run was completed after Ali reconnected.
+- **Results:** train 2,754 / test 507 overhead dishes (all cafe1, no leakage); 4 official train ids excluded (3 without overhead folder, 1 with a 0-byte depth file); 228 cafe2 dishes have zero dish-level labels; 288 depth images contain saturated 65535 values; mean baseline on test: calories 168.5 kcal (66.0%), mass 121.9 g (61.4%).
+- **Re-derivation 2026-12-05:** see J-011 / EXP-001.
+
+### J-006 Ali's v1 scope and sample inspection
+- Ali described the real goal: v1 = detect the food and **estimate its volume**; later versions add weight and nutrition. Samples in `/run/media/ali/STORAGE/nutrition/samples/`: 2 triplets (RGB 1152x864 + dish mask + food mask), sample1 oblique and sample2 top-down view of one Ghormeh Sabzi plate.
+- Scope (Ali): 4 Iranian foods (polo/پلو, ghormeh/قورمه, gheymeh/قیمه, estamboli/استانبولی); 6 plate types = 3 colours x 2 types; >3,000 samples with measured volume and food names, from many sides/conditions/angles; at inference a single photo or several photos. **The dataset has not been received yet.** Card: `datasets/v1_samples.md`.
+- Proposed architecture (D-005, D-006): stage 1 segmentation/classification (YOLO11-seg), stage 2 geometry features + multi-view volume regressor with attention pooling; split by dish id.
+
+### J-007 Decision: new repository instead of the Nutrition5k fork
+- Ali asked whether the cloned repo is usable. It contains nothing reusable (no model code; dataset-release history; CC BY 4.0 is a data licence). Decision D-004: **start a new project from scratch**; keep the Nutrition5k data on the HDD for optional pre-training/benchmarks. `~/www/Nutrition5k` and a preview cache were deleted; the HDD data was verified untouched (10,492 files before and after).
+
+### J-008 Environment setup (18:47-19:00)
+- Created `~/www/nutrition-ml` (git, `uv`, Python 3.12). The GPU is Pascal sm_61, and newer PyTorch CUDA 12.8+ wheels drop Pascal, so torch **2.6.0+cu124** (torchvision 0.21.0+cu124) was pinned. Verified with a real CUDA matmul (max error 9.5e-6 vs CPU), an fp16 matmul and a conv, `get_device_capability()` = (6, 1). Environment table: `experiments/EXP-000_environment/`.
+
+### J-009 Scaffold, optimisation and smoke test (19:00-19:22)
+- Built `geometry.py`, `data/dataset.py`, `models/volume_net.py`, `export.py`, `train_seg.py`, `train_volume.py`, `scripts/smoke_test.py` (commit `42af6da`).
+- **Negative/iterative results recorded:**
+  1. First geometry implementation took 25-52 ms/photo (assertion `< 5 ms` failed). Profiling showed connected-component cleanup and pixel moments dominate; rewriting to contour-based features on a <=512 px working copy gave ~1-2 ms (D-011).
+  2. First model forward failed (feature-size mismatch 1376 vs 1056): MobileNetV3's pooled feature is 1280-d (`head_hidden_size`) not `num_features` 960. Fixed.
+  3. First ONNX/latency numbers were erratic because the laptop was heavily loaded (load average 10-19); runs were repeated and medians used.
+  4. **fp16 vs fp32 finding:** on the GTX 1050, fp16 autocast was ~2x slower than fp32 (single run: 679 ms vs 266 ms per 8x4-view step). The single run also showed higher peak memory for fp16 (3,610 vs 2,018 MB) - **this memory part was later shown to be a cudnn.benchmark artefact (J-012)**. `amp: auto` was added so fp16 is used only on sm_70+ GPUs (D-009).
+- **Smoke test passed:** dish_aspect_ratio 0.357 (oblique) vs 0.994 (top-down); fp16 forward/backward finite for K=1 and K=2; ONNX parity max volume diff 1.5e-5 mL; temp ONNX deleted. Also ran a 2-epoch stage-2 training and 1-epoch stage-1 YOLO11n-seg run (convert -> train -> ONNX export) on throwaway copies of the samples in `/tmp` to prove the code path; deleted afterwards (console output only). Raw result of the last smoke run: `experiments/EXP-002_v1_pipeline_smoke/logs/smoke_test_2026-12-02_original_run.json`.
+
+---
+## 2026-12-05 (Sat)
+
+### J-010 Academic framing and restructure (22:47-23:05)
+- Ali: this is an **academic project**; record everything with raw data, real charts and the CSV behind every chart, for a final report read by ML and nutrition experts. Rules saved in `/AGENTS.md`.
+- Restructure: `~/www/nutrition-ml` moved to `~/www/nutrition-ai/ml` (git history kept); `ml/.venv` removed and rebuilt with `uv sync` (same locked versions). After adding `matplotlib` and `openpyxl` to the dependencies the lock file only gained `openpyxl 3.1.5` and `et-xmlfile 2.0.0` (matplotlib was already present via ultralytics). **Verified after the move:** torch 2.6.0+cu124, CUDA available on the GTX 1050, capability (6, 1), 64x64 matmul max error 7.6e-6.
+- The HDD partition was not mounted after the session break (`/run/media/ali` missing); it was mounted with `udisksctl mount -b /dev/sda3` (the standard desktop mount; no data touched).
+- New project root `nutrition-ai/` with `ml/` (code) and `report/` (records).
+
+### J-011 Backfill: Nutrition5k audit (EXP-001) and dataset cards
+- Re-derived every audit table from the processed CSVs and generated 7 figures; **31/31 cross-checks vs the 2026-12-02 `sanity_report.json` matched** (`datasets/nutrition5k/logs/crosscheck_vs_sanity_report.csv`). Re-extracted paper Table 3 from the PDF (checked: macro %MAE means equal the aggregates quoted in the text). Wrote `datasets/nutrition5k.md`, `datasets/v1_samples.md`, `literature/nutrition5k_thames2021.md`, `references.md`.
+- Noted discrepancies: paper Table 1 lists 5,066 dishes while the release has 5,006 ids; paper Table 4 image-only mass error 29.5% vs Table 3 direct 18.8%; our constant-prediction baseline differs from the paper's (different test subset).
+
+### J-012 Backfill: controlled re-measurement of the smoke test (EXP-002)
+- **Method:** `ml/scripts/report/exp002_measure.py all` (335.6 s, sequential blocks, 4 torch/ORT threads), figures by `exp002_figures.py`; commit `42af6da` + uncommitted docs. Laptop load average 1.7-3.7 during the run (Docker Desktop VM and browsers open).
+- **Results:** fp32 276.6 +/- 0.7 ms and 1,476 MiB per 8x4-view step vs fp16 719.8 +/- 2.0 ms and 834 MiB (n=10 each): fp16 is 2.6x slower. **The earlier claim "fp16 uses more VRAM" is retracted**: with `cudnn.benchmark=True` the warm-up peak was 3,611 MiB (fp16) / 2,019 MiB (fp32) from autotuning workspace, but steady state is lower for fp16. CPU ONNX Runtime K=1 13.9 ms vs CPU PyTorch 50.8 ms; GPU fp32 22.6 ms. ONNX parity <= 3.1e-5 mL. Details: `experiments/EXP-002_v1_pipeline_smoke/README.md`.
+- **Open issue:** GPU latency today (22.6 ms) is 2.3x the 2026-12-02 single-run value (9.9 ms), whereas CPU-ORT is 0.55x; cause not identified (CPU governor `performance` vs `powersave` suspected). To resolve: re-run `scripts/bench_latency.py` with controlled governor/load, and on the server hardware.
+
+### J-013 Next steps
+1. Commit and publish the repository (requested by Ali; see journal entry added when done).
+2. When the v1 dataset arrives: dataset audit + card, manifest, dish-grouped split, stage-1 and stage-2 training with baselines (EXP-003...), K=1 vs K>=2 evaluation, per-food and per-plate MAE.
+3. Decide the YOLO11 (AGPL-3.0) licence strategy before any server deployment (D-015).
+4. Open question for Ali: how was the volume measured (method, precision)? It sets the achievable error floor.
+
+## J-014 - 2026-12-05 (Asia/Tehran, ~23:30): single git repository and publication prep
+- Ali asked to publish to the public repo `https://github.com/alidplus/nutrition`. The remote already contained one commit (`b8a6ba8`, MIT `LICENSE`), so it was **integrated, not overwritten** (no force-push).
+- Layout: one repo at `nutrition-ai/`, `ml/` is a plain subfolder; its history (`42af6da`, `fda7a6d`) is preserved by a "move into `ml/`" commit followed by a merge with the remote's initial commit (`--allow-unrelated-histories`). `ml/.git` was removed.
+- **Bug found while consolidating:** `ml/.gitignore` contained `data/`, which silently excluded the *source package* `ml/src/nutrition_ml/data/` (`__init__.py`, `dataset.py`) from the very first commit. Fixed (`/data/`) and the package committed. Lesson: ignore rules for data directories must be anchored.
+- Exclusions (root `.gitignore`): `.venv`, `runs/`, weights (`*.pt *.pth *.onnx ...`), caches, HDD data, any image under `ml/`, `report/private/` and `*_PRIVATE.*` (figures showing Ali's own photos: `geometry_overlay_PRIVATE`, `samples_gallery_PRIVATE`; they remain on the laptop only and are regenerated by the scripts).
+- Pre-push checks: staged files scanned for tokens/keys (none found), no staged file > 1 MB, no raster image outside `report/figures`-style plots, no `<image>` elements embedded in any staged SVG.
+- Re-verified after the move: torch 2.6.0+cu124, CUDA available on the GTX 1050, real GPU matmul executes.

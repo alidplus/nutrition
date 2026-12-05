@@ -1,0 +1,6 @@
+method,calories_mae_kcal,calories_mae_pct,mass_mae_g,mass_mae_pct,fat_mae_g,fat_mae_pct,carb_mae_g,carb_mae_pct,protein_mae_g,protein_mae_pct
+baseline_always_mean,150.8,60.2,124.6,58.5,8.2,67.6,12.5,62.1,10.5,62.1
+2d_portion_independent,24.1,9.5,,,2.3,18.3,2.7,13.9,2.2,12.0
+2d_direct,70.6,26.1,40.4,18.8,5.0,34.2,6.1,31.9,5.5,29.5
+depth_as_4th_channel,47.6,18.8,40.7,18.9,2.27,18.1,4.6,23.8,3.7,20.9
+volume_scalar_end_to_end,41.3,16.5,29.4,13.7,3.0,25.5,4.5,22.0,5.2,31.1

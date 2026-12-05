@@ -1,0 +1,6 @@
+id_list,n_ids,in_overhead,missing_overhead_folder,cafe1,cafe2
+depth_train_ids,2758,2755,3,2758,0
+depth_test_ids,507,507,0,507,0
+rgb_train_ids,4059,2755,1304,4059,0
+rgb_test_ids,709,507,202,709,0
+dish_ids_all,5006,3490,1516,4768,238

@@ -1,0 +1,4 @@
+split,n_evaluated_kcal_gt_0,n_excluded_kcal_eq_0,median_rel_diff,mean_rel_diff,n_rel_diff_gt_25pct,n_abs_diff_gt_50kcal
+train,2753,1,0.03866,0.07778,148,147
+test,506,1,0.04316,0.06883,16,29
+all_overhead,3260,230,0.03929,0.07637,164,176

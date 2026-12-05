@@ -1,0 +1,254 @@
+{
+  "geometry": {
+    "sample1": {
+      "image_hw": [
+        864,
+        1152
+      ],
+      "dish_box_xywh": [
+        47,
+        299,
+        1071,
+        382
+      ],
+      "features": {
+        "food_area_ratio": 0.4116,
+        "dish_aspect_ratio": 0.3571,
+        "food_width_ratio": 0.5861,
+        "food_height_ratio": 0.7118,
+        "food_fill_ratio": 0.7851,
+        "food_cx_offset": 0.0066,
+        "food_cy_offset": 0.0127,
+        "dish_solidity": 0.9976,
+        "dish_extent": 0.7957,
+        "food_solidity": 0.9476,
+        "dish_ellipse_ratio": 0.356,
+        "food_top_offset": 0.1294,
+        "food_bottom_offset": 0.1588,
+        "dish_image_frac": 0.3275
+      },
+      "ms_features": 0.98,
+      "ms_features_plus_5ch_crop": 2.31
+    },
+    "sample2": {
+      "image_hw": [
+        864,
+        1152
+      ],
+      "dish_box_xywh": [
+        392,
+        225,
+        398,
+        396
+      ],
+      "features": {
+        "food_area_ratio": 0.3805,
+        "dish_aspect_ratio": 0.9944,
+        "food_width_ratio": 0.6158,
+        "food_height_ratio": 0.642,
+        "food_fill_ratio": 0.7606,
+        "food_cx_offset": -0.0018,
+        "food_cy_offset": 0.0037,
+        "dish_solidity": 1.0,
+        "dish_extent": 0.7904,
+        "food_solidity": 1.0,
+        "dish_ellipse_ratio": 0.9966,
+        "food_top_offset": 0.1761,
+        "food_bottom_offset": 0.1818,
+        "dish_image_frac": 0.1252
+      },
+      "ms_features": 0.83,
+      "ms_features_plus_5ch_crop": 2.12
+    }
+  },
+  "yolo_labels": {
+    "sample1": [
+      {
+        "class": "food_ghormeh",
+        "points": 41
+      },
+      {
+        "class": "plate_color1_type1",
+        "points": 23
+      }
+    ],
+    "sample2": [
+      {
+        "class": "food_ghormeh",
+        "points": 28
+      },
+      {
+        "class": "plate_color1_type1",
+        "points": 29
+      }
+    ]
+  },
+  "split_check": {
+    "dishes": {
+      "test": 45,
+      "train": 210,
+      "val": 45
+    },
+    "leaked_dishes": 0
+  },
+  "gpu_forward_backward": {
+    "K=1": {
+      "loss": 0.7201,
+      "grad_norm": 5.841,
+      "finite": true,
+      "pred_ml": [
+        198.0,
+        188.3
+      ],
+      "attn": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_mem_mb": 119.9
+    },
+    "K=2": {
+      "loss": 0.6082,
+      "grad_norm": 6.127,
+      "finite": true,
+      "pred_ml": [
+        222.7,
+        216.9
+      ],
+      "attn": [
+        [
+          0.514,
+          0.486,
+          0.0,
+          0.0
+        ],
+        [
+          0.503,
+          0.497,
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_mem_mb": 190.2
+    },
+    "train_step_B8xV4_fp16": {
+      "ms": 687.8,
+      "peak_mem_mb": 3611.4
+    },
+    "train_step_B8xV4_fp32": {
+      "ms": 354.9,
+      "peak_mem_mb": 2018.9
+    }
+  },
+  "onnx": {
+    "size_mb": 17.83,
+    "parity": [
+      {
+        "batch": 1,
+        "views": 1,
+        "max_abs_diff": {
+          "volume_ml": 0.0,
+          "view_attn": 0.0,
+          "food_logits": 6.05359673500061e-09,
+          "plate_logits": 5.587935447692871e-09
+        },
+        "volume_rel_diff": 0.0,
+        "volume_torch": [
+          182.7279052734375
+        ],
+        "volume_onnx": [
+          182.7279052734375
+        ]
+      },
+      {
+        "batch": 1,
+        "views": 2,
+        "max_abs_diff": {
+          "volume_ml": 0.0,
+          "view_attn": 0.0,
+          "food_logits": 1.1175870895385742e-08,
+          "plate_logits": 1.4901161193847656e-08
+        },
+        "volume_rel_diff": 0.0,
+        "volume_torch": [
+          201.58236694335938
+        ],
+        "volume_onnx": [
+          201.58236694335938
+        ]
+      },
+      {
+        "batch": 2,
+        "views": 3,
+        "max_abs_diff": {
+          "volume_ml": 1.52587890625e-05,
+          "view_attn": 2.9802322387695312e-08,
+          "food_logits": 7.450580596923828e-09,
+          "plate_logits": 1.1175870895385742e-08
+        },
+        "volume_rel_diff": 8.23315602360708e-08,
+        "volume_torch": [
+          180.40367126464844,
+          185.3334197998047
+        ],
+        "volume_onnx": [
+          180.40365600585938,
+          185.3334197998047
+        ]
+      }
+    ],
+    "real_parity": {
+      "K1": {
+        "torch_ml": 180.6147,
+        "onnx_ml": 180.6147,
+        "abs_diff": 0.0
+      },
+      "K2": {
+        "torch_ml": 181.4524,
+        "onnx_ml": 181.4524,
+        "abs_diff": 0.0
+      }
+    },
+    "temp_removed": true
+  },
+  "train_step": {
+    "train_step_B8xV4_fp16": {
+      "ms": 687.8,
+      "peak_mem_mb": 3611.4
+    },
+    "train_step_B8xV4_fp32": {
+      "ms": 354.9,
+      "peak_mem_mb": 2018.9
+    }
+  },
+  "latency_ms": {
+    "gpu_fp32_K1": 9.91,
+    "gpu_fp16_K1": 11.24,
+    "gpu_fp32_K2": 9.95,
+    "gpu_fp16_K2": 15.86,
+    "cpu_torch_K1": 22.16,
+    "cpu_torch_K2": 36.63,
+    "cpu_onnxruntime_K1": 25.22,
+    "cpu_onnxruntime_K2": 31.8
+  },
+  "env": {
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "capability": [
+      6,
+      1
+    ],
+    "onnxruntime": "1.32.0",
+    "cpu_threads": 4
+  }
+}

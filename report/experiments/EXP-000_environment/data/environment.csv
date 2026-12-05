@@ -1,0 +1,47 @@
+category,item,value,source
+gpu,name,NVIDIA GeForce GTX 1050,nvidia-smi
+gpu,driver_version,580.178.04,nvidia-smi
+gpu,memory_total,4096 MiB,nvidia-smi
+gpu,compute_capability,6.1,nvidia-smi (Pascal = sm_61)
+gpu,max_sm_clock,1911 MHz,nvidia-smi
+gpu,nvidia_smi_cuda_version,CUDA Version: 13.0,nvidia-smi (max CUDA supported by driver)
+gpu,other_gpu,"VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Picasso/Raven 2 [Radeon Vega Series / Radeon Vega Mobile Series] (rev c1)",lspci (AMD iGPU drives the desktop)
+cpu,model,AMD Ryzen 7 3700U with Radeon Vega Mobile Gfx,lscpu
+cpu,logical_cpus,8,lscpu
+cpu,threads_per_core,2,lscpu
+cpu,max_mhz,2300.0000,lscpu
+cpu,governor,powersave,sysfs
+memory,ram_total_gib,28.8,/proc/meminfo
+memory,swap_total_gib,8.0,/proc/meminfo
+system,loadavg_at_record_time,1.43 1.40 0.96 2/1270 13244,/proc/loadavg
+system,model,VivoBook_ASUSLaptop X570DD_M570DD,dmi
+storage,ssd_root_fs,ext4 233.2G 95.4G,"findmnt (code, venv, runs)"
+storage,hdd_data_fs,vfat 931.5G 913.8G,"findmnt (datasets; vfat: 4 GB/file max, no symlinks)"
+os,distribution,Ubuntu 26.04.1 LTS,lsb_release
+os,kernel,7.0.0-44-generic,platform
+python,version,3.12.16,interpreter in ml/.venv
+python,uv,uv 0.13.7 (x86_64-unknown-linux-gnu),uv
+cuda,torch_cuda_runtime,12.4,torch.version.cuda
+cuda,cudnn,90100,torch.backends.cudnn.version()
+cuda,torch_arch_list,sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90,torch.cuda.get_arch_list() (Pascal runs sm_60 kernels)
+cuda,device_capability_torch,"(6, 1)",torch
+cuda,cuda_available,True,torch
+docker,version,"Docker version 29.9.3, build 5457199",docker (only used for future supporting services)
+library,torch,2.6.0+cu124,importlib.metadata
+library,torchvision,0.21.0+cu124,importlib.metadata
+library,timm,1.0.31,importlib.metadata
+library,ultralytics,8.4.225,importlib.metadata
+library,opencv-python-headless,5.1.0.95,importlib.metadata
+library,numpy,2.2.6,importlib.metadata
+library,pandas,3.1.2,importlib.metadata
+library,scikit-learn,1.9.1,importlib.metadata
+library,albumentations,2.0.8,importlib.metadata
+library,onnx,1.23.2,importlib.metadata
+library,onnxruntime,1.32.0,importlib.metadata
+library,pillow,13.0.0,importlib.metadata
+library,pyyaml,6.0.4,importlib.metadata
+library,tqdm,4.70.1,importlib.metadata
+library,matplotlib,3.11.2,importlib.metadata
+library,openpyxl,3.1.5,importlib.metadata
+project,ml_git_commit,42af6da+uncommitted-changes,git (ml/)
+project,recorded_at,2026-12-05 23:02:57 +0330 (Asia/Tehran),clock

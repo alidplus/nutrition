@@ -1,0 +1,8 @@
+metric,value
+n_depth_images_decoded,3489
+nonzero_ratio_mean,0.8312291373707248
+nonzero_ratio_median,0.8471614583333333
+nonzero_ratio_min,0.537841796875
+nonzero_ratio_max,0.92390625
+n_images_with_65535_saturation,288
+depth_mean_nonzero_raw_median (units 1e-4 m),3706.2458283119445

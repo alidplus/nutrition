@@ -1,0 +1,775 @@
+{
+  "data_dir": "/run/media/ali/STORAGE/nutrition/nutrition5k",
+  "pil": true,
+  "numpy": false,
+  "cafe1": {
+    "path": "/run/media/ali/STORAGE/nutrition/nutrition5k/metadata/dish_metadata_cafe1.csv",
+    "rows": 4768,
+    "malformed_rows": [],
+    "has_header": false,
+    "ncols_distribution": null
+  },
+  "cafe2": {
+    "path": "/run/media/ali/STORAGE/nutrition/nutrition5k/metadata/dish_metadata_cafe2.csv",
+    "rows": 238,
+    "malformed_rows": [],
+    "has_header": false,
+    "ncols_distribution": null
+  },
+  "metadata": {
+    "cafe1": 4768,
+    "cafe2": 238,
+    "union": 5006,
+    "cafe1_cafe2_overlap": 0,
+    "num_ingrs_hist": {
+      "1": 1816,
+      "2": 341,
+      "3": 815,
+      "4": 265,
+      "5": 180,
+      "6": 95,
+      "7": 93,
+      "8": 98,
+      "9": 147,
+      "10": 147,
+      "11": 108,
+      "12": 108,
+      "13": 94,
+      "14": 89,
+      "15": 71,
+      "16": 80,
+      "17": 76,
+      "18": 78,
+      "19": 72,
+      "20": 47,
+      "21": 46,
+      "22": 27,
+      "23": 31,
+      "24": 17,
+      "25": 16,
+      "26": 16,
+      "27": 8,
+      "28": 9,
+      "29": 7,
+      "30": 3,
+      "31": 1,
+      "32": 3,
+      "34": 2
+    },
+    "ingredient_tuple_stride": 7,
+    "note": "no header row; 6 dish fields (dish_id,total_calories,total_mass,total_fat,total_carb,total_protein) then 7-field tuples"
+  },
+  "ingredients": {
+    "metadata_rows": 555,
+    "unique_ids": 555,
+    "distinct_ids_used_in_dishes": 256,
+    "used_ids_missing_from_ingredients_metadata": {},
+    "ingredient_name_mismatches_vs_metadata": 79,
+    "metadata_ids_never_used": 299
+  },
+  "splits": {
+    "dish_ids_all": 5006,
+    "dish_ids_all_unique": 5006,
+    "split_sizes": {
+      "depth_train_ids": 2758,
+      "depth_test_ids": 507,
+      "rgb_train_ids": 4059,
+      "rgb_test_ids": 709
+    },
+    "split_unique_sizes": {
+      "depth_train_ids": 2758,
+      "depth_test_ids": 507,
+      "rgb_train_ids": 4059,
+      "rgb_test_ids": 709
+    },
+    "leakage": {
+      "depth_train_and_depth_test": 0,
+      "rgb_train_and_rgb_test": 0,
+      "depth_train_and_rgb_test": 0,
+      "depth_test_and_rgb_train": 0
+    },
+    "depth_ids_subset_of_rgb_ids": {
+      "train": true,
+      "test": true
+    },
+    "depth_ids_not_in_rgb_split": {
+      "train": 0,
+      "test": 0
+    },
+    "per_split": {
+      "depth_train_ids": {
+        "missing_metadata": 0,
+        "missing_overhead_folder": 3,
+        "in_overhead": 2755,
+        "cafe1": 2758,
+        "cafe2": 0,
+        "cafe1_in_overhead": 2755,
+        "cafe2_in_overhead": 0
+      },
+      "depth_test_ids": {
+        "missing_metadata": 0,
+        "missing_overhead_folder": 0,
+        "in_overhead": 507,
+        "cafe1": 507,
+        "cafe2": 0,
+        "cafe1_in_overhead": 507,
+        "cafe2_in_overhead": 0
+      },
+      "rgb_train_ids": {
+        "missing_metadata": 0,
+        "missing_overhead_folder": 1304,
+        "in_overhead": 2755,
+        "cafe1": 4059,
+        "cafe2": 0,
+        "cafe1_in_overhead": 2755,
+        "cafe2_in_overhead": 0
+      },
+      "rgb_test_ids": {
+        "missing_metadata": 0,
+        "missing_overhead_folder": 202,
+        "in_overhead": 507,
+        "cafe1": 709,
+        "cafe2": 0,
+        "cafe1_in_overhead": 507,
+        "cafe2_in_overhead": 0
+      }
+    },
+    "overhead": {
+      "folders": 3490,
+      "with_metadata": 3490,
+      "without_metadata": [],
+      "cafe1": 3262,
+      "cafe2": 228,
+      "not_in_depth_train_or_test": 228,
+      "not_in_depth_train_or_test_ids_sample": [
+        "dish_1571931457",
+        "dish_1571931482",
+        "dish_1571931594",
+        "dish_1571931648",
+        "dish_1571931678",
+        "dish_1571931763",
+        "dish_1571931782",
+        "dish_1571932341",
+        "dish_1571932375",
+        "dish_1571932398"
+      ],
+      "not_in_depth_but_in_rgb_split": 0,
+      "not_in_any_split": 228,
+      "in_depth_train": 2755,
+      "in_depth_test": 507,
+      "in_rgb_train": 2755,
+      "in_rgb_test": 507
+    },
+    "metadata_dishes_without_overhead": 1516,
+    "metadata_dishes_not_in_dish_ids_all": 0,
+    "dish_ids_all_without_metadata": 0,
+    "metadata_dishes_in_no_split": 238
+  },
+  "images": {
+    "checked": 10470,
+    "per_file": {
+      "rgb.png": {
+        "present": 3490,
+        "ok_decode": 3490,
+        "zero_byte": 0,
+        "bad": 0,
+        "size_hist": {
+          "640x480": 3490
+        },
+        "mode_hist": {
+          "RGB": 3490
+        },
+        "bytes": {
+          "count": 3490,
+          "min": 213211,
+          "p5": 278361.0,
+          "median": 404962.5,
+          "mean": 416660.3458452722,
+          "std": 100751.48777916982,
+          "p95": 631280.0,
+          "max": 778139
+        }
+      },
+      "depth_raw.png": {
+        "present": 3490,
+        "ok_decode": 3489,
+        "zero_byte": 1,
+        "bad": 1,
+        "size_hist": {
+          "640x480": 3489
+        },
+        "mode_hist": {
+          "I;16": 3489
+        },
+        "bytes": {
+          "count": 3490,
+          "min": 0,
+          "p5": 173103.15,
+          "median": 195378.0,
+          "mean": 194248.90687679083,
+          "std": 11996.416445184166,
+          "p95": 210005.1,
+          "max": 220016
+        }
+      },
+      "depth_color.png": {
+        "present": 3490,
+        "ok_decode": 3490,
+        "zero_byte": 0,
+        "bad": 0,
+        "size_hist": {
+          "640x480": 3490
+        },
+        "mode_hist": {
+          "RGB": 3490
+        },
+        "bytes": {
+          "count": 3490,
+          "min": 128124,
+          "p5": 259818.95,
+          "median": 303417.0,
+          "mean": 299944.1945558739,
+          "std": 19290.050418035273,
+          "p95": 323401.35,
+          "max": 337175
+        }
+      }
+    },
+    "problems": [
+      {
+        "dish_id": "dish_1564159636",
+        "file": "depth_raw.png",
+        "error": "zero bytes"
+      }
+    ],
+    "depth_raw": {
+      "dtype_hist": {
+        "uint16": 3489
+      },
+      "nonzero_ratio": {
+        "count": 3489,
+        "min": 0.537841796875,
+        "p5": 0.6945455729166667,
+        "median": 0.8471614583333333,
+        "mean": 0.8312291373707246,
+        "std": 0.05856695978666338,
+        "p95": 0.8898268229166666,
+        "max": 0.92390625
+      },
+      "all_zero_images": [],
+      "low_nonzero_lt_0.5": [],
+      "depth_max": {
+        "count": 3489,
+        "min": 430,
+        "p5": 4231.0,
+        "median": 11377.0,
+        "mean": 20693.94267698481,
+        "std": 19348.658577340357,
+        "p95": 65535.0,
+        "max": 65535
+      },
+      "depth_min_nonzero": {
+        "count": 3489,
+        "min": 323,
+        "p5": 2586.0,
+        "median": 3035.0,
+        "mean": 2998.6663800515907,
+        "std": 259.12070469294326,
+        "p95": 3365.0,
+        "max": 3517
+      },
+      "depth_mean_nonzero": {
+        "count": 3489,
+        "min": 374.29148862772155,
+        "p5": 3566.849970488979,
+        "median": 3706.2458283119445,
+        "mean": 3761.691046787669,
+        "std": 220.8296058625245,
+        "p95": 4082.5022489261596,
+        "max": 5067.677571453205
+      }
+    },
+    "rgb_depth_size_mismatch": 0
+  },
+  "manifests": {
+    "dishes_overhead_all": 3490,
+    "train_overhead": 2754,
+    "test_overhead": 507,
+    "unassigned_overhead": 229
+  },
+  "nutrition": {
+    "all_metadata": {
+      "n": 5006,
+      "zero_calories": 240,
+      "negative_calories": 0,
+      "zero_mass": 0,
+      "negative_mass": 0,
+      "zero_fat": 271,
+      "negative_fat": 0,
+      "zero_carb": 306,
+      "negative_carb": 0,
+      "zero_protein": 240,
+      "negative_protein": 0,
+      "zero_ingrs": 0,
+      "atwater": {
+        "evaluated_rel": 4766,
+        "median_rel_diff": 0.04949748801419719,
+        "mean_rel_diff": 0.08572868282815026,
+        "gt_25pct": 254,
+        "gt_50kcal": 230,
+        "gt_25pct_or_50kcal": 327,
+        "sample_ids": [
+          "dish_1558549773",
+          "dish_1566417516",
+          "dish_1558637393",
+          "dish_1559239151",
+          "dish_1558721757",
+          "dish_1551227216",
+          "dish_1558720236",
+          "dish_1562873028",
+          "dish_1558724959",
+          "dish_1567628157"
+        ]
+      },
+      "macro_mass_gt_total_mass": 6,
+      "ingr_grams_sum_vs_mass_gt_1g": 268,
+      "ingr_cal_sum_vs_total_gt_1kcal": 238,
+      "extreme_outliers_gt_mean+4std": {
+        "calories": [
+          "dish_1551389458",
+          "dish_1551389551",
+          "dish_1551389588",
+          "dish_1551567508",
+          "dish_1551567573",
+          "dish_1551567604",
+          "dish_1560974769"
+        ],
+        "mass": [
+          "dish_1551138237",
+          "dish_1551232973",
+          "dish_1551381990",
+          "dish_1551389458",
+          "dish_1551567508",
+          "dish_1560974769"
+        ],
+        "fat": [
+          "dish_1551567508",
+          "dish_1551567573",
+          "dish_1551567604"
+        ],
+        "carb": [
+          "dish_1551382149",
+          "dish_1551382179",
+          "dish_1551389458",
+          "dish_1551389551",
+          "dish_1551389588",
+          "dish_1551567508",
+          "dish_1551567573",
+          "dish_1551567604",
+          "dish_1560974769"
+        ],
+        "protein": [
+          "dish_1551389551",
+          "dish_1551389588",
+          "dish_1563304881",
+          "dish_1563304925",
+          "dish_1563304958",
+          "dish_1563305005",
+          "dish_1563305047",
+          "dish_1563305083",
+          "dish_1563309315",
+          "dish_1563309353"
+        ]
+      }
+    },
+    "overhead_all": {
+      "n": 3490,
+      "zero_calories": 230,
+      "negative_calories": 0,
+      "zero_mass": 0,
+      "negative_mass": 0,
+      "zero_fat": 241,
+      "negative_fat": 0,
+      "zero_carb": 241,
+      "negative_carb": 0,
+      "zero_protein": 230,
+      "negative_protein": 0,
+      "zero_ingrs": 0,
+      "atwater": {
+        "evaluated_rel": 3260,
+        "median_rel_diff": 0.039292857615118096,
+        "mean_rel_diff": 0.07637168500090347,
+        "gt_25pct": 164,
+        "gt_50kcal": 176,
+        "gt_25pct_or_50kcal": 225,
+        "sample_ids": [
+          "dish_1557861605",
+          "dish_1557861837",
+          "dish_1557862829",
+          "dish_1558372948",
+          "dish_1558373159",
+          "dish_1558375667",
+          "dish_1558375886",
+          "dish_1558379712",
+          "dish_1558379876",
+          "dish_1558381943"
+        ]
+      },
+      "macro_mass_gt_total_mass": 0,
+      "ingr_grams_sum_vs_mass_gt_1g": 6,
+      "ingr_cal_sum_vs_total_gt_1kcal": 228,
+      "extreme_outliers_gt_mean+4std": {
+        "calories": [
+          "dish_1558379876",
+          "dish_1560974769",
+          "dish_1562603895",
+          "dish_1563305083",
+          "dish_1563476577",
+          "dish_1564170010",
+          "dish_1565033265",
+          "dish_1568401090"
+        ],
+        "mass": [
+          "dish_1560974769",
+          "dish_1561739760",
+          "dish_1561739805",
+          "dish_1563305083",
+          "dish_1563476577",
+          "dish_1563984296",
+          "dish_1564590288",
+          "dish_1564590352",
+          "dish_1564675240",
+          "dish_1566920365"
+        ],
+        "fat": [
+          "dish_1558373159",
+          "dish_1558373492",
+          "dish_1558375886",
+          "dish_1558379876",
+          "dish_1558637423",
+          "dish_1558719994",
+          "dish_1558720236",
+          "dish_1558721757",
+          "dish_1558721827",
+          "dish_1558725286"
+        ],
+        "carb": [
+          "dish_1560974769"
+        ],
+        "protein": [
+          "dish_1563304881",
+          "dish_1563304925",
+          "dish_1563304958",
+          "dish_1563305005",
+          "dish_1563305047",
+          "dish_1563305083",
+          "dish_1563996308",
+          "dish_1564082212",
+          "dish_1564082323",
+          "dish_1564082462"
+        ]
+      }
+    },
+    "train_overhead": {
+      "n": 2754,
+      "zero_calories": 1,
+      "negative_calories": 0,
+      "zero_mass": 0,
+      "negative_mass": 0,
+      "zero_fat": 11,
+      "negative_fat": 0,
+      "zero_carb": 9,
+      "negative_carb": 0,
+      "zero_protein": 1,
+      "negative_protein": 0,
+      "zero_ingrs": 0,
+      "atwater": {
+        "evaluated_rel": 2753,
+        "median_rel_diff": 0.03866330067367649,
+        "mean_rel_diff": 0.07778204374029722,
+        "gt_25pct": 148,
+        "gt_50kcal": 147,
+        "gt_25pct_or_50kcal": 190,
+        "sample_ids": [
+          "dish_1557861605",
+          "dish_1557861837",
+          "dish_1557862829",
+          "dish_1558379712",
+          "dish_1558379876",
+          "dish_1558381943",
+          "dish_1558458438",
+          "dish_1558459602",
+          "dish_1558460205",
+          "dish_1558462036"
+        ]
+      },
+      "macro_mass_gt_total_mass": 0,
+      "ingr_grams_sum_vs_mass_gt_1g": 5,
+      "ingr_cal_sum_vs_total_gt_1kcal": 0,
+      "extreme_outliers_gt_mean+4std": {
+        "calories": [
+          "dish_1558379876",
+          "dish_1560974769",
+          "dish_1562603895",
+          "dish_1563305083",
+          "dish_1563476577",
+          "dish_1564170010",
+          "dish_1565033265",
+          "dish_1568401090"
+        ],
+        "mass": [
+          "dish_1560974769",
+          "dish_1561739760",
+          "dish_1561739805",
+          "dish_1563305083",
+          "dish_1564590352",
+          "dish_1564675240"
+        ],
+        "fat": [
+          "dish_1558373492",
+          "dish_1558379876",
+          "dish_1558637423",
+          "dish_1558721827",
+          "dish_1560356627",
+          "dish_1560357297",
+          "dish_1562180157",
+          "dish_1562603867",
+          "dish_1562603895",
+          "dish_1565033265"
+        ],
+        "carb": [
+          "dish_1560974769"
+        ],
+        "protein": [
+          "dish_1563304881",
+          "dish_1563304925",
+          "dish_1563304958",
+          "dish_1563305005",
+          "dish_1563305047",
+          "dish_1563305083",
+          "dish_1564082212",
+          "dish_1564082323",
+          "dish_1564082462",
+          "dish_1564170010"
+        ]
+      }
+    },
+    "test_overhead": {
+      "n": 507,
+      "zero_calories": 1,
+      "negative_calories": 0,
+      "zero_mass": 0,
+      "negative_mass": 0,
+      "zero_fat": 2,
+      "negative_fat": 0,
+      "zero_carb": 4,
+      "negative_carb": 0,
+      "zero_protein": 1,
+      "negative_protein": 0,
+      "zero_ingrs": 0,
+      "atwater": {
+        "evaluated_rel": 506,
+        "median_rel_diff": 0.043156028588375125,
+        "mean_rel_diff": 0.06883129529412013,
+        "gt_25pct": 16,
+        "gt_50kcal": 29,
+        "gt_25pct_or_50kcal": 35,
+        "sample_ids": [
+          "dish_1558372948",
+          "dish_1558373159",
+          "dish_1558375667",
+          "dish_1558375886",
+          "dish_1558461431",
+          "dish_1558546434",
+          "dish_1558549413",
+          "dish_1558549773",
+          "dish_1558549806",
+          "dish_1558630207"
+        ]
+      },
+      "macro_mass_gt_total_mass": 0,
+      "ingr_grams_sum_vs_mass_gt_1g": 1,
+      "ingr_cal_sum_vs_total_gt_1kcal": 0,
+      "extreme_outliers_gt_mean+4std": {
+        "calories": [],
+        "mass": [
+          "dish_1563984296",
+          "dish_1566316757",
+          "dish_1566920365"
+        ],
+        "fat": [
+          "dish_1558373159",
+          "dish_1558375886"
+        ],
+        "carb": [],
+        "protein": []
+      }
+    },
+    "overhead_zero_calorie_by_cafe": {
+      "1": 2,
+      "2": 228
+    }
+  },
+  "summary_stats": {
+    "train_overhead": {
+      "calories": {
+        "count": 2754,
+        "min": 0.0,
+        "p5": 19.26,
+        "median": 208.107071,
+        "mean": 254.84454729738562,
+        "std": 220.964454562301,
+        "p95": 645.4771999999999,
+        "max": 3943.325195
+      },
+      "mass": {
+        "count": 2754,
+        "min": 5.0,
+        "p5": 37.0,
+        "median": 179.0,
+        "mean": 218.04175744371824,
+        "std": 163.08164347750002,
+        "p95": 501.0,
+        "max": 3051.0
+      },
+      "fat": {
+        "count": 2754,
+        "min": 0.0,
+        "p5": 0.12965000000000002,
+        "median": 8.941980000000001,
+        "mean": 12.699703116920844,
+        "std": 13.402499823011947,
+        "p95": 38.639999,
+        "max": 106.343002
+      },
+      "carb": {
+        "count": 2754,
+        "min": 0.0,
+        "p5": 1.6890762000000001,
+        "median": 15.36,
+        "mean": 19.33647163798112,
+        "std": 22.287880918125232,
+        "p95": 50.813348699999985,
+        "max": 844.568604
+      },
+      "protein": {
+        "count": 2754,
+        "min": 0.0,
+        "p5": 0.46465,
+        "median": 11.488166,
+        "mean": 18.096426388162673,
+        "std": 20.22551657511071,
+        "p95": 54.77075419999999,
+        "max": 147.491821
+      },
+      "num_ingrs": {
+        "count": 2754,
+        "min": 1,
+        "p5": 1.0,
+        "median": 4.0,
+        "mean": 7.359477124183006,
+        "std": 6.90757842289927,
+        "p95": 21.0,
+        "max": 34
+      }
+    },
+    "test_overhead": {
+      "calories": {
+        "count": 507,
+        "min": 0.0,
+        "p5": 15.918000000000001,
+        "median": 226.014999,
+        "mean": 255.46705058777118,
+        "std": 212.0322589707829,
+        "p95": 687.939026,
+        "max": 1050.511108
+      },
+      "mass": {
+        "count": 507,
+        "min": 1.0,
+        "p5": 27.0,
+        "median": 161.0,
+        "mean": 198.50887573964496,
+        "std": 151.502928998702,
+        "p95": 496.6999999999999,
+        "max": 871.0
+      },
+      "fat": {
+        "count": 507,
+        "min": 0.0,
+        "p5": 0.1152,
+        "median": 8.397309,
+        "mean": 12.830661564102565,
+        "std": 14.137612169225294,
+        "p95": 39.7133973,
+        "max": 84.153
+      },
+      "carb": {
+        "count": 507,
+        "min": 0.0,
+        "p5": 0.7151,
+        "median": 15.370001,
+        "mean": 19.683595331360948,
+        "std": 17.42206626428826,
+        "p95": 55.58100149999999,
+        "max": 85.809998
+      },
+      "protein": {
+        "count": 507,
+        "min": 0.0,
+        "p5": 0.4276,
+        "median": 11.430407,
+        "mean": 17.478654923076924,
+        "std": 19.01360777166199,
+        "p95": 57.343169399999994,
+        "max": 85.334846
+      },
+      "num_ingrs": {
+        "count": 507,
+        "min": 1,
+        "p5": 1.0,
+        "median": 4.0,
+        "mean": 7.063116370808679,
+        "std": 7.128848007737597,
+        "p95": 22.0,
+        "max": 31
+      }
+    }
+  },
+  "baseline_inprocess": {
+    "mean_of_train": {
+      "calories_pred": 254.84454729738562,
+      "calories_MAE": 168.50589065196402,
+      "calories_MAE_%": 65.95993113956206,
+      "mass_pred": 218.04175744371824,
+      "mass_MAE": 121.90378635200155,
+      "mass_MAE_%": 61.40974094875481,
+      "fat_pred": 12.699703116920844,
+      "fat_MAE": 10.668377600230041,
+      "fat_MAE_%": 83.14752553428633,
+      "carb_pred": 19.33647163798112,
+      "carb_MAE": 13.719890029491978,
+      "carb_MAE_%": 69.70215450239785,
+      "protein_pred": 18.096426388162673,
+      "protein_MAE": 15.138980565128863,
+      "protein_MAE_%": 86.61410521436059
+    },
+    "median_of_train": {
+      "calories_pred": 208.107071,
+      "calories_MAE": 167.34246408481263,
+      "calories_MAE_%": 65.50451954559148,
+      "mass_pred": 179.0,
+      "mass_MAE": 115.45759368836292,
+      "mass_MAE_%": 58.16243392551966,
+      "fat_pred": 8.941980000000001,
+      "fat_MAE": 10.120029181459566,
+      "fat_MAE_%": 78.87379096470937,
+      "carb_pred": 15.36,
+      "carb_MAE": 13.381193970414202,
+      "carb_MAE_%": 67.9814522964439,
+      "protein_pred": 11.488166,
+      "protein_MAE": 14.264222698224852,
+      "protein_MAE_%": 81.6093844806783
+    }
+  }
+}

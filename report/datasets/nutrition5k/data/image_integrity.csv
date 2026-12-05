@@ -1,0 +1,4 @@
+file,present,decodes_ok,zero_byte,bad,size_hist,pixel_mode_hist,bytes_min,bytes_median,bytes_mean,bytes_max
+rgb.png,3490,3490,0,0,"{""640x480"": 3490}","{""RGB"": 3490}",213211,404962.5,416660.3,778139
+depth_raw.png,3490,3489,1,1,"{""640x480"": 3489}","{""I;16"": 3489}",0,195378.0,194248.9,220016
+depth_color.png,3490,3490,0,0,"{""640x480"": 3490}","{""RGB"": 3490}",128124,303417.0,299944.2,337175

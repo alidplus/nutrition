@@ -1,0 +1,32 @@
+check,recomputed,recorded_earlier,match
+n overhead dishes,3490.0,3490.0,True
+n train,2754.0,2754.0,True
+n test,507.0,507.0,True
+n unassigned,229.0,229.0,True
+"atwater median rel diff (all overhead, kcal>0)",0.039292857615118096,0.039292857615118096,True
+test: groundtruth_test_overhead.csv equals test_overhead.csv values,0.0,0.0,True
+train mean calories,254.84454729738562,254.84454729738562,True
+test mean calories,255.46705058777118,255.46705058777118,True
+train mean mass,218.04175744371824,218.04175744371824,True
+test mean mass,198.50887573964496,198.50887573964496,True
+train mean fat,12.699703116920844,12.699703116920844,True
+test mean fat,12.830661564102565,12.830661564102565,True
+train mean carb,19.336471637981116,19.33647163798112,True
+test mean carb,19.683595331360944,19.683595331360948,True
+train mean protein,18.096426388162673,18.096426388162673,True
+test mean protein,17.47865492307692,17.478654923076924,True
+train mean num_ingrs,7.359477124183006,7.359477124183006,True
+test mean num_ingrs,7.063116370808679,7.063116370808679,True
+atwater train median,0.03866330067367649,0.03866330067367649,True
+atwater test median,0.043156028588375125,0.043156028588375125,True
+depth nonzero_ratio mean,0.8312291373707248,0.8312291373707246,True
+baseline mean_of_train calories MAE,168.50589065196402,168.50589065196402,True
+baseline mean_of_train calories %MAE,65.95993113956206,65.95993113956206,True
+baseline mean_of_train mass MAE,121.90378635200155,121.90378635200155,True
+baseline mean_of_train mass %MAE,61.40974094875481,61.40974094875481,True
+baseline mean_of_train fat MAE,10.668377600230041,10.668377600230041,True
+baseline mean_of_train fat %MAE,83.14752553428633,83.14752553428633,True
+baseline mean_of_train carb MAE,13.719890029491978,13.719890029491978,True
+baseline mean_of_train carb %MAE,69.70215450239786,69.70215450239785,True
+baseline mean_of_train protein MAE,15.138980565128863,15.138980565128863,True
+baseline mean_of_train protein %MAE,86.6141052143606,86.61410521436059,True

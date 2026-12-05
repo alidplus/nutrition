@@ -1,0 +1,11 @@
+{
+  "script": "ml/scripts/report/exp000_environment.py",
+  "generated_at": "2026-12-05 23:02:57 +0330 (Asia/Tehran)",
+  "ml_git_commit": "42af6da+uncommitted-changes",
+  "python": "3.12.16",
+  "loadavg_1_5_15": [
+    "1.43",
+    "1.40",
+    "0.96"
+  ]
+}

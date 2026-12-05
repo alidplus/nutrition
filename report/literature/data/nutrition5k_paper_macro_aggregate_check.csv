@@ -1,0 +1,6 @@
+method,macro_pct_mean,aggregate_quoted_in_paper_text
+baseline_always_mean,63.9,
+2d_portion_independent,14.7,14.7
+2d_direct,31.9,31.9
+depth_as_4th_channel,20.9,20.9
+volume_scalar_end_to_end,26.2,26.2

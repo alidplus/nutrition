@@ -1,0 +1,62 @@
+  amp=False cudnn_bench=False B=2: 103.7 ms, peak 440 MiB
+  amp=False cudnn_bench=False B=4: 152.8 ms, peak 788 MiB
+  amp=False cudnn_bench=False B=8: 276.6 ms, peak 1476 MiB
+  amp=True cudnn_bench=False B=2: 214.5 ms, peak 282 MiB
+  amp=True cudnn_bench=False B=4: 379.0 ms, peak 467 MiB
+  amp=True cudnn_bench=False B=8: 719.7 ms, peak 834 MiB
+  amp=False cudnn_bench=True B=2: 99.1 ms, peak 437 MiB
+  amp=False cudnn_bench=True B=4: 150.4 ms, peak 792 MiB
+  amp=False cudnn_bench=True B=8: 268.3 ms, peak 1484 MiB
+  amp=True cudnn_bench=True B=2: 206.8 ms, peak 284 MiB
+  amp=True cudnn_bench=True B=4: 371.4 ms, peak 467 MiB
+  amp=True cudnn_bench=True B=8: 703.7 ms, peak 838 MiB
+[load] geometry:start: loadavg 1.71 1.61 1.19  gpu 139MHz 41C P8
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/geometry_features.csv (2 rows)
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/geometry_timing_raw.csv (1800 rows)
+[load] geometry:end: loadavg 2.63 1.81 1.27  gpu 139MHz 41C P8
+[load] train_step amp=0 cudnn_bench=0:start: loadavg 2.42 1.78 1.26  gpu 139MHz 41C P8
+[load] train_step amp=0 cudnn_bench=0:end: loadavg 2.60 1.86 1.30  gpu 1771MHz 53C P0
+[load] train_step amp=1 cudnn_bench=0:start: loadavg 2.47 1.85 1.30  gpu 873MHz 50C P0
+[load] train_step amp=1 cudnn_bench=0:end: loadavg 2.56 1.93 1.34  gpu 1759MHz 58C P0
+[load] train_step amp=0 cudnn_bench=1:start: loadavg 2.35 1.90 1.34  gpu 1759MHz 57C P0
+[load] train_step amp=0 cudnn_bench=1:end: loadavg 2.21 1.91 1.36  gpu 1746MHz 66C P0
+[load] train_step amp=1 cudnn_bench=1:start: loadavg 2.21 1.91 1.36  gpu 1746MHz 65C P0
+[load] train_step amp=1 cudnn_bench=1:end: loadavg 1.92 1.87 1.37  gpu 1746MHz 67C P0
+  mobilenetv3_large_100 K=1 gpu_fp32: median 22.59 ms (n=100, load1=1.93)
+  mobilenetv3_large_100 K=1 gpu_fp16: median 29.05 ms (n=100, load1=1.93)
+  mobilenetv3_large_100 K=1 cpu_torch: median 50.81 ms (n=100, load1=1.93)
+  mobilenetv3_large_100 K=1 cpu_onnxruntime: median 13.91 ms (n=100, load1=2.85)
+  mobilenetv3_large_100 K=2 gpu_fp32: median 24.31 ms (n=100, load1=2.85)
+  mobilenetv3_large_100 K=2 gpu_fp16: median 30.37 ms (n=100, load1=2.85)
+  mobilenetv3_large_100 K=2 cpu_torch: median 76.18 ms (n=100, load1=2.87)
+  mobilenetv3_large_100 K=2 cpu_onnxruntime: median 25.00 ms (n=100, load1=3.19)
+  mobilenetv3_large_100 K=4 gpu_fp32: median 22.82 ms (n=100, load1=3.34)
+  mobilenetv3_large_100 K=4 gpu_fp16: median 30.17 ms (n=100, load1=3.34)
+  mobilenetv3_large_100 K=4 cpu_torch: median 129.39 ms (n=100, load1=3.23)
+  mobilenetv3_large_100 K=4 cpu_onnxruntime: median 47.05 ms (n=100, load1=3.31)
+[load] latency mobilenetv3_large_100:end: loadavg 3.44 2.46 1.63  gpu 1354MHz 58C P0
+  efficientnet_b0 K=1 gpu_fp32: median 29.03 ms (n=50, load1=3.41)
+  efficientnet_b0 K=1 gpu_fp16: median 34.59 ms (n=50, load1=3.41)
+  efficientnet_b0 K=1 cpu_torch: median 81.27 ms (n=50, load1=3.22)
+  efficientnet_b0 K=1 cpu_onnxruntime: median 28.24 ms (n=50, load1=3.44)
+  efficientnet_b0 K=2 gpu_fp32: median 27.90 ms (n=50, load1=3.44)
+  efficientnet_b0 K=2 gpu_fp16: median 37.84 ms (n=50, load1=3.44)
+  efficientnet_b0 K=2 cpu_torch: median 128.28 ms (n=50, load1=3.24)
+  efficientnet_b0 K=2 cpu_onnxruntime: median 55.47 ms (n=50, load1=3.46)
+[load] latency efficientnet_b0:end: loadavg 3.67 2.59 1.70  gpu 1759MHz 62C P0
+  mobilenetv4_conv_small K=1 gpu_fp32: median 18.66 ms (n=50, load1=3.37)
+  mobilenetv4_conv_small K=1 gpu_fp16: median 23.21 ms (n=50, load1=3.34)
+  mobilenetv4_conv_small K=1 cpu_torch: median 37.54 ms (n=50, load1=3.34)
+  mobilenetv4_conv_small K=1 cpu_onnxruntime: median 7.29 ms (n=50, load1=3.34)
+  mobilenetv4_conv_small K=2 gpu_fp32: median 19.10 ms (n=50, load1=3.34)
+  mobilenetv4_conv_small K=2 gpu_fp16: median 24.46 ms (n=50, load1=3.32)
+  mobilenetv4_conv_small K=2 cpu_torch: median 51.75 ms (n=50, load1=3.32)
+  mobilenetv4_conv_small K=2 cpu_onnxruntime: median 17.68 ms (n=50, load1=3.40)
+[load] latency mobilenetv4_conv_small:end: loadavg 3.40 2.61 1.73  gpu 1354MHz 60C P0
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/latency_raw.csv (2000 rows)
+[load] onnx:start: loadavg 2.44 2.45 1.70  gpu 139MHz 55C P8
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/model_params_onnx.csv (3 rows)
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/onnx_parity_random_inputs.csv (80 rows)
+saved report/experiments/EXP-002_v1_pipeline_smoke/data/onnx_parity_real_samples.csv (8 rows)
+[load] onnx:end: loadavg 2.97 2.57 1.75  gpu 139MHz 53C P8
+saved report/experiments/EXP-002_v1_pipeline_smoke/logs/measure_all_provenance.json

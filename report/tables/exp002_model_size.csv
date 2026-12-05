@@ -1,0 +1,4 @@
+backbone,params_total,params_backbone,params_other,onnx_size_mib,onnx_opset,input_img_size_px
+mobilenetv3_large_100,4672412,4202320,470092,17.78073215484619,17,224
+efficientnet_b0,4478216,4008124,470092,16.987893104553223,17,224
+mobilenetv4_conv_small,2963692,2493600,470092,11.266304016113281,17,224

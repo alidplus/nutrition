@@ -1,0 +1,8 @@
+column,type,meaning
+dish_id,str,one physical plate; photos of the same plate share it (split unit)
+image_path,path,RGB photo (JPEG)
+dish_mask_path,path,binary mask of the whole plate silhouette (food included)
+food_mask_path,path,binary mask of the food only
+food_class,str,polo | ghormeh | gheymeh | estamboli (Persian names also accepted)
+plate_type,str,one of 6 ids (3 colours x 2 types)
+volume_ml,float,measured food volume in millilitres (> 0); constant across photos of a dish

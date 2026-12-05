@@ -1,0 +1,7 @@
+image,kind,file_bytes,width_px,height_px,channels_in_file,n_unique_gray_values,pixels_value_0_to_20,pixels_value_21_to_234,pixels_value_235_to_255,foreground_pixels_gt127,foreground_fraction,n_connected_components_gt127
+sample1,rgb,100654,1152,864,3,,,,,,,
+sample1,dish_mask,15901,1152,864,3,236,668752,1418,325158,325800,0.3273292824074074,1
+sample1,food_mask,12528,1152,864,3,216,860715,885,133728,134181,0.13481083622685186,1
+sample2,rgb,84876,1152,864,3,,,,,,,
+sample2,dish_mask,12081,1152,864,3,206,870210,815,124303,124701,0.12528633777006173,1
+sample2,food_mask,10006,1152,864,3,195,947679,537,47112,47397,0.047619478202160496,1

@@ -1,0 +1,11 @@
+{
+  "script": "ml/scripts/report/v1_samples_card.py",
+  "generated_at": "2026-12-05 23:17:55 +0330 (Asia/Tehran)",
+  "ml_git_commit": "42af6da+uncommitted-changes",
+  "python": "3.12.16",
+  "loadavg_1_5_15": [
+    "0.90",
+    "1.75",
+    "1.60"
+  ]
+}

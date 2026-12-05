@@ -1,0 +1,11 @@
+{
+  "script": "ml/scripts/report/nutrition5k_audit.py",
+  "generated_at": "2026-12-05 23:04:45 +0330 (Asia/Tehran)",
+  "ml_git_commit": "42af6da+uncommitted-changes",
+  "python": "3.12.16",
+  "loadavg_1_5_15": [
+    "1.44",
+    "1.52",
+    "1.06"
+  ]
+}

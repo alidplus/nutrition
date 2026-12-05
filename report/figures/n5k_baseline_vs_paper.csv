@@ -1,0 +1,21 @@
+source,predictor,variable,unit,constant_prediction,mae,mae_pct_of_test_mean,n_test
+ours (507 depth_test overhead dishes),mean_of_train,calories,kcal,254.8445,168.5059,65.9599,507.0
+ours (507 depth_test overhead dishes),mean_of_train,mass,g,218.0418,121.9038,61.4097,507.0
+ours (507 depth_test overhead dishes),mean_of_train,fat,g,12.6997,10.6684,83.1475,507.0
+ours (507 depth_test overhead dishes),mean_of_train,carb,g,19.3365,13.7199,69.7022,507.0
+ours (507 depth_test overhead dishes),mean_of_train,protein,g,18.0964,15.139,86.6141,507.0
+ours (507 depth_test overhead dishes),median_of_train,calories,kcal,208.1071,167.3425,65.5045,507.0
+ours (507 depth_test overhead dishes),median_of_train,mass,g,179.0,115.4576,58.1624,507.0
+ours (507 depth_test overhead dishes),median_of_train,fat,g,8.942,10.12,78.8738,507.0
+ours (507 depth_test overhead dishes),median_of_train,carb,g,15.36,13.3812,67.9815,507.0
+ours (507 depth_test overhead dishes),median_of_train,protein,g,11.4882,14.2642,81.6094,507.0
+ours (507 depth_test overhead dishes),mean_of_test (oracle constant),calories,kcal,255.4671,168.5783,65.9883,507.0
+ours (507 depth_test overhead dishes),mean_of_test (oracle constant),mass,g,198.5089,117.8565,59.3709,507.0
+ours (507 depth_test overhead dishes),mean_of_test (oracle constant),fat,g,12.8307,10.7034,83.4206,507.0
+ours (507 depth_test overhead dishes),mean_of_test (oracle constant),carb,g,19.6836,13.7809,70.0119,507.0
+ours (507 depth_test overhead dishes),mean_of_test (oracle constant),protein,g,17.4787,14.9986,85.8109,507.0
+"paper Table 3 'Baseline' (Nutri-Test, details not specified)",always predicts the mean,calories,kcal,nan,150.8,60.2,nan
+"paper Table 3 'Baseline' (Nutri-Test, details not specified)",always predicts the mean,mass,g,nan,124.6,58.5,nan
+"paper Table 3 'Baseline' (Nutri-Test, details not specified)",always predicts the mean,fat,g,nan,8.2,67.6,nan
+"paper Table 3 'Baseline' (Nutri-Test, details not specified)",always predicts the mean,carb,g,nan,12.5,62.1,nan
+"paper Table 3 'Baseline' (Nutri-Test, details not specified)",always predicts the mean,protein,g,nan,10.5,62.1,nan

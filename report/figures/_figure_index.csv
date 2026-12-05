@@ -1,0 +1,16 @@
+figure,svg,paired_csv,source,original_figure
+figures/n5k_split_counts.png,figures/n5k_split_counts.svg,figures/n5k_split_counts.csv,datasets/nutrition5k/data/official_split_counts.csv,datasets/nutrition5k/figures/split_counts.png
+figures/n5k_distributions_hist.png,figures/n5k_distributions_hist.svg,figures/n5k_distributions_hist.csv,datasets/nutrition5k/data/hist_bins.csv,datasets/nutrition5k/figures/distributions_hist.png
+figures/n5k_distributions_box.png,figures/n5k_distributions_box.svg,figures/n5k_distributions_box.csv,subset of datasets/nutrition5k/data/dish_values.csv,datasets/nutrition5k/figures/distributions_box.png
+figures/n5k_atwater_consistency.png,figures/n5k_atwater_consistency.svg,figures/n5k_atwater_consistency.csv,subset of datasets/nutrition5k/data/dish_values.csv,datasets/nutrition5k/figures/atwater_consistency.png
+figures/n5k_depth_validity.png,figures/n5k_depth_validity.svg,figures/n5k_depth_validity.csv,subset of datasets/nutrition5k/data/dish_values.csv,datasets/nutrition5k/figures/depth_validity.png
+figures/n5k_baseline_vs_paper.png,figures/n5k_baseline_vs_paper.svg,figures/n5k_baseline_vs_paper.csv,datasets/nutrition5k/data/baseline_mae_vs_paper.csv,datasets/nutrition5k/figures/baseline_vs_paper.png
+figures/n5k_top_ingredients.png,figures/n5k_top_ingredients.svg,figures/n5k_top_ingredients.csv,datasets/nutrition5k/data/top25_ingredients_by_dish_count.csv,datasets/nutrition5k/figures/top_ingredients.png
+figures/v1_mask_gray_histogram.png,figures/v1_mask_gray_histogram.svg,figures/v1_mask_gray_histogram.csv,datasets/v1_samples/data/mask_gray_histogram.csv,datasets/v1_samples/figures/mask_gray_histogram.png
+figures/exp002_geometry_features.png,figures/exp002_geometry_features.svg,figures/exp002_geometry_features.csv,experiments/EXP-002_v1_pipeline_smoke/data/geometry_features.csv,experiments/EXP-002_v1_pipeline_smoke/figures/geometry_features.png
+figures/exp002_geometry_timing.png,figures/exp002_geometry_timing.svg,figures/exp002_geometry_timing.csv,experiments/EXP-002_v1_pipeline_smoke/data/geometry_timing_raw.csv,experiments/EXP-002_v1_pipeline_smoke/figures/geometry_timing.png
+figures/exp002_train_step_fp32_vs_fp16.png,figures/exp002_train_step_fp32_vs_fp16.svg,figures/exp002_train_step_fp32_vs_fp16.csv,experiments/EXP-002_v1_pipeline_smoke/data/train_step_raw.csv,experiments/EXP-002_v1_pipeline_smoke/figures/train_step_fp32_vs_fp16.png
+figures/exp002_latency_boxplot.png,figures/exp002_latency_boxplot.svg,figures/exp002_latency_boxplot.csv,experiments/EXP-002_v1_pipeline_smoke/data/latency_raw.csv,experiments/EXP-002_v1_pipeline_smoke/figures/latency_boxplot.png
+figures/exp002_latency_backbones_k1.png,figures/exp002_latency_backbones_k1.svg,figures/exp002_latency_backbones_k1.csv,experiments/EXP-002_v1_pipeline_smoke/data/latency_raw.csv,experiments/EXP-002_v1_pipeline_smoke/figures/latency_backbones_k1.png
+figures/exp002_onnx_parity.png,figures/exp002_onnx_parity.svg,figures/exp002_onnx_parity.csv,experiments/EXP-002_v1_pipeline_smoke/data/onnx_parity_random_inputs.csv,experiments/EXP-002_v1_pipeline_smoke/figures/onnx_parity.png
+figures/exp002_model_size.png,figures/exp002_model_size.svg,figures/exp002_model_size.csv,experiments/EXP-002_v1_pipeline_smoke/data/model_params_onnx.csv,experiments/EXP-002_v1_pipeline_smoke/figures/model_size.png

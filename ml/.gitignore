@@ -9,7 +9,7 @@ __pycache__/
 # Training outputs & weights (data lives on the HDD, not in git)
 runs/
 checkpoints/
-data/
+/data/
 *.pt
 *.pth
 *.onnx
