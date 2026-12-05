@@ -1,0 +1,9 @@
+cpu,scaling_governor,scaling_cur_freq_khz,scaling_min_freq_khz,scaling_max_freq_khz,energy_performance_preference
+cpu0,performance,3230006,1400000,2300000,
+cpu1,performance,2629897,1400000,2300000,
+cpu2,performance,2041178,1400000,2300000,
+cpu3,performance,3417977,1400000,2300000,
+cpu4,performance,2278911,1400000,2300000,
+cpu5,performance,2512247,1400000,2300000,
+cpu6,performance,2331898,1400000,2300000,
+cpu7,performance,2260773,1400000,2300000,

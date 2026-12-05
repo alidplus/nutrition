@@ -1,0 +1,20 @@
+{
+  "script": "ml/scripts/report/exp002_measure.py latency",
+  "generated_at": "2026-12-05 23:45:31 +0330 (Asia/Tehran)",
+  "ml_git_commit": "db50756+uncommitted-changes",
+  "python": "3.12.16",
+  "loadavg_1_5_15": [
+    "3.30",
+    "1.50",
+    "1.04"
+  ],
+  "wall_seconds": 61.1,
+  "seed": 0,
+  "torch_threads": 4,
+  "ort_threads": 4,
+  "cv2_threads_default_for_measure": 1,
+  "model_init": "random weights (pretrained=False), seed 0",
+  "inputs": "synthetic random uint8 images for latency/training-step; real samples for geometry + parity-real",
+  "power_mode": "performance",
+  "cpu_governor": "performance"
+}

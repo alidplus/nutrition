@@ -1,0 +1,40 @@
+# CPU/GPU power-state snapshot before EXP-002 performance-mode re-run
+time_tehran: 2026-12-05 23:40:59 +0330 (Asia/Tehran)
+
+=== /proc/loadavg ===
+1.08 0.59 0.74 3/1310 18991
+
+=== scaling_governor (all CPUs) ===
+cpu0 governor=performance cur_kHz=3230006 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu1 governor=performance cur_kHz=2629897 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu2 governor=performance cur_kHz=2041178 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu3 governor=performance cur_kHz=3417977 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu4 governor=performance cur_kHz=2278911 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu5 governor=performance cur_kHz=2512247 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu6 governor=performance cur_kHz=2331898 min_kHz=1400000 max_kHz=2300000 epp=N/A
+cpu7 governor=performance cur_kHz=2260773 min_kHz=1400000 max_kHz=2300000 epp=N/A
+
+=== cpupower frequency-info ===
+analyzing CPU 6:
+  driver: acpi-cpufreq
+  CPUs which run at the same hardware frequency: 6
+  CPUs which need to have their frequency coordinated by software: 6
+  maximum transition latency:  Cannot determine or is not supported.
+  hardware limits: 1.40 GHz - 2.30 GHz
+  available frequency steps:  2.30 GHz, 1.70 GHz, 1.40 GHz
+  available cpufreq governors: conservative ondemand userspace powersave performance schedutil
+  current policy: frequency should be within 1.40 GHz and 2.30 GHz.
+                  The governor "performance" may decide which speed to use
+                  within this range.
+  current CPU frequency: Unable to call hardware
+  current CPU frequency: 1.98 GHz (asserted by call to kernel)
+  boost state support:
+    Supported: no
+    Active: no
+
+=== nvidia-smi ===
+name, clocks.current.sm [MHz], clocks.current.memory [MHz], clocks.current.graphics [MHz], clocks.max.sm [MHz], clocks.max.memory [MHz], power.draw [W], pstate, temperature.gpu, utilization.gpu [%], memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce GTX 1050, 139 MHz, 405 MHz, 139 MHz, 1911 MHz, 3504 MHz, [N/A], P8, 40, 0 %, 2 MiB, 4096 MiB
+
+=== AC online ===
+1

@@ -1,0 +1,12 @@
+time_tehran,phase,load1,load5,load15,cpu_governor,power_mode,cpu0_scaling_cur_freq_khz,cpu0_scaling_min_freq_khz,cpu0_scaling_max_freq_khz,energy_performance_preference,ac_online,gpu_sm_clock_mhz,gpu_max_sm_clock_mhz,gpu_temp_c,gpu_util_pct,gpu_pstate
+2026-12-05 23:42:57 +0330 (Asia/Tehran),train_step amp=0 cudnn_bench=0:start,0.70,0.59,0.72,performance,performance,1763328,1400000,2300000,N/A,1,139,1911,41,0,P8
+2026-12-05 23:43:11 +0330 (Asia/Tehran),train_step amp=0 cudnn_bench=0:end,0.92,0.64,0.74,performance,performance,2088218,1400000,2300000,N/A,1,1784,1911,52,0,P0
+2026-12-05 23:43:11 +0330 (Asia/Tehran),train_step amp=1 cudnn_bench=0:start,0.92,0.64,0.74,performance,performance,2425941,1400000,2300000,N/A,1,1784,1911,52,0,P0
+2026-12-05 23:43:35 +0330 (Asia/Tehran),train_step amp=1 cudnn_bench=0:end,0.95,0.67,0.75,performance,performance,2150682,1400000,2300000,N/A,1,1759,1911,61,0,P0
+2026-12-05 23:43:35 +0330 (Asia/Tehran),train_step amp=0 cudnn_bench=1:start,0.95,0.67,0.75,performance,performance,2002971,1400000,2300000,N/A,1,1759,1911,61,17,P0
+2026-12-05 23:43:55 +0330 (Asia/Tehran),train_step amp=0 cudnn_bench=1:end,1.12,0.73,0.76,performance,performance,3260711,1400000,2300000,N/A,1,1733,1911,68,0,P0
+2026-12-05 23:43:55 +0330 (Asia/Tehran),train_step amp=1 cudnn_bench=1:start,1.12,0.73,0.76,performance,performance,2408039,1400000,2300000,N/A,1,1733,1911,68,0,P0
+2026-12-05 23:44:24 +0330 (Asia/Tehran),train_step amp=1 cudnn_bench=1:end,1.46,0.85,0.81,performance,performance,2430596,1400000,2300000,N/A,1,1733,1911,69,0,P0
+2026-12-05 23:45:08 +0330 (Asia/Tehran),latency mobilenetv3_large_100:end,2.88,1.27,0.95,performance,performance,2975885,1400000,2300000,N/A,1,1746,1911,69,0,P0
+2026-12-05 23:45:24 +0330 (Asia/Tehran),latency efficientnet_b0:end,3.41,1.50,1.03,performance,performance,2414932,1400000,2300000,N/A,1,1354,1911,67,0,P0
+2026-12-05 23:45:31 +0330 (Asia/Tehran),latency mobilenetv4_conv_small:end,3.30,1.50,1.04,performance,performance,3119768,1400000,2300000,N/A,1,1746,1911,69,0,P0

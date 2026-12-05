@@ -56,8 +56,8 @@ Use only `uv` and the project `.venv`; do not `pip install` into the system.
 - Use **fp32, not fp16**: measured on this card fp16 autocast is ~2.5x slower (it does use ~43% less VRAM, but fp32 fits easily) - see report EXP-002. `amp: auto` handles it.
   Also note `torch.backends.cudnn.benchmark=True` makes the first steps allocate up to ~3.6 GiB of autotuning workspace on this 4 GB card; leave it off or expect a transient spike.
 - The **AMD Radeon iGPU drives the desktop**; the NVIDIA GPU is compute-only. Keep 4 GB VRAM in mind (batch 8 dishes x 4 views fits in fp32).
-- Laptop CPU is a Ryzen 7 3700U (4C/8T) with 28 GB RAM. **Keep load reasonable**: run heavy jobs one at a time, limit threads
-  (torch 4, DataLoader workers <= 4), no long benchmarks while Ali is working, check `/proc/loadavg` first.
+- Laptop CPU is a Ryzen 7 3700U (4C/8T) with 28 GB RAM. Ali switches power mode with **cpupower-gui**. **Official benchmarks must run with the CPU governor set to `performance`** (all 8 CPUs; confirm `/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor` before starting). `powersave` made GPU inference 2.3x slower (EXP-002). The measure script logs the governor and aborts if it is not performance.
+- **Keep load reasonable**: run heavy jobs one at a time, limit threads (torch 4, DataLoader workers <= 4), no long benchmarks while Ali is working, check `/proc/loadavg` first.
 
 ## 4. Hard rules
 1. **Academic logging.** Every experiment, analysis or decision leaves a record in `report/`:
@@ -67,13 +67,14 @@ Use only `uv` and the project `.venv`; do not `pip install` into the system.
    that reads that CSV. Never hand-draw or hand-type numbers.
 3. **No fabricated numbers, charts or citations.** If you do not have a measurement, measure it or say it is missing.
    Record negative results and failed attempts too.
-4. **Record provenance**: random seed, git commit, dataset version + split, hyper-parameters, hardware, library versions, wall time, machine load.
+4. **Record provenance**: random seed, git commit, dataset version + split, hyper-parameters, hardware, library versions, wall time, machine load, **CPU governor / power mode** (and frequency if available). Official speed or memory benchmarks are invalid unless the governor was `performance` and that fact is in the log.
 5. **No leakage:** train/val/test splits are **grouped by `dish_id`** (all photos of one dish in the same split). Test data is never used for tuning.
 6. **Services only in Docker** (`/usr/local/bin/docker`); never install databases/MinIO/MLflow etc. on the host. None is needed yet.
 7. **Do not touch** server, client or DevOps work yet.
 8. **Privacy / public repo:** Ali's own photos, masks and dataset must never be committed (see `.gitignore`). Figures that show them
    go to `report/private/`. No secrets, tokens, model weights (`*.pt`, `*.onnx`, `*.pth`) or files > 5 MB in git.
 9. Never push, force-push, send or post anything without Ali's explicit instruction.
+10. **Benchmark power mode.** Before a timed run, confirm every CPU is on the `performance` governor (cpupower-gui). Log `cpu_governor`, `power_mode`, `/proc/loadavg` and GPU clocks with the raw results. Do not quote powersave timings as official figures.
 
 ## 5. Conventions
 - **Names:** food ids `polo|ghormeh|gheymeh|estamboli` (Persian names accepted in manifests); `dish_id` = one physical plate;

@@ -3,7 +3,9 @@
     python exp002_measure.py all            # geometry -> train_step (4 sub-processes) -> latency -> onnx   (sequential, ~5 min)
     python exp002_measure.py geometry|train_step|latency|onnx
 Every raw per-repeat / per-iteration value is written to report/experiments/EXP-002_v1_pipeline_smoke/data/*.csv.
-Machine load (/proc/loadavg, CPU governor, AC status, GPU clocks/temperature) is logged before/after each block.
+Machine load (/proc/loadavg, CPU governor, power_mode, CPU frequency, AC status, GPU clocks/temperature) is logged before/after each block.
+Official runs require the CPU governor 'performance' (cpupower-gui); pass --allow-any-governor to override.
+Raw latency/train-step CSVs are written as *_raw_<power_mode>.csv so a powersave run is never overwritten by a performance run.
 """
 from __future__ import annotations
 
@@ -45,22 +47,73 @@ def sh(cmd: str) -> str:
         return ""
 
 
+def read_governors() -> list[str]:
+    root = Path("/sys/devices/system/cpu")
+    paths = sorted(root.glob("cpu[0-9]*/cpufreq/scaling_governor"), key=lambda x: int(x.parent.parent.name[3:]))
+    return [p.read_text().strip() for p in paths]
+
+
+def detect_power_mode(govs: list[str] | None = None) -> tuple[str, str]:
+    """Return (power_mode, governor_label). power_mode is performance, powersave, or mixed."""
+    govs = govs if govs is not None else read_governors()
+    uniq = sorted(set(govs)) or ["unknown"]
+    if uniq == ["performance"]:
+        return "performance", "performance"
+    if uniq == ["powersave"]:
+        return "powersave", "powersave"
+    return "mixed", ",".join(govs)
+
+
+def cpu_freq_fields() -> dict:
+    def rd(name: str) -> str:
+        p = Path(f"/sys/devices/system/cpu/cpu0/cpufreq/{name}")
+        return p.read_text().strip() if p.exists() else ""
+    epp = rd("energy_performance_preference")
+    return {
+        "cpu0_scaling_cur_freq_khz": rd("scaling_cur_freq"),
+        "cpu0_scaling_min_freq_khz": rd("scaling_min_freq"),
+        "cpu0_scaling_max_freq_khz": rd("scaling_max_freq"),
+        "energy_performance_preference": epp or "N/A",
+    }
+
+
+LOAD_FIELDS = [
+    "time_tehran", "phase", "load1", "load5", "load15",
+    "cpu_governor", "power_mode", "cpu0_scaling_cur_freq_khz", "cpu0_scaling_min_freq_khz",
+    "cpu0_scaling_max_freq_khz", "energy_performance_preference", "ac_online",
+    "gpu_sm_clock_mhz", "gpu_max_sm_clock_mhz", "gpu_temp_c", "gpu_util_pct", "gpu_pstate",
+]
+
+
+def require_performance_or_exit() -> tuple[str, str]:
+    mode, gov = detect_power_mode()
+    if not ALLOW_ANY_GOVERNOR and mode != "performance":
+        raise SystemExit(
+            f"CPU governor is {gov!r} (power_mode={mode}); all official benchmarks require "
+            "the cpupower-gui / scaling_governor 'performance' mode. Switch the laptop to "
+            "performance and re-run, or pass --allow-any-governor to override (results will be tagged)."
+        )
+    return mode, gov
+
+
 def log_load(phase: str) -> dict:
     g = sh("nvidia-smi --query-gpu=clocks.sm,clocks.max.sm,temperature.gpu,utilization.gpu,pstate --format=csv,noheader,nounits").split(",")
     g = [x.strip() for x in g] + [""] * 5
     la = loadavg().split()
+    mode, gov = detect_power_mode()
     row = {"time_tehran": now_tehran(), "phase": phase, "load1": la[0], "load5": la[1], "load15": la[2],
-           "cpu_governor": sh("cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"),
+           "cpu_governor": gov, "power_mode": mode, **cpu_freq_fields(),
            "ac_online": sh("cat /sys/class/power_supply/AC*/online /sys/class/power_supply/ADP*/online 2>/dev/null | head -1"),
            "gpu_sm_clock_mhz": g[0], "gpu_max_sm_clock_mhz": g[1], "gpu_temp_c": g[2], "gpu_util_pct": g[3], "gpu_pstate": g[4]}
-    p = DATA / "load_log.csv"
-    new = not p.exists()
-    with open(p, "a", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(row))
-        if new:
-            w.writeheader()
-        w.writerow(row)
-    print(f"[load] {phase}: loadavg {row['load1']} {row['load5']} {row['load15']}  gpu {row['gpu_sm_clock_mhz']}MHz {row['gpu_temp_c']}C {row['gpu_pstate']}")
+    for dest in (DATA / "load_log.csv", DATA / f"load_log_{mode}.csv"):
+        new = not dest.exists()
+        with open(dest, "a", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=LOAD_FIELDS)
+            if new:
+                w.writeheader()
+            w.writerow(row)
+    print(f"[load] {phase}: loadavg {row['load1']} {row['load5']} {row['load15']}  governor={gov} power_mode={mode}  "
+          f"cpu0={row['cpu0_scaling_cur_freq_khz']}kHz  gpu {row['gpu_sm_clock_mhz']}MHz {row['gpu_temp_c']}C {row['gpu_pstate']}")
     return row
 
 
@@ -119,7 +172,7 @@ def run_geometry() -> None:
 
 
 # ============================================================ train step
-def run_train_step_child(amp: bool, cudnn_bench: bool, order: int, reps: int = 10, warm: int = 3) -> None:
+def run_train_step_child(amp: bool, cudnn_bench: bool, order: int, reps: int = 10, warm: int = 3, out_csv: Path | None = None) -> None:
     torch.manual_seed(SEED); np.random.seed(SEED)
     torch.set_num_threads(TORCH_THREADS)
     torch.backends.cudnn.benchmark = cudnn_bench
@@ -151,22 +204,28 @@ def run_train_step_child(amp: bool, cudnn_bench: bool, order: int, reps: int = 1
             torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
             t0 = time.perf_counter(); step(); torch.cuda.synchronize()
             ms = (time.perf_counter() - t0) * 1e3
+            mode, gov = detect_power_mode()
             rows.append({"run_order": order, "precision": "fp16_amp" if amp else "fp32", "cudnn_benchmark": int(cudnn_bench), "dishes_per_batch": B,
                          "views_per_dish": V, "repeat": r, "step_time_ms": ms, "peak_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
                          "peak_reserved_mib": torch.cuda.max_memory_reserved() / 2**20, "warmup_peak_allocated_mib": warm_peak,
-                         "torch_threads": TORCH_THREADS, "loadavg1": loadavg().split()[0]})
-        append_rows(DATA / "train_step_raw.csv", rows)
+                         "torch_threads": TORCH_THREADS, "loadavg1": loadavg().split()[0],
+                         "power_mode": mode, "cpu_governor": gov, "run_id": f"exp002_{now_tehran()[:10]}_{mode}",
+                         "measured_at_tehran": now_tehran(),
+                         "protocol": "exp002_measure (synthetic dummy_inputs; torch threads=4; GradScaler; per-repeat peak after warmup)"})
+        append_rows(out_csv or (DATA / f"train_step_raw_{detect_power_mode()[0]}.csv"), rows)
         print(f"  amp={amp} cudnn_bench={cudnn_bench} B={B}: {np.mean([x['step_time_ms'] for x in rows]):.1f} ms, peak {np.mean([x['peak_allocated_mib'] for x in rows]):.0f} MiB")
 
 
 def run_train_step() -> None:
-    p = DATA / "train_step_raw.csv"
+    mode, _gov = require_performance_or_exit()
+    p = DATA / f"train_step_raw_{mode}.csv"
     if p.exists():
         p.unlink()
     order = 0
     for amp, bench in ((0, 0), (1, 0), (0, 1), (1, 1)):
         wait_quiet(); log_load(f"train_step amp={amp} cudnn_bench={bench}:start")
-        subprocess.run([sys.executable, __file__, "_train_child", "--amp", str(amp), "--bench", str(bench), "--order", str(order)], check=True)
+        subprocess.run([sys.executable, __file__, "_train_child", "--amp", str(amp), "--bench", str(bench),
+                        "--order", str(order), "--out-csv", str(p)], check=True)
         log_load(f"train_step amp={amp} cudnn_bench={bench}:end")
         order += 1
 
@@ -223,15 +282,21 @@ def run_latency() -> None:
                         gpu.cpu(); ts = timed(lambda: gpu(*x), warm, max(iters, 20) if iters < 50 else iters, False); gpu.cuda()
                     else:
                         ts = timed(blocks[backend][0], warm, iters, False)
+                mode, gov = detect_power_mode()
                 for i, t in enumerate(ts):
                     rows.append({"backbone": backbone, "backend": backend, "views_K": k, "iter": i, "latency_ms": t, "loadavg1_at_block_start": la,
-                                 "torch_threads": TORCH_THREADS, "ort_threads": ORT_THREADS})
-                print(f"  {backbone} K={k} {backend}: median {np.median(ts):.2f} ms (n={len(ts)}, load1={la})")
+                                 "torch_threads": TORCH_THREADS, "ort_threads": ORT_THREADS,
+                                 "power_mode": mode, "cpu_governor": gov,
+                                 "run_id": f"exp002_{now_tehran()[:10]}_{mode}",
+                                 "measured_at_tehran": now_tehran(),
+                                 "protocol": "exp002_measure (synthetic dummy_inputs; ORT intra_op=4; torch threads=4; cudnn.benchmark=False)"})
+                print(f"  {backbone} K={k} {backend}: median {np.median(ts):.2f} ms (n={len(ts)}, load1={la}, power_mode={mode})")
             gpu.cpu()
         log_load(f"latency {backbone}:end")
         onnx_path.unlink()
     tmp.rmdir()
-    write_csv(DATA / "latency_raw.csv", rows)
+    mode, _ = detect_power_mode()
+    write_csv(DATA / f"latency_raw_{mode}.csv", rows)
 
 
 # ============================================================ onnx / params
@@ -291,17 +356,27 @@ def run_onnx() -> None:
     log_load("onnx:end")
 
 
+ALLOW_ANY_GOVERNOR = False
+
+
 def main() -> None:
+    global ALLOW_ANY_GOVERNOR
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["all", "geometry", "train_step", "latency", "onnx", "_train_child"])
     ap.add_argument("--amp", type=int, default=0); ap.add_argument("--bench", type=int, default=0); ap.add_argument("--order", type=int, default=0)
+    ap.add_argument("--out-csv", type=str, default="")
+    ap.add_argument("--allow-any-governor", action="store_true",
+                    help="do not abort when the CPU governor is not 'performance' (results are still tagged)")
     a = ap.parse_args()
+    ALLOW_ANY_GOVERNOR = bool(a.allow_any_governor)
     DATA.mkdir(parents=True, exist_ok=True); LOGS.mkdir(parents=True, exist_ok=True)
     cv2.setNumThreads(1)
     if a.stage == "_train_child":
-        run_train_step_child(bool(a.amp), bool(a.bench), a.order); return
+        run_train_step_child(bool(a.amp), bool(a.bench), a.order, out_csv=Path(a.out_csv) if a.out_csv else None); return
+    mode, gov = require_performance_or_exit()
     t0 = time.time()
     if a.stage == "all":
+        # never delete historical per-mode load logs; only start a fresh combined file for this session
         (DATA / "load_log.csv").unlink(missing_ok=True)
     if a.stage in ("all", "geometry"):
         run_geometry()
@@ -311,10 +386,11 @@ def main() -> None:
         run_latency()
     if a.stage in ("all", "onnx"):
         run_onnx()
-    write_json(LOGS / f"measure_{a.stage}_provenance.json", {**provenance("ml/scripts/report/exp002_measure.py " + a.stage),
+    write_json(LOGS / f"measure_{a.stage}_{mode}_provenance.json", {**provenance("ml/scripts/report/exp002_measure.py " + a.stage),
                "wall_seconds": round(time.time() - t0, 1), "seed": SEED, "torch_threads": TORCH_THREADS, "ort_threads": ORT_THREADS,
                "cv2_threads_default_for_measure": 1, "model_init": "random weights (pretrained=False), seed 0",
-               "inputs": "synthetic random uint8 images for latency/training-step; real samples for geometry + parity-real"})
+               "inputs": "synthetic random uint8 images for latency/training-step; real samples for geometry + parity-real",
+               "power_mode": mode, "cpu_governor": gov})
 
 
 if __name__ == "__main__":

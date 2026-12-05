@@ -52,8 +52,10 @@ pairs = [
     ("exp002_geometry_features", E2 / "figures" / "geometry_features", E2 / "data" / "geometry_features.csv"),
     ("exp002_geometry_timing", E2 / "figures" / "geometry_timing", E2 / "data" / "geometry_timing_raw.csv"),
     ("exp002_train_step_fp32_vs_fp16", E2 / "figures" / "train_step_fp32_vs_fp16", E2 / "data" / "train_step_raw.csv"),
-    ("exp002_latency_boxplot", E2 / "figures" / "latency_boxplot", E2 / "data" / "latency_raw.csv"),
-    ("exp002_latency_backbones_k1", E2 / "figures" / "latency_backbones_k1", E2 / "data" / "latency_raw.csv"),
+    ("exp002_latency_boxplot", E2 / "figures" / "latency_boxplot", E2 / "data" / "latency_summary.csv"),
+    ("exp002_latency_backbones_k1", E2 / "figures" / "latency_backbones_k1", E2 / "data" / "latency_summary.csv"),
+    ("exp002_latency_power_mode", E2 / "figures" / "latency_power_mode", E2 / "data" / "latency_power_mode_comparison.csv"),
+    ("exp002_train_step_power_mode", E2 / "figures" / "train_step_power_mode", E2 / "data" / "train_step_power_mode_comparison.csv"),
     ("exp002_onnx_parity", E2 / "figures" / "onnx_parity", E2 / "data" / "onnx_parity_random_inputs.csv"),
     ("exp002_model_size", E2 / "figures" / "model_size", E2 / "data" / "model_params_onnx.csv"),
 ]
@@ -75,6 +77,8 @@ extra_tables = {"env_environment": E0 / "data" / "environment.csv", "n5k_summary
                 "n5k_atwater_summary": N5K / "data" / "atwater_summary.csv", "n5k_image_integrity": N5K / "data" / "image_integrity.csv",
                 "n5k_depth_summary": N5K / "data" / "depth_summary.csv", "n5k_paper_table2_vs_ours_means": N5K / "data" / "paper_table2_vs_ours_means.csv",
                 "exp002_train_step_summary": E2 / "data" / "train_step_summary.csv", "exp002_latency_summary": E2 / "data" / "latency_summary.csv",
+                "exp002_latency_power_mode": E2 / "data" / "latency_power_mode_comparison.csv",
+                "exp002_train_step_power_mode": E2 / "data" / "train_step_power_mode_comparison.csv",
                 "exp002_geometry_timing_summary": E2 / "data" / "geometry_timing_summary.csv", "exp002_onnx_parity_summary": E2 / "data" / "onnx_parity_summary.csv",
                 "exp002_onnx_parity_real_samples": E2 / "data" / "onnx_parity_real_samples.csv", "v1_samples_inventory": V1 / "data" / "samples_inventory.csv",
                 "v1_expected_manifest_schema": V1 / "data" / "expected_manifest_schema.csv", "paper_nutrition5k_table3": LIT / "nutrition5k_paper_table3.csv"}
@@ -87,7 +91,9 @@ sheets = {"environment": "env_environment", "n5k_split_counts": "n5k_split_count
           "n5k_image_integrity": "n5k_image_integrity", "n5k_depth": "n5k_depth_summary", "n5k_baseline_vs_paper": "n5k_baseline_vs_paper",
           "n5k_means_vs_paper": "n5k_paper_table2_vs_ours_means", "paper_table3": "paper_nutrition5k_table3", "v1_samples": "v1_samples_inventory",
           "v1_manifest_schema": "v1_expected_manifest_schema", "geometry_features": "exp002_geometry_features", "geometry_timing": "exp002_geometry_timing_summary",
-          "train_step": "exp002_train_step_summary", "latency": "exp002_latency_summary", "onnx_parity": "exp002_onnx_parity_summary",
+          "train_step": "exp002_train_step_summary", "latency": "exp002_latency_summary",
+          "latency_power_mode": "exp002_latency_power_mode", "train_step_power_mode": "exp002_train_step_power_mode",
+          "onnx_parity": "exp002_onnx_parity_summary",
           "model_params_onnx": "exp002_model_size"}
 src_of = {"n5k_split_counts": "n5k_split_counts"}
 with pd.ExcelWriter(REPORT / "workbook.xlsx", engine="openpyxl") as xw:

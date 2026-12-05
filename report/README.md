@@ -15,7 +15,7 @@ Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k an
 | Dataset card: v1 samples (pending) | [datasets/v1_samples.md](datasets/v1_samples.md) |
 | EXP-000 environment (hardware/software) | [experiments/EXP-000_environment/](experiments/EXP-000_environment/README.md) |
 | EXP-001 Nutrition5k audit | [experiments/EXP-001_nutrition5k_audit/](experiments/EXP-001_nutrition5k_audit/README.md) |
-| EXP-002 v1 pipeline smoke + performance | [experiments/EXP-002_v1_pipeline_smoke/](experiments/EXP-002_v1_pipeline_smoke/README.md) |
+| EXP-002 v1 pipeline smoke + performance (incl. CPU-governor comparison) | [experiments/EXP-002_v1_pipeline_smoke/](experiments/EXP-002_v1_pipeline_smoke/README.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
 | Key tables as Excel workbook | [workbook.xlsx](workbook.xlsx) (sheet `index` lists the source CSV of each sheet) |
@@ -40,12 +40,15 @@ Needs the HDD mounted (`udisksctl mount -b /dev/sda3`) and the project venv (`cd
 ```bash
 python exp000_environment.py       # EXP-000 environment.csv
 python nutrition5k_audit.py        # EXP-001: tables + figures from the processed manifests on the HDD
-python exp002_measure.py all       # EXP-002 raw benchmarks (~6 min; close heavy apps first; sequential)
-python exp002_figures.py           # EXP-002 summaries + figures from the CSVs
+# EXP-002: confirm every CPU is on the "performance" governor first (cpupower-gui).
+# The script aborts otherwise; --allow-any-governor tags the run but is not official.
+python exp002_measure.py all       # geometry + train_step + latency + onnx (~6 min; close heavy apps; sequential)
+# or, to re-time only: python exp002_measure.py train_step && python exp002_measure.py latency
+python exp002_figures.py           # summaries + figures from the CSVs (including the power-mode comparison)
 python v1_samples_card.py          # v1 samples card data (private gallery goes to report/private/)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
-Figures never need hand editing; to change a chart edit the script and re-run.
+Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.
 
 ## Reproducibility facts
 Seeds: benchmarks seed 0; training seed `42` (config). Code state: ml commit `42af6da` plus later commits (see `git log`). Hardware/software: EXP-000.

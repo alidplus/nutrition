@@ -19,3 +19,6 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
 - **Style:** type hints, short docstrings that state shapes/units, no dead code, keep functions small and fast (pre-processing target < 5 ms/photo).
 - **Tests:** `scripts/smoke_test.py` must pass after any change to geometry, dataset, model or export.
 - **Dependencies:** add with `uv add <pkg>` (commits `pyproject.toml` + `uv.lock`); keep `torch==2.6.0` / `torchvision==0.21.0` from the cu124 index.
+
+## Benchmarks
+Official latency and training-step timings must run with the CPU governor set to `performance` (cpupower-gui). `ml/scripts/report/exp002_measure.py` logs `cpu_governor` / `power_mode` on every row and exits if the governor is not performance (override: `--allow-any-governor`). Raw files are tagged `*_raw_<power_mode>.csv` so one mode never overwrites the other.
