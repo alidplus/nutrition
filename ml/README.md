@@ -1,0 +1,37 @@
+# nutrition-ml (v1) - the `ml/` part of the nutrition-ai repo
+
+Food detection + volume (mL) estimation for 4 Iranian dishes — پلو `polo`, قورمه `ghormeh`, قیمه `gheymeh`,
+استانبولی `estamboli` — on 6 plate types, from **one or more photos** of a dish. Training only (no serving code yet).
+
+## Pipeline
+1. **Stage 1 – YOLO11n-seg** (`src/nutrition_ml/train_seg.py`): segments the food (4 classes) and the plate (6 classes).
+2. **Geometry** (`src/nutrition_ml/geometry.py`): ~1 ms/photo; 14 scale-free features from the plate + food masks
+   (area ratios, plate aspect ≈ camera angle, offsets, solidity…) and a square 5-channel crop `[R,G,B,food,plate]`.
+3. **Stage 2 – FastMultiViewVolumeNet** (`src/nutrition_ml/models/volume_net.py`): MobileNetV3 per view + geometry MLP +
+   class embeddings, gated attention pooling over K ≥ 1 views → volume (mL). Exports to a single ONNX graph with
+   dynamic batch and view count; pixel / feature normalisation is inside the graph.
+
+## Data
+Bulk data stays on the HDD (`/run/media/ali/STORAGE/nutrition`, see `configs/v1.yaml`). The training manifest is a CSV,
+one row per photo:
+
+| dish_id | image_path | dish_mask_path | food_mask_path | food_class | plate_type | volume_ml |
+|---|---|---|---|---|---|---|
+
+Photos of the same dish share `dish_id`; splits are made per dish (no leakage). `food_class` accepts English ids or Persian names.
+
+## Commands
+```bash
+uv sync                                                    # env: Python 3.12, torch 2.6.0+cu124 (supports the GTX 1050, sm_61)
+uv run python scripts/smoke_test.py                        # end-to-end check on the sample triplets
+uv run python scripts/bench_latency.py                     # inference latency only
+uv run python -m nutrition_ml.train_seg convert            # masks -> YOLO polygons (uses paths.manifest)
+uv run python -m nutrition_ml.train_seg train              # stage 1
+uv run python -m nutrition_ml.train_volume                 # stage 2 (+ test metrics, K=1 vs K>=2)
+uv run python -m nutrition_ml.export --ckpt runs/volume/<run>/best.pt --out runs/volume/<run>/volume_net.onnx
+uv run python -m nutrition_ml.train_seg export --weights runs/seg/v1/weights/best.pt
+```
+Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
+
+Note: on the GTX 1050 (Pascal) fp16 AMP is ~2.5x slower than fp32 (it saves ~43% VRAM, but fp32 at batch 8x4 views needs only ~1.5 GiB), so `amp: auto`
+keeps it off there and turns it on automatically on newer (sm_70+) GPUs. Measurements: `report/experiments/EXP-002_v1_pipeline_smoke`.

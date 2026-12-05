@@ -1,0 +1,22 @@
+# Python / env
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Training outputs & weights (data lives on the HDD, not in git)
+runs/
+checkpoints/
+data/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
