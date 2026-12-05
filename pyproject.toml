@@ -18,6 +18,8 @@ dependencies = [
     "onnxruntime>=1.20",
     "pyyaml>=6.0",
     "tqdm>=4.66",
+    "matplotlib>=3.9",
+    "openpyxl>=3.1",
 ]
 
 [tool.uv.sources]

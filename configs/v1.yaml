@@ -57,7 +57,7 @@ volume:
 
 train:
   device: cuda
-  amp: auto               # auto = fp16 only on sm_70+; measured on GTX 1050 (sm_61): fp16 is ~2.5x SLOWER and uses MORE VRAM
+  amp: auto               # auto = fp16 only on sm_70+; measured on GTX 1050 (sm_61): fp16 is ~2.5x SLOWER (uses ~43% less VRAM, but fp32 already fits) - see report EXP-002
   epochs: 60
   batch_size: 8           # dishes per batch; each has up to max_views photos
   lr: 3.0e-4

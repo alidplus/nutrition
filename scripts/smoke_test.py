@@ -7,7 +7,8 @@
 3. MultiViewVolumeDataset -> FastMultiViewVolumeNet forward/backward on CUDA fp16, K=1 and K=2
 4. latency per dish: GPU fp32/fp16, CPU PyTorch, CPU ONNX Runtime
 5. ONNX export (dynamic batch + views), onnxruntime parity, temp file removed
-6. training-step time + VRAM for a full batch, fp16 AMP vs fp32
+6. training-step time + VRAM for a full batch, fp16 AMP vs fp32 (single run, cudnn.benchmark=True: its peak memory
+   includes autotuning workspace; see report EXP-002 for the controlled measurement)
 """
 from __future__ import annotations
 

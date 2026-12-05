@@ -1,4 +1,4 @@
-# nutrition-ml (v1)
+# nutrition-ml (v1) - the `ml/` part of the nutrition-ai repo
 
 Food detection + volume (mL) estimation for 4 Iranian dishes — پلو `polo`, قورمه `ghormeh`, قیمه `gheymeh`,
 استانبولی `estamboli` — on 6 plate types, from **one or more photos** of a dish. Training only (no serving code yet).
@@ -33,5 +33,5 @@ uv run python -m nutrition_ml.train_seg export --weights runs/seg/v1/weights/bes
 ```
 Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
 
-Note: on the GTX 1050 (Pascal) fp16 AMP is slower and uses more VRAM than fp32, so `amp: auto` keeps it off there and
-turns it on automatically on newer (sm_70+) GPUs.
+Note: on the GTX 1050 (Pascal) fp16 AMP is ~2.5x slower than fp32 (it saves ~43% VRAM, but fp32 at batch 8x4 views needs only ~1.5 GiB), so `amp: auto`
+keeps it off there and turns it on automatically on newer (sm_70+) GPUs. Measurements: `report/experiments/EXP-002_v1_pipeline_smoke`.

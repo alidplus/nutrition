@@ -1,0 +1,21 @@
+# ml/AGENTS.md - code-level conventions
+
+Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers the code in `ml/`.
+
+- **Layout:** package `src/nutrition_ml/` (`config.py`, `geometry.py`, `data/dataset.py`, `models/volume_net.py`, `train_seg.py`,
+  `train_volume.py`, `export.py`). Entry points are `python -m nutrition_ml.<module>`; one-off scripts live in `scripts/`,
+  report-generating scripts in `scripts/report/` (they import `_common.py`).
+- **Config:** everything tunable is in `configs/v1.yaml`; override from the CLI with `--set a.b=value`. Do not hard-code paths
+  (use `paths.*`; relative paths resolve against `ml/`). No absolute `~/www/...` paths in code or docs.
+- **Manifest schema** (one row per photo): `dish_id, image_path, dish_mask_path, food_mask_path, food_class, plate_type, volume_ml`.
+  Validate with `data.dataset.load_manifest`; split with `split_by_dish` (never by photo).
+- **Masks** are JPEG-compressed: always threshold `> 127` (`geometry.binarize`). Geometry features are scale-free ratios.
+- **Model I/O contract** (also the ONNX contract): inputs `images[B,V,5,224,224]` (0..255; R,G,B,food,dish), `geo[B,V,14]`,
+  `food_idx[B,V]`, `plate_idx[B,V]` (index n = unknown), `view_mask[B,V]`; outputs `volume_ml, view_attn, food_logits, plate_logits`.
+  Normalisation lives inside the model. If you change the contract, update `export.py`, the parity check and the smoke test.
+- **Precision:** fp32 by default on this GPU (`amp: auto`). Never turn fp16 on for the GTX 1050 without re-measuring.
+- **Determinism / provenance:** seed via `cfg.seed`; training saves `config.yaml`, `manifest_with_splits.csv`, `metrics.json`, `best.pt`
+  under `runs/` (gitignored). Copy the metrics and CSVs you need into `report/experiments/EXP-NNN_*`.
+- **Style:** type hints, short docstrings that state shapes/units, no dead code, keep functions small and fast (pre-processing target < 5 ms/photo).
+- **Tests:** `scripts/smoke_test.py` must pass after any change to geometry, dataset, model or export.
+- **Dependencies:** add with `uv add <pkg>` (commits `pyproject.toml` + `uv.lock`); keep `torch==2.6.0` / `torchvision==0.21.0` from the cu124 index.
