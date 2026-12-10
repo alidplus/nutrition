@@ -34,7 +34,8 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
 /run/media/ali/STORAGE/nutrition/   DATA (HDD, outside git)
     nutrition5k/              downloaded subset of Nutrition5k (+ processed/ manifests)
     samples/                  Ali's 2 sample triplets (private; never commit)
-    v1/                       (future) Ali's dataset, manifest.csv, generated YOLO labels
+    labeled/                  Ali's v1 dataset as delivered (READ-ONLY; see report/datasets/v1_labeled.md)
+    v1/                       (future) manifest.csv, overrides.csv, generated YOLO labels
 ```
 **Data location and limits:** the HDD partition is **vfat/FAT32**: max **4 GB per file**, **no symlinks**, no Unix permissions.
 Keep checkpoints and archives < 4 GB there (checkpoints normally live in `ml/runs/` on the SSD). It must be mounted

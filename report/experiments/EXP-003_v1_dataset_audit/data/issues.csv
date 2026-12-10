@@ -1,0 +1,987 @@
+issue_type,severity,sample_id,location,detail
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-1,ESTAMBOLI-1,Excel 268 vs raw jpg 269
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-2,ESTAMBOLI-2,Excel 158 vs raw jpg 159
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-4,ESTAMBOLI-4,Excel 182 vs raw jpg 199
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-6,ESTAMBOLI-6,Excel 214 vs raw jpg 215
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-7,ESTAMBOLI-7,Excel 83 vs raw jpg 84
+excel_volume1_value_missing,low,ESTAMBOLI-7,ESTAMBOLI-7,only '±10' given
+excel_volume1_value_missing,low,ESTAMBOLI-8,ESTAMBOLI-8,only '±10' given
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-9,ESTAMBOLI-9,Excel 105 vs raw jpg 109
+excel_labeled_vs_annotated_count,medium,ESTAMBOLI-9,ESTAMBOLI-9,Excel 36 vs annotated jpg 39
+excel_volume1_value_missing,low,ESTAMBOLI-9,ESTAMBOLI-9,only '±10' given
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-10,ESTAMBOLI-10,Excel 159 vs raw jpg 160
+excel_labeled_vs_annotated_count,medium,ESTAMBOLI-10,ESTAMBOLI-10,Excel 39 vs annotated jpg 36
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-11,ESTAMBOLI-11,Excel 178 vs raw jpg 185
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-12,ESTAMBOLI-12,Excel 348 vs raw jpg 349
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-13,ESTAMBOLI-13,Excel 153 vs raw jpg 183
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-14,ESTAMBOLI-14,Excel 200 vs raw jpg 202
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-15,ESTAMBOLI-15,Excel 185 vs raw jpg 186
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-16,ESTAMBOLI-16,Excel 244 vs raw jpg 245
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-17,ESTAMBOLI-17,Excel 175 vs raw jpg 176
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-18,ESTAMBOLI-18,Excel 376 vs raw jpg 377
+excel_total_pictures_vs_raw_count,low,ESTAMBOLI-21,ESTAMBOLI-21,Excel 252 vs raw jpg 253
+excel_total_pictures_vs_raw_count,low,GHEIMEH-1,GHEIMEH-1,Excel 314 vs raw jpg 316
+excel_total_pictures_vs_raw_count,low,GHEIMEH-3,GHEIMEH-3,Excel 182 vs raw jpg 183
+food_tag_mismatch,high,GHEIMEH-4a,GHEIMEH-4a,food tags ['GHORMEH'] in GHEIMEH folder
+excel_date_vs_exif_date,low,GHEIMEH-4a,GHEIMEH-4a,Excel 1404/11/25 = 2026-02-14 vs EXIF first photo 2026-02-13
+excel_total_pictures_vs_raw_count,low,GHEIMEH-4b,GHEIMEH-4b,Excel 323 vs raw jpg 324
+excel_total_pictures_vs_raw_count,low,GHEIMEH-5,GHEIMEH-5,Excel 217 vs raw jpg 218
+excel_total_pictures_vs_raw_count,low,GHEIMEH-6,GHEIMEH-6,Excel 310 vs raw jpg 311
+excel_whitespace_in_plate,low,GHEIMEH-6,GHEIMEH-6,' black'
+excel_total_pictures_vs_raw_count,low,GHEIMEH-7,GHEIMEH-7,Excel 169 vs raw jpg 171
+excel_volume1_value_missing,low,GHEIMEH-7,GHEIMEH-7,only '±10' given
+excel_date_vs_exif_date,low,GHEIMEH-7,GHEIMEH-7,Excel 1404/11/18 = 2026-02-07 vs EXIF first photo 2026-01-08
+excel_total_pictures_vs_raw_count,low,GHEIMEH-8a,GHEIMEH-8a,Excel 159 vs raw jpg 160
+excel_total_pictures_vs_raw_count,low,GHEIMEH-8b,GHEIMEH-8b,Excel 379 vs raw jpg 380
+excel_total_pictures_vs_raw_count,low,GHEIMEH-9,GHEIMEH-9,Excel 208 vs raw jpg 209
+excel_total_pictures_vs_raw_count,low,GHEIMEH-10a,GHEIMEH-10a,Excel 178 vs raw jpg 182
+excel_total_pictures_vs_raw_count,low,GHEIMEH-10b,GHEIMEH-10b,Excel 125 vs raw jpg 128
+excel_total_pictures_vs_raw_count,low,GHEIMEH-11,GHEIMEH-11,Excel 203 vs raw jpg 204
+annotated_folder_without_png_masks,high,GHEIMEH-12b,GHEIMEH-12b,"39 jpg, masks only inside zip (n_zip=1)"
+excel_total_pictures_vs_raw_count,low,GHEIMEH-12b,GHEIMEH-12b,Excel 436 vs raw jpg 437
+excel_total_pictures_vs_raw_count,low,GHEIMEH-13,GHEIMEH-13,Excel 202 vs raw jpg 203
+excel_total_pictures_vs_raw_count,low,GHEIMEH-14,GHEIMEH-14,Excel 185 vs raw jpg 186
+excel_date_vs_exif_date,low,GHEIMEH-14,GHEIMEH-14,Excel 1404/12/01 = 2026-02-20 vs EXIF first photo 2026-02-11
+excel_total_pictures_vs_raw_count,low,GHEIMEH-15a,GHEIMEH-15a,Excel 122 vs raw jpg 123
+excel_volume1_value_missing,low,GHEIMEH-15a,GHEIMEH-15a,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHEIMEH-15b,GHEIMEH-15b,Excel 260 vs raw jpg 263
+excel_total_pictures_vs_raw_count,low,GHEIMEH-16,GHEIMEH-16,Excel 199 vs raw jpg 200
+excel_total_pictures_vs_raw_count,low,GHEIMEH-17,GHEIMEH-17,Excel 382 vs raw jpg 383
+excel_total_pictures_vs_raw_count,low,GHEIMEH-18,GHEIMEH-18,Excel 108 vs raw jpg 112
+excel_volume1_value_missing,low,GHEIMEH-18,GHEIMEH-18,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHEIMEH-19a,GHEIMEH-19a,Excel 372 vs raw jpg 373
+excel_total_pictures_vs_raw_count,low,GHEIMEH-19b,GHEIMEH-19b,Excel 208 vs raw jpg 209
+excel_total_pictures_vs_raw_count,low,GHEIMEH-20,GHEIMEH-20,Excel 197 vs raw jpg 198
+excel_volume1_value_missing,low,GHEIMEH-20,GHEIMEH-20,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHEIMEH-21,GHEIMEH-21,Excel 341 vs raw jpg 342
+excel_total_pictures_vs_raw_count,low,GHORMEH-1,GHORMEH-1,Excel 228 vs raw jpg 229
+excel_date_vs_exif_date,low,GHORMEH-1,GHORMEH-1,Excel 1404/11/24 = 2026-02-13 vs EXIF first photo 2026-02-12
+excel_total_pictures_vs_raw_count,low,GHORMEH-2,GHORMEH-2,Excel 191 vs raw jpg 192
+multiple_zips,medium,GHORMEH-3,GHORMEH-3,2 export zips (which one is final?)
+excel_date_vs_exif_date,low,GHORMEH-3,GHORMEH-3,Excel 1404/11/17 = 2026-02-06 vs EXIF first photo 2026-02-02
+excel_total_pictures_vs_raw_count,low,GHORMEH-4,GHORMEH-4,Excel 179 vs raw jpg 180
+excel_total_pictures_vs_raw_count,low,GHORMEH-5,GHORMEH-5,Excel 231 vs raw jpg 232
+excel_total_pictures_vs_raw_count,low,GHORMEH-6,GHORMEH-6,Excel 326 vs raw jpg 327
+excel_whitespace_in_plate,low,GHORMEH-6,GHORMEH-6,' black'
+excel_total_pictures_vs_raw_count,low,GHORMEH-7,GHORMEH-7,Excel 178 vs raw jpg 179
+excel_total_pictures_vs_raw_count,low,GHORMEH-8,GHORMEH-8,Excel 189 vs raw jpg 190
+excel_total_pictures_vs_raw_count,low,GHORMEH-9,GHORMEH-9,Excel 110 vs raw jpg 112
+excel_volume1_value_missing,low,GHORMEH-9,GHORMEH-9,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHORMEH-10,GHORMEH-10,Excel 115 vs raw jpg 117
+excel_volume1_value_missing,low,GHORMEH-10,GHORMEH-10,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHORMEH-11a,GHORMEH-11a,Excel 222 vs raw jpg 227
+excel_total_pictures_vs_raw_count,low,GHORMEH-11b,GHORMEH-11b,Excel 143 vs raw jpg 153
+excel_labeled_vs_annotated_count,medium,GHORMEH-11b,GHORMEH-11b,Excel 39 vs annotated jpg 40
+excel_total_pictures_vs_raw_count,low,GHORMEH-12a,GHORMEH-12a,Excel 250 vs raw jpg 206
+excel_date_vs_exif_date,low,GHORMEH-12a,GHORMEH-12a,Excel 1404/11/05 = 2026-01-25 vs EXIF first photo 2026-02-24
+excel_total_pictures_vs_raw_count,low,GHORMEH-12b,GHORMEH-12b,Excel 259 vs raw jpg 260
+excel_total_pictures_vs_raw_count,low,GHORMEH-13,GHORMEH-13,Excel 109 vs raw jpg 110
+excel_volume1_value_missing,low,GHORMEH-13,GHORMEH-13,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHORMEH-15a,GHORMEH-15a,Excel 179 vs raw jpg 180
+excel_total_pictures_vs_raw_count,low,GHORMEH-15b,GHORMEH-15b,Excel 275 vs raw jpg 277
+excel_total_pictures_vs_raw_count,low,GHORMEH-16,GHORMEH-16,Excel 236 vs raw jpg 237
+excel_total_pictures_vs_raw_count,low,GHORMEH-17a,GHORMEH-17a,Excel 145 vs raw jpg 146
+excel_total_pictures_vs_raw_count,low,GHORMEH-17b,GHORMEH-17b,Excel 165 vs raw jpg 166
+excel_volume3_missing,high,GHORMEH-17b,GHORMEH-17b,
+excel_volume1_value_missing,low,GHORMEH-17b,GHORMEH-17b,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHORMEH-18,GHORMEH-18,Excel 301 vs raw jpg 307
+excel_total_pictures_vs_raw_count,low,GHORMEH-19,GHORMEH-19,Excel 234 vs raw jpg 235
+excel_total_pictures_vs_raw_count,low,GHORMEH-20,GHORMEH-20,Excel 92 vs raw jpg 93
+excel_volume1_value_missing,low,GHORMEH-20,GHORMEH-20,only '±10' given
+excel_total_pictures_vs_raw_count,low,GHORMEH-21,GHORMEH-21,Excel 257 vs raw jpg 258
+multiple_zips,medium,POLO-1a,POLO-1a,2 export zips (which one is final?)
+excel_total_pictures_vs_raw_count,low,POLO-1a,POLO-1a,Excel 74 vs raw jpg 77
+excel_volume1_value_missing,low,POLO-1a,POLO-1a,only '±10' given
+excel_total_pictures_vs_raw_count,low,POLO-1b,POLO-1b,Excel 111 vs raw jpg 113
+excel_volume1_value_missing,low,POLO-1b,POLO-1b,only '±10' given
+excel_total_pictures_vs_raw_count,low,POLO-2a,POLO-2a,Excel 121 vs raw jpg 123
+excel_volume1_value_missing,low,POLO-2a,POLO-2a,only '±10' given
+annotated_folder_without_zip,low,POLO-2b,POLO-2b,no Label Studio export zip kept
+excel_total_pictures_vs_raw_count,low,POLO-2b,POLO-2b,Excel 196 vs raw jpg 197
+excel_volume1_value_missing,low,POLO-2b,POLO-2b,only '±10' given
+excel_total_pictures_vs_raw_count,low,POLO-3,POLO-3,Excel 135 vs raw jpg 136
+excel_volume1_value_missing,low,POLO-4,POLO-4,only '±10' given
+excel_volume1_value_missing,low,POLO-5,POLO-5,only '±10' given
+excel_total_pictures_vs_raw_count,low,POLO-6,POLO-6,Excel 108 vs raw jpg 109
+excel_volume1_value_missing,low,POLO-6,POLO-6,only '±10' given
+filename_weight_inconsistent,medium,POLO-7,POLO-7,"weights in filenames [175, 200]"
+excel_weight_vs_majority_filename_weight,high,POLO-7,POLO-7,"Excel 200 g vs filenames {175: 166, 200: 14} (majority 175 g)"
+excel_total_pictures_vs_raw_count,low,POLO-8,POLO-8,Excel 294 vs raw jpg 295
+excel_total_pictures_vs_raw_count,low,POLO-9,POLO-9,Excel 178 vs raw jpg 179
+excel_total_pictures_vs_raw_count,low,POLO-11,POLO-11,Excel 167 vs raw jpg 168
+excel_total_pictures_vs_raw_count,low,POLO-12,POLO-12,Excel 197 vs raw jpg 198
+excel_total_pictures_vs_raw_count,low,POLO-13,POLO-13,Excel 137 vs raw jpg 138
+annotated_folder_without_png_masks,high,POLO-14,POLO-14,"39 jpg, masks only inside zip (n_zip=1)"
+excel_total_pictures_vs_raw_count,low,POLO-14,POLO-14,Excel 171 vs raw jpg 172
+excel_total_pictures_vs_raw_count,low,POLO-15,POLO-15,Excel 231 vs raw jpg 232
+excel_total_pictures_vs_raw_count,low,POLO-16,POLO-16,Excel 227 vs raw jpg 196
+excel_total_pictures_vs_raw_count,low,POLO-17,POLO-17,Excel 154 vs raw jpg 156
+excel_total_pictures_vs_raw_count,low,POLO-18,POLO-18,Excel 322 vs raw jpg 323
+excel_total_pictures_vs_raw_count,low,POLO-19,POLO-19,Excel 227 vs raw jpg 228
+excel_total_pictures_vs_raw_count,low,POLO-20,POLO-20,Excel 251 vs raw jpg 253
+excel_total_pictures_vs_raw_count,low,POLO-21,POLO-21,Excel 200 vs raw jpg 201
+excel_header_wrong_food,low,,sheet GHEIMEH,column 'tag color (GHORMEH)'
+excel_source_vocab,low,,sheet GHEIMEH,"['cafeteria', 'home', 'other_person']"
+excel_source_vocab,low,,sheet GHORMEH,"['cafeteria', 'home', 'other_person', 'self_cooked']"
+excel_N_not_consecutive,low,,sheet POLO,"N values [20, 21, 22, 24] (len 23)"
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140706.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140706.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140707.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140707.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140709.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140709.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140712.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140712.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140713.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140713.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140715.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140715.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140716.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140716.jpg,0 B
+jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140717.jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140717.jpg,0 B
+jpeg_unreadable,high,GHORMEH-15b,GHORMEH/GHORMEH-15b/IMG_20260324_181949.jpg,UnidentifiedImageError: cannot identify image file '/run/media/ali/STORAGE/nutrition/labeled/GHORMEH/GHORMEH-15b/IMG_20260324_181949.jpg'
+jpeg_unreadable,high,POLO-13,POLO/POLO-13/polo-250-back-C (6).jpg,OSError: [Errno 22] Invalid argument
+tiny_jpeg,medium,POLO-13,POLO/POLO-13/polo-250-back-C (6).jpg,0 B
+annotated_image_missing_mask,medium,ESTAMBOLI-12,ESTAMBOLI/ESTAMBOLI-12-annonated/estamboli-225-back-C (17).jpg,"has ['container', 'other']"
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-A (28).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-A (33).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-A (37).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-B (22).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-B (31).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-B (36).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-C (16).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-C (3).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-back-C (9).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-A (30).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-A (35).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-A (40).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-B (14).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-B (3).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-B (9).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-C (10).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-C (15).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-front-C (4).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-A (13).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-A (18).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-A (3).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-B (18).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-B (26).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-B (29).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-C (37).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-C (42).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-left-C (45).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-A (20).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-A (26).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-A (31).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-B (15).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-B (21).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-B (24).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-C (1).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-C (15).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-right-C (7).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-top (10).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-top (18).jpg,has []
+annotated_image_missing_mask,high,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-top (3).jpg,has []
+annotated_image_missing_mask,medium,GHEIMEH-21,GHEIMEH/GHEIMEH-21-annonated/gheimeh-300-left-A (33).jpg,"has ['food', 'other']"
+annotated_image_missing_mask,medium,GHEIMEH-4b,GHEIMEH/GHEIMEH-4b-annonated/gheimeh-175-right-B (11).jpg,has ['food']
+annotated_image_missing_mask,high,GHORMEH-11b,GHORMEH/GHORMEH-11b-annonated/ghormeh-225-back-A (3).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-A (30).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-B (10).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-B (2).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-B (7).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-C (13).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-C (2).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-right-C (9).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-top (12).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-top (16).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-18,GHORMEH/GHORMEH-18-annonated/ghormeh-275-top (4).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2).jpg,has []
+annotated_image_missing_mask,high,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6).jpg,has []
+annotated_image_missing_mask,medium,GHORMEH-5,GHORMEH/GHORMEH-5-annonated/ghormeh-175-front-A (9).jpg,has ['food']
+annotated_image_missing_mask,medium,GHORMEH-7,GHORMEH/GHORMEH-7-annonated/ghormeh-200-right-C (5).jpg,has ['food']
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-A (2).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-A (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-A (7).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-B (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-B (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-B (9).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-C (10).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-C (3).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-back-C (6).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-A (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-A (10).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-A (7).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-B (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-B (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-B (8).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-C (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-C (6).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-front-C (9).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-A (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-A (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-A (9).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-B (2).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-B (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-B (8).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-C (12).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-C (2).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-left-C (8).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-A (10).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-A (2).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-A (7).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-B (12).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-B (15).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-B (17).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-C (2).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-C (6).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-right-C (9).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-top (1).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-top (5).jpg,has []
+annotated_image_missing_mask,high,POLO-14,POLO/POLO-14-annonated/polo-250-top (9).jpg,has []
+annotated_image_missing_mask,medium,POLO-5,POLO/POLO-5-annonated/polo-175-left-A (7).jpg,has ['container']
+annotated_image_missing_mask,medium,POLO-6,POLO/POLO-6-annonated/polo-175-top (10).jpg,has ['container']
+mask_without_image,medium,GHEIMEH-4b,GHEIMEH/GHEIMEH-4b-annonated/gheimeh-175-right-B (11)-1-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6)-tag-GHORMEH.png,
+mask_without_image,medium,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6)-tag-GRAY PLATE.png,
+mask_without_image,medium,GHORMEH-5,GHORMEH/GHORMEH-5-annonated/ghormeh-175-front-A (9)-1-tag-PINK PLATE.png,
+mask_without_image,medium,GHORMEH-7,GHORMEH/GHORMEH-7-annonated/ghormeh-200-right-C (5).png,
+mask_without_image,medium,POLO-6,POLO/POLO-6-annonated/polo-175-top (10)-1-tag-POLO.png,
+mask_drawn_on_exif_rotated_image,medium,GHEIMEH-13,GHEIMEH/GHEIMEH-13-annonated/gheimeh-250-top (1)-tag-GHEIMEH.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHEIMEH-13,GHEIMEH/GHEIMEH-13-annonated/gheimeh-250-top (1)-tag-GRAY PLATE.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHEIMEH-19b,GHEIMEH/GHEIMEH-19b-annonated/gheimeh-300-top (10)-tag-GHEIMEH.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHEIMEH-19b,GHEIMEH/GHEIMEH-19b-annonated/gheimeh-300-top (10)-tag-GRAY PLATE.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (2)-tag-GHORMEH.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (2)-tag-PINK PLATE.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (5)-tag-GHORMEH.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (5)-tag-PINK PLATE.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (8)-tag-GHORMEH.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+mask_drawn_on_exif_rotated_image,medium,GHORMEH-14,GHORMEH/GHORMEH-14-annonated/ghormeh-250-top (8)-tag-PINK PLATE.png,"mask 4608x3456 vs stored image 3456x4608, EXIF orientation 8.0"
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-back-A (2).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-back-A (6).jpg,only 0.68 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-back-A (9).jpg,only 0.64 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-front-A (1).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-front-A (5).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-left-A (3).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-left-A (5).jpg,only 0.69 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-left-A (7).jpg,only 0.71 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-right-A (12).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-right-A (14).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-13,ESTAMBOLI/ESTAMBOLI-13-annonated/estamboli-250-right-A (16).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-15,ESTAMBOLI/ESTAMBOLI-15-annonated/estamboli-250-right-A (14).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-15,ESTAMBOLI/ESTAMBOLI-15-annonated/estamboli-250-right-A (2).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-15,ESTAMBOLI/ESTAMBOLI-15-annonated/estamboli-250-right-A (8).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-back-A (11).jpg,only 0.67 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-back-A (2).jpg,only 0.77 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-back-A (6).jpg,only 0.77 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-front-A (10).jpg,only 0.78 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-front-A (14).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-front-A (4).jpg,only 0.75 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-left-A (1).jpg,only 0.69 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-left-A (3).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-left-A (5).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-right-A (10).jpg,only 0.76 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-right-A (3).jpg,only 0.68 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16-annonated/estamboli-275-right-A (7).jpg,only 0.71 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-19,ESTAMBOLI/ESTAMBOLI-19-annonated/estamboli-300-back-A (19).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-19,ESTAMBOLI/ESTAMBOLI-19-annonated/estamboli-300-back-A (20).jpg,only 0.81 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-19,ESTAMBOLI/ESTAMBOLI-19-annonated/estamboli-300-back-A (3).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-19,ESTAMBOLI/ESTAMBOLI-19-annonated/estamboli-300-left-A (2).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-19,ESTAMBOLI/ESTAMBOLI-19-annonated/estamboli-300-left-A (6).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-7,ESTAMBOLI/ESTAMBOLI-7-annonated/estamboli-200-back-A (1).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-7,ESTAMBOLI/ESTAMBOLI-7-annonated/estamboli-200-front-A (1).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,ESTAMBOLI-8,ESTAMBOLI/ESTAMBOLI-8-annonated/estamboli-200-back-A (1).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,GHORMEH-8,GHORMEH/GHORMEH-8-annonated/ghormeh-200-back-B (13).jpg,only 0.51 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-back-A (1).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-back-A (11).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-back-A (6).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-front-A (2).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-front-A (7).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-front-A (9).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-left-A (1).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-left-A (6).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-right-A (11).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-right-A (3).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-10,POLO/POLO-10-annonated/polo-225-right-A (7).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-back-A (1).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-back-A (10).jpg,only 0.77 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-back-A (6).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-front-A (2).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-front-A (5).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-front-A (7).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-left-A (4).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-left-A (7).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-left-A (9).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-right-A (1).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-right-A (6).jpg,only 0.77 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-11,POLO/POLO-11-annonated/polo-225-right-A (8).jpg,only 0.77 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-back-A (1).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-back-A (9).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-front-A (10).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-left-A (2).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-left-A (6).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-13,POLO/POLO-13-annonated/polo-250-right-A (1).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-back-A (2).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-back-A (3).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-back-A (6).jpg,only 0.76 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-front-A (2).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-front-A (5).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-front-A (9).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-left-A (2).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-left-A (4).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-right-A (2).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-right-A (6).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-16,POLO/POLO-16-annonated/polo-275-right-A (9).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-back-A (3).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-back-A (7).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-front-A (2).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-front-A (4).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-front-A (7).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-left-A (1).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-17,POLO/POLO-17-annonated/polo-275-left-A (5).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-back-A (14).jpg,only 0.81 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-back-A (16).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-back-A (18).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-front-A (1).jpg,only 0.72 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-front-A (4).jpg,only 0.78 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-front-A (7).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-left-A (14).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-left-A (17).jpg,only 0.74 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-left-A (19).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-right-A (13).jpg,only 0.70 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-right-A (2).jpg,only 0.72 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-19,POLO/POLO-19-annonated/polo-300-right-A (4).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-A (3).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-A (4).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (3).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (4).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (5).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (3).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (5).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (6).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (1).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (3).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (4).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (3).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (4).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (5).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-A (4).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (10).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (3).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (7).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (4).jpg,only 0.78 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (5).jpg,only 0.78 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (6).jpg,only 0.76 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-20,POLO/POLO-20-annonated/polo-300-back-A (10).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-20,POLO/POLO-20-annonated/polo-300-back-A (4).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-20,POLO/POLO-20-annonated/polo-300-front-A (15).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-A (6).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-A (6).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-A (2).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-front-A (5).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-front-A (6).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-left-A (4).jpg,only 0.80 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-left-A (6).jpg,only 0.79 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-left-A (8).jpg,only 0.81 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-right-A (13).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-2b,POLO/POLO-2b-annonated/polo-150-right-A (14).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-back-A (1).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-back-A (4).jpg,only 0.89 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-back-A (7).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-front-A (3).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-right-A (1).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-right-A (3).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-4,POLO/POLO-4-annonated/polo-175-right-A (7).jpg,only 0.84 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-6,POLO/POLO-6-annonated/polo-175-right-A (1).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-6,POLO/POLO-6-annonated/polo-175-right-A (2).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-6,POLO/POLO-6-annonated/polo-175-right-A (7).jpg,only 0.78 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-back-A (1).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-back-A (4).jpg,only 0.82 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-back-A (7).jpg,only 0.69 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-front-A (11).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-front-A (15).jpg,only 0.90 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-front-A (7).jpg,only 0.83 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-left-A (1).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-left-A (5).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-left-A (7).jpg,only 0.88 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-right-A (3).jpg,only 0.87 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-7,POLO/POLO-7-annonated/polo-175-right-A (5).jpg,only 0.85 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-8,POLO/POLO-8-annonated/polo-200-back-A (3).jpg,only 0.86 of food pixels inside container mask
+food_mask_outside_container,medium,POLO-8,POLO/POLO-8-annonated/polo-200-right-A (3).jpg,only 0.85 of food pixels inside container mask
+annotated_jpg_not_in_raw_folder,medium,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (13).jpg,no same-name file in raw folder
+annotated_jpg_not_in_raw_folder,medium,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (15).jpg,no same-name file in raw folder
+annotated_jpg_not_in_raw_folder,medium,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (17).jpg,no same-name file in raw folder
+annotated_jpg_differs_from_raw,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b-annonated/ghormeh-225-back-A (3).jpg,3909259 vs raw 3229076 B
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-A (6).jpg | POLO/POLO-2a-annonated/polo-150-front-A (6).jpg | Polo_Seg/polo-150-front-A (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-C (7).jpg | POLO/POLO-2a-annonated/polo-150-left-C (7).jpg | Polo_Seg/polo-150-left-C (7).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-A (6).jpg | POLO/POLO-1b-annonated/polo-150-right-A (6).jpg | Polo_Seg_Renamed_1a/images/50.jpg | Polo_Seg_Renamed_1b/images/96.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-C (9).jpg | POLO/POLO-1b-annonated/polo-150-back-C (9).jpg | Polo_Seg_Renamed_1a/images/14.jpg | Polo_Seg_Renamed_1b/images/75.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (9)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-238-annotation-235-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-A (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-A4.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-B (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-B (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/34.png | Polo_Seg_Renamed_1b/masks/86.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-C (2).jpg | POLO/POLO-1a-annonated/Polo-150-left-C (2).jpg | Polo_Seg_Renamed_1a/images/41.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-C (3).jpg | POLO/POLO-2a-annonated/polo-150-left-C (3).jpg | Polo_Seg/polo-150-left-C (3).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-B (9)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-B (9)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-C (13).jpg | POLO/POLO-2a-annonated/polo-150-back-C (13).jpg | Polo_Seg/polo-150-back-C (13).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-C (7).jpg | POLO/POLO-1b-annonated/polo-150-back-C (7).jpg | Polo_Seg_Renamed_1b/images/74.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-A (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-A (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-B (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/52.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-A (3).jpg | POLO/POLO-1a-annonated/Polo-150-left-A (3).jpg | Polo_Seg_Renamed_1a/images/31.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-C (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/28.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-B (4).jpg | POLO/POLO-1b-annonated/polo-150-left-B (4).jpg | Polo_Seg_Renamed_1b/images/88.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-A (3).jpg | POLO/POLO-1b-annonated/polo-150-back-A (3).jpg | Polo_Seg_Renamed_1b/images/67.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-B (10).jpg | POLO/POLO-2a-annonated/polo-150-right-B (10).jpg | Polo_Seg/polo-150-right-B (10).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-top (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/63.png | Polo_Seg_Renamed_1b/masks/104.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-230-annotation-227-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (22)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-214-annotation-211-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (8)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-229-annotation-226-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-B (1).jpg | POLO/POLO-2a-annonated/polo-150-back-B (1).jpg | Polo_Seg/polo-150-back-B (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-C (7)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-C (7)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (3)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-224-annotation-221-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (4)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-218-annotation-215-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-B (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/6.png | Polo_Seg_Renamed_1b/masks/70.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-C (11)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-C (11)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2b,POLO/POLO-2b-annonated/polo-150-front-A (6)-tag-PINK PLATE.png | POLO/POLO-2b-annonated/polo-150-front-A (8)-tag-PINK PLATE.png,roles annotated; samples POLO-2b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-top (5).jpg | POLO/POLO-1b-annonated/polo-150-top (5).jpg | Polo_Seg_Renamed_1a/images/65.jpg | Polo_Seg_Renamed_1b/images/105.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-A (5).jpg | POLO/POLO-1b-annonated/polo-150-back-A (5).jpg | Polo_Seg_Renamed_1a/images/4.jpg | Polo_Seg_Renamed_1b/images/69.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-top (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/64.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (15)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-212-annotation-209-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-C (8)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/60.png | Polo_Seg_Renamed_1b/masks/101.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-B (1).jpg | POLO/POLO-2a-annonated/polo-150-right-B (1).jpg | Polo_Seg/polo-150-right-B (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-A (7).jpg | POLO/POLO-1b-annonated/polo-150-front-A (7).jpg | Polo_Seg_Renamed_1a/images/18.jpg | Polo_Seg_Renamed_1b/images/77.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-C (2).jpg | POLO/POLO-1a-annonated/Polo-150-front-C (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-C2.jpg | Polo_Seg_Renamed_1a/images/26.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (5)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-210-annotation-207-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-B (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-B (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-C (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/42.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-C (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-C3.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-A (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-A5.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-C (13)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-C (13)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-top (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/103.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/4.png | Polo_Seg_Renamed_1b/masks/69.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-C (4)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-C (4)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-A (1).jpg | POLO/POLO-2a-annonated/polo-150-back-A (1).jpg | Polo_Seg/polo-150-back-A (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-A (6).jpg | POLO/POLO-2a-annonated/polo-150-back-A (6).jpg | Polo_Seg/polo-150-back-A (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-B (9).jpg | POLO/POLO-2a-annonated/polo-150-front-B (9).jpg | Polo_Seg/polo-150-front-B (9).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-top (3)-tag-PINK PLATE.png | Polo_Seg/polo-150-top (3)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-B (2).jpg | POLO/POLO-1a-annonated/Polo-150-right-B (2).jpg | Polo_Seg_Renamed_1a/images/51.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (3)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-200-annotation-197-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-233-annotation-230-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (11)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-223-annotation-220-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-top1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (17)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-213-annotation-210-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-C (4).jpg | POLO/POLO-1a-annonated/Polo-150-left-C (4).jpg | Polo_Seg_Renamed_1a/images/42.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-C (3)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-C (3)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-C (5).jpg | POLO/POLO-1b-annonated/polo-150-left-C (5).jpg | Polo_Seg_Renamed_1b/images/91.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (3)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-224-annotation-221-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-A (5).jpg | POLO/POLO-1a-annonated/Polo-150-front-A (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-A5.jpg | Polo_Seg_Renamed_1a/images/17.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (3)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-204-annotation-201-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/67.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-C (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/44.png | Polo_Seg_Renamed_1b/masks/92.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-B (7).jpg | POLO/POLO-1a-annonated/Polo-150-back-B (7).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-B7.jpg | Polo_Seg_Renamed_1a/images/8.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-A (1).jpg | POLO/POLO-1a-annonated/Polo-150-right-A (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-A1.jpg | Polo_Seg_Renamed_1a/images/46.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-A (3).jpg | POLO/POLO-1a-annonated/Polo-150-back-A (3).jpg | Polo_Seg_Renamed_1a/images/2.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-A (4).jpg | POLO/POLO-1a-annonated/Polo-150-back-A (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-A4.jpg | Polo_Seg_Renamed_1a/images/3.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-A (6).jpg | POLO/POLO-2a-annonated/polo-150-left-A (6).jpg | Polo_Seg/polo-150-left-A (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-A (7).jpg | POLO/POLO-1b-annonated/polo-150-left-A (7).jpg | Polo_Seg_Renamed_1a/images/34.jpg | Polo_Seg_Renamed_1b/images/86.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-B2.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-A (2).jpg | POLO/POLO-2a-annonated/polo-150-right-A (2).jpg | Polo_Seg/polo-150-right-A (2).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (4)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-218-annotation-215-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-C (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-C1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (8)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-207-annotation-204-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-227-annotation-224-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-A (4).jpg | POLO/POLO-2a-annonated/polo-150-front-A (4).jpg | Polo_Seg/polo-150-front-A (4).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (3)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-215-annotation-212-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-C (4).jpg | POLO/POLO-1a-annonated/Polo-150-front-C (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-C4.jpg | Polo_Seg_Renamed_1a/images/28.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-A (4)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-A (4)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-A (8)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-A (8)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-231-annotation-228-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-A (3).jpg | POLO/POLO-1a-annonated/Polo-150-front-A (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-A3.jpg | Polo_Seg_Renamed_1a/images/15.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-B (8)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-B (8)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (2).jpg | POLO/POLO-1a-annonated/Polo-150-top (2).jpg | Polo_Seg_Renamed_1a/images/62.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-A (8).jpg | POLO/POLO-2a-annonated/polo-150-right-A (8).jpg | Polo_Seg/polo-150-right-A (8).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-top (3).jpg | POLO/POLO-1b-annonated/polo-150-top (3).jpg | Polo_Seg_Renamed_1a/images/63.jpg | Polo_Seg_Renamed_1b/images/104.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-C (8)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/45.png | Polo_Seg_Renamed_1b/masks/93.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (6).jpg | POLO/POLO-1a-annonated/Polo-150-top (6).jpg | Polo_Seg_Renamed_1a/images/66.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (8)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-229-annotation-226-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-A (3).jpg | POLO/POLO-1a-annonated/Polo-150-right-A (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-A3.jpg | Polo_Seg_Renamed_1a/images/47.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-B (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-B1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (7)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-219-annotation-216-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (3)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-200-annotation-197-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-B (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/38.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/49.png | Polo_Seg_Renamed_1b/masks/95.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (3)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-215-annotation-212-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-C (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/10.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-C (9)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/14.png | Polo_Seg_Renamed_1b/masks/75.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-A (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/18.png | Polo_Seg_Renamed_1b/masks/77.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-B (5).jpg | POLO/POLO-1b-annonated/polo-150-right-B (5).jpg | Polo_Seg_Renamed_1b/images/97.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (4).jpg | POLO/POLO-1a-annonated/Polo-150-top (4).jpg | Polo_Seg_Renamed_1a/images/64.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (7)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-201-annotation-198-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (11)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-223-annotation-220-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-222-annotation-219-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-C (11)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/61.png | Polo_Seg_Renamed_1b/masks/102.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (5)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-228-annotation-225-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-B (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/24.png | Polo_Seg_Renamed_1b/masks/80.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-B (9)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/9.png | Polo_Seg_Renamed_1b/masks/72.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-B (6).jpg | POLO/POLO-2a-annonated/polo-150-back-B (6).jpg | Polo_Seg/polo-150-back-B (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-top (1).jpg | POLO/POLO-2a-annonated/polo-150-top (1).jpg | Polo_Seg/polo-150-top (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/48.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-237-annotation-234-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (7)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-201-annotation-198-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-B (10)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-B (10)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-227-annotation-224-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-C (9).jpg | POLO/POLO-2a-annonated/polo-150-front-C (9).jpg | Polo_Seg/polo-150-front-C (9).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-A (1).jpg | POLO/POLO-2a-annonated/polo-150-front-A (1).jpg | Polo_Seg/polo-150-front-A (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-C (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/74.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-B (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/8.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (10)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-235-annotation-232-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (5).jpg | POLO/POLO-1a-annonated/Polo-150-front-B (5).jpg | Polo_Seg_Renamed_1a/images/23.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-A (4).jpg | POLO/POLO-1b-annonated/polo-150-front-A (4).jpg | Polo_Seg_Renamed_1b/images/76.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/85.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-A (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-A1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (13)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-202-annotation-199-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-A (9).jpg | POLO/POLO-2a-annonated/polo-150-left-A (9).jpg | Polo_Seg/polo-150-left-A (9).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-B (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/88.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/15.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/17.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (1)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-221-annotation-218-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-231-annotation-228-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-B (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/51.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-B (11).jpg | POLO/POLO-1b-annonated/polo-150-right-B (11).jpg | Polo_Seg_Renamed_1a/images/55.jpg | Polo_Seg_Renamed_1b/images/99.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-C (6).jpg | POLO/POLO-1a-annonated/Polo-150-right-C (6).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-C6.jpg | Polo_Seg_Renamed_1a/images/59.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-A (13)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-202-annotation-199-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-top (2).jpg | POLO/POLO-1b-annonated/polo-150-top (2).jpg | Polo_Seg_Renamed_1b/images/103.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-C (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/29.png | Polo_Seg_Renamed_1b/masks/83.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-C (1).jpg | POLO/POLO-2a-annonated/polo-150-left-C (1).jpg | Polo_Seg/polo-150-left-C (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (22)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-214-annotation-211-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-B (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/21.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-B (6).jpg | POLO/POLO-2a-annonated/polo-150-right-B (6).jpg | Polo_Seg/polo-150-right-B (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-B (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/36.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-top3.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-B (5).jpg | POLO/POLO-1b-annonated/polo-150-back-B (5).jpg | Polo_Seg_Renamed_1a/images/6.jpg | Polo_Seg_Renamed_1b/images/70.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (12)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-226-annotation-223-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-A (4).jpg | POLO/POLO-1b-annonated/polo-150-right-A (4).jpg | Polo_Seg_Renamed_1b/images/94.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (11)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-220-annotation-217-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-C (5).jpg | POLO/POLO-1b-annonated/polo-150-front-C (5).jpg | Polo_Seg_Renamed_1a/images/29.jpg | Polo_Seg_Renamed_1b/images/83.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-236-annotation-233-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (1)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-203-annotation-200-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-A (1).jpg | POLO/POLO-2a-annonated/polo-150-left-A (1).jpg | Polo_Seg/polo-150-left-A (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-B (7).jpg | POLO/POLO-1b-annonated/polo-150-right-B (7).jpg | Polo_Seg_Renamed_1a/images/54.jpg | Polo_Seg_Renamed_1b/images/98.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-top (5)-tag-PINK PLATE.png | Polo_Seg/polo-150-top (5)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-A (2).jpg | POLO/POLO-1a-annonated/Polo-150-back-A (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-A2.jpg | Polo_Seg_Renamed_1a/images/1.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (8)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-225-annotation-222-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/47.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/33.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (12)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-232-annotation-229-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-top (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-top (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-C (3).jpg | POLO/POLO-1a-annonated/Polo-150-right-C (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-C3.jpg | Polo_Seg_Renamed_1a/images/56.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-B (8).jpg | POLO/POLO-1b-annonated/polo-150-left-B (8).jpg | Polo_Seg_Renamed_1a/images/39.jpg | Polo_Seg_Renamed_1b/images/89.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-B (8).jpg | POLO/POLO-2a-annonated/polo-150-left-B (8).jpg | Polo_Seg/polo-150-left-B (8).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/2.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-A (9)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/19.png | Polo_Seg_Renamed_1b/masks/78.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-B (4).jpg | POLO/POLO-1a-annonated/Polo-150-left-B (4).jpg | Polo_Seg_Renamed_1a/images/37.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-top (3).jpg | POLO/POLO-2a-annonated/polo-150-top (3).jpg | Polo_Seg/polo-150-top (3).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-234-annotation-231-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (3)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-204-annotation-201-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-C (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/56.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (9)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-238-annotation-235-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-B (5)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-B (5)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-C (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/82.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-A (3).jpg | POLO/POLO-1b-annonated/polo-150-left-A (3).jpg | Polo_Seg_Renamed_1b/images/85.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (9)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-211-annotation-208-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-top (5).jpg | POLO/POLO-2a-annonated/polo-150-top (5).jpg | Polo_Seg/polo-150-top (5).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-B (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/7.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-A (5).jpg | POLO/POLO-1b-annonated/polo-150-right-A (5).jpg | Polo_Seg_Renamed_1a/images/49.jpg | Polo_Seg_Renamed_1b/images/95.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-B (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/71.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-C (4).jpg | POLO/POLO-2a-annonated/polo-150-right-C (4).jpg | Polo_Seg/polo-150-right-C (4).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (11)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-220-annotation-217-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-B (2).jpg | POLO/POLO-1a-annonated/Polo-150-left-B (2).jpg | Polo_Seg_Renamed_1a/images/36.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-A (4)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-A (4)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHEIMEH-15a;GHEIMEH-18,GHEIMEH/GHEIMEH-15a/gheimeh-250-weight.jpg | GHEIMEH/GHEIMEH-18/gheimeh-275-weight.jpg,roles raw; samples GHEIMEH-15a;GHEIMEH-18
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-C (4).jpg | POLO/POLO-1a-annonated/Polo-150-right-C (4).jpg | Polo_Seg_Renamed_1a/images/57.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-230-annotation-227-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (1).jpg | POLO/POLO-1a-annonated/Polo-150-front-B (1).jpg | Polo_Seg_Renamed_1a/images/20.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-B (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-B3.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-B (7).jpg | POLO/POLO-1b-annonated/polo-150-back-B (7).jpg | Polo_Seg_Renamed_1b/images/71.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-C (16).jpg | POLO/POLO-2a-annonated/polo-150-back-C (16).jpg | Polo_Seg/polo-150-back-C (16).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-B (2).jpg | POLO/POLO-2a-annonated/polo-150-left-B (2).jpg | Polo_Seg/polo-150-left-B (2).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-C (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/91.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (6).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-B6.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-222-annotation-219-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-A (1)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/46.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (8)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-225-annotation-222-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-B (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-B (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (10)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-208-annotation-205-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-A (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-A (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-C (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-C1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (9)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-211-annotation-208-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/50.png | Polo_Seg_Renamed_1b/masks/96.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-234-annotation-231-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (10)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-217-annotation-214-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/3.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-C (5).jpg | POLO/POLO-1b-annonated/polo-150-back-C (5).jpg | Polo_Seg_Renamed_1a/images/11.jpg | Polo_Seg_Renamed_1b/images/73.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-A (4).jpg | POLO/POLO-1a-annonated/Polo-150-front-A (4).jpg | Polo_Seg_Renamed_1a/images/16.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-C (5).jpg | POLO/POLO-1b-annonated/polo-150-right-C (5).jpg | Polo_Seg_Renamed_1a/images/58.jpg | Polo_Seg_Renamed_1b/images/100.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-B (5).jpg | POLO/POLO-1a-annonated/Polo-150-right-B (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-B5.jpg | Polo_Seg_Renamed_1a/images/53.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-B (3).jpg | POLO/POLO-1a-annonated/Polo-150-right-B (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-back-B3.jpg | Polo_Seg_Renamed_1a/images/52.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-B (4).jpg | POLO/POLO-2a-annonated/polo-150-back-B (4).jpg | Polo_Seg/polo-150-back-B (4).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-205-annotation-202-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-C (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/57.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-B (1).jpg | POLO/POLO-2a-annonated/polo-150-front-B (1).jpg | Polo_Seg/polo-150-front-B (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-A (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-A2.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-B (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/37.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-B (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-B1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-C (11).jpg | POLO/POLO-2a-annonated/polo-150-back-C (11).jpg | Polo_Seg/polo-150-back-C (11).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/94.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (8)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-207-annotation-204-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-B (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-B2.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-A (10)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/35.png | Polo_Seg_Renamed_1b/masks/87.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-206-annotation-203-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-C (16)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-C (16)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-B (12)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-232-annotation-229-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-B (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/25.png | Polo_Seg_Renamed_1b/masks/81.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-B (5).jpg | POLO/POLO-1a-annonated/Polo-150-left-B (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-B5.jpg | Polo_Seg_Renamed_1a/images/38.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-C (8)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-C (8)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/32.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-B (7).jpg | POLO/POLO-1b-annonated/polo-150-front-B (7).jpg | Polo_Seg_Renamed_1a/images/25.jpg | Polo_Seg_Renamed_1b/images/81.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-A (7)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-219-annotation-216-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-B (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/54.png | Polo_Seg_Renamed_1b/masks/98.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-209-annotation-206-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-C (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/59.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-B (1)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-221-annotation-218-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (15)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-212-annotation-209-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-B (6).jpg | POLO/POLO-1b-annonated/polo-150-front-B (6).jpg | Polo_Seg_Renamed_1a/images/24.jpg | Polo_Seg_Renamed_1b/images/80.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-back-A (4).jpg | POLO/POLO-2a-annonated/polo-150-back-A (4).jpg | Polo_Seg/polo-150-back-A (4).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-B (5)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-B (5)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-B4.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-C (1).jpg | POLO/POLO-2a-annonated/polo-150-right-C (1).jpg | Polo_Seg/polo-150-right-C (1).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-C (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/30.png | Polo_Seg_Renamed_1b/masks/84.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-A (5).jpg | POLO/POLO-1a-annonated/Polo-150-left-A (5).jpg | Polo_Seg_Renamed_1a/images/32.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-C (8).jpg | POLO/POLO-2a-annonated/polo-150-right-C (8).jpg | Polo_Seg/polo-150-right-C (8).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-C (8).jpg | POLO/POLO-1b-annonated/polo-150-left-C (8).jpg | Polo_Seg_Renamed_1a/images/45.jpg | Polo_Seg_Renamed_1b/images/93.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-right-A (6).jpg | POLO/POLO-2a-annonated/polo-150-right-A (6).jpg | Polo_Seg/polo-150-right-A (6).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-C (5).jpg | POLO/POLO-2a-annonated/polo-150-front-C (5).jpg | Polo_Seg/polo-150-front-C (5).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/16.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-A (2)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-A (2)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-C (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/58.png | Polo_Seg_Renamed_1b/masks/100.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-top (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/66.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-B (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/23.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-C (5).jpg | POLO/POLO-1a-annonated/Polo-150-left-C (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-C5.jpg | Polo_Seg_Renamed_1a/images/43.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-C (2).jpg | POLO/POLO-2a-annonated/polo-150-front-C (2).jpg | Polo_Seg/polo-150-front-C (2).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-A (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-A (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-front-B (5).jpg | POLO/POLO-2a-annonated/polo-150-front-B (5).jpg | Polo_Seg/polo-150-front-B (5).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-C (8).jpg | POLO/POLO-1b-annonated/polo-150-right-C (8).jpg | Polo_Seg_Renamed_1a/images/60.jpg | Polo_Seg_Renamed_1b/images/101.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-top (5).jpg | POLO/POLO-1a-annonated-old version/Polo-150-top5.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-C (5)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-C (5)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-A (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-A (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-209-annotation-206-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-B (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/97.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-A (9).jpg | POLO/POLO-1b-annonated/polo-150-front-A (9).jpg | Polo_Seg_Renamed_1a/images/19.jpg | Polo_Seg_Renamed_1b/images/78.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (2)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-233-annotation-230-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-A (5)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-210-annotation-207-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-C (6).jpg | POLO/POLO-1b-annonated/polo-150-left-C (6).jpg | Polo_Seg_Renamed_1a/images/44.jpg | Polo_Seg_Renamed_1b/images/92.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-right-C (11).jpg | POLO/POLO-1b-annonated/polo-150-right-C (11).jpg | Polo_Seg_Renamed_1a/images/61.jpg | Polo_Seg_Renamed_1b/images/102.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-C (4).jpg | POLO/POLO-1a-annonated/Polo-150-back-C (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-C4.jpg | Polo_Seg_Renamed_1a/images/10.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-B (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/22.png | Polo_Seg_Renamed_1b/masks/79.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-C (10)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-235-annotation-232-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-B (17)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-213-annotation-210-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-C (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-C (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-11b;POLO-13,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg | GHORMEH/GHORMEH-11b/IMG_20260130_140706.jpg | GHORMEH/GHORMEH-11b/IMG_20260130_140707.jpg | GHORMEH/GHORMEH-11b/IMG_20260130_140709.jpg,roles raw; samples GHORMEH-11b;POLO-13
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-B (6).jpg | POLO/POLO-1a-annonated/Polo-150-back-B (6).jpg | Polo_Seg_Renamed_1a/images/7.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-B (4).jpg | POLO/POLO-1b-annonated/polo-150-front-B (4).jpg | Polo_Seg_Renamed_1a/images/22.jpg | Polo_Seg_Renamed_1b/images/79.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-right-B (11)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/55.png | Polo_Seg_Renamed_1b/masks/99.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-C (7)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/13.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-B (11)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/40.png | Polo_Seg_Renamed_1b/masks/90.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-right-B (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/53.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-B (11).jpg | POLO/POLO-1b-annonated/polo-150-left-B (11).jpg | Polo_Seg_Renamed_1a/images/40.jpg | Polo_Seg_Renamed_1b/images/90.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-B (2)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-B (2)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-C (7).jpg | POLO/POLO-1a-annonated/Polo-150-back-C (7).jpg | Polo_Seg_Renamed_1a/images/13.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (10)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-217-annotation-214-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-C (9)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-C (9)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-B (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-B (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-237-annotation-234-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-left-C (12)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-226-annotation-223-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-C (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/43.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-A (6).jpg | POLO/POLO-1a-annonated/Polo-150-left-A (6).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-A6.jpg | Polo_Seg_Renamed_1a/images/33.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-C (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/26.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-left-A (2).jpg | POLO/POLO-1a-annonated-old version/Polo-150-left-A2.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-B (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/5.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-A (4).jpg | POLO/POLO-1b-annonated/polo-150-back-A (4).jpg | Polo_Seg_Renamed_1b/images/68.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-C (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-C (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (1)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-203-annotation-200-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-C (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/41.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-B (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-B (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-right-A (5)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-228-annotation-225-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-C (3).jpg | POLO/POLO-1a-annonated/Polo-150-front-C (3).jpg | POLO/POLO-1a-annonated-old version/Polo-150-front-C3.jpg | Polo_Seg_Renamed_1a/images/27.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-left-B (8)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/39.png | Polo_Seg_Renamed_1b/masks/89.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-B (4).jpg | POLO/POLO-1a-annonated/Polo-150-back-B (4).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-B4.jpg | Polo_Seg_Renamed_1a/images/5.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-B (1)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/20.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-left-A (10).jpg | POLO/POLO-1b-annonated/polo-150-left-A (10).jpg | Polo_Seg_Renamed_1a/images/35.jpg | Polo_Seg_Renamed_1b/images/87.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-left-A (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/31.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-top (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-236-annotation-233-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-front-C (3)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/27.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-C (6).jpg | POLO/POLO-1a-annonated/Polo-150-back-C (6).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-C6.jpg | Polo_Seg_Renamed_1a/images/12.jpg,roles annotated;annotated_old;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-top (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/62.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-216-annotation-213-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-front-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/76.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-front-B (3).jpg | POLO/POLO-1a-annonated/Polo-150-front-B (3).jpg | Polo_Seg_Renamed_1a/images/21.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (2)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-206-annotation-203-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-back-B (9).jpg | POLO/POLO-1b-annonated/polo-150-back-B (9).jpg | Polo_Seg_Renamed_1a/images/9.jpg | Polo_Seg_Renamed_1b/images/72.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-C (2)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-C (2)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-B (6)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-205-annotation-202-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-right-A (4).jpg | POLO/POLO-1a-annonated/Polo-150-right-A (4).jpg | Polo_Seg_Renamed_1a/images/48.jpg,roles annotated;extra_polo_seg_renamed_1a;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-top (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/65.png | Polo_Seg_Renamed_1b/masks/105.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a/Polo-150-back-C (1).jpg | POLO/POLO-1a-annonated-old version/Polo-150-right-C1.jpg,roles annotated_old;raw; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-C (3).jpg | POLO/POLO-1b-annonated/polo-150-front-C (3).jpg | Polo_Seg_Renamed_1b/images/82.jpg,roles annotated;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-right-A (6)-tag-PINK PLATE.png | Polo_Seg/polo-150-right-A (6)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-A (2)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/1.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a/polo-150-left-B (5).jpg | POLO/POLO-2a-annonated/polo-150-left-B (5).jpg | Polo_Seg/polo-150-left-B (5).jpg,roles annotated;extra_polo_seg;raw; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-C (5)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/11.png | Polo_Seg_Renamed_1b/masks/73.png,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-front-C (6)-tag-PINK PLATE.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-216-annotation-213-by-1-tag-PINK PLATE-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b/polo-150-front-C (7).jpg | POLO/POLO-1b-annonated/polo-150-front-C (7).jpg | Polo_Seg_Renamed_1a/images/30.jpg | Polo_Seg_Renamed_1b/images/84.jpg,roles annotated;extra_polo_seg_renamed_1a;extra_polo_seg_renamed_1b;raw; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-front-A (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-front-A (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-left-A (9)-tag-PINK PLATE.png | Polo_Seg/polo-150-left-A (9)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-B (4)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-B (4)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/ghormeh-150-back-C (10)-tag-GHORMEH.png | GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b/task-208-annotation-205-by-1-tag-GHORMEH-0.png,roles annotated;annotated_subdir; samples GHORMEH-2
+duplicate_outside_raw_annotated_pair,low,POLO-1b,POLO/POLO-1b-annonated/polo-150-back-A (4)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1b/masks/68.png,roles annotated;extra_polo_seg_renamed_1b; samples POLO-1b
+duplicate_outside_raw_annotated_pair,low,POLO-2a,POLO/POLO-2a-annonated/polo-150-back-A (1)-tag-PINK PLATE.png | Polo_Seg/polo-150-back-A (1)-tag-PINK PLATE.png,roles annotated;extra_polo_seg; samples POLO-2a
+duplicate_outside_raw_annotated_pair,low,POLO-1a,POLO/POLO-1a-annonated/Polo-150-back-C (6)-tag-GRAY PLATE.png | Polo_Seg_Renamed_1a/masks/12.png,roles annotated;extra_polo_seg_renamed_1a; samples POLO-1a
+folder_name_typo,low,,all *-annonated folders,'annonated' (sic) in 97 folders
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (13)-tag-GHEIMEH.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (13)-tag-GRAY PLATE.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (13).jpg,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (15)-tag-GHEIMEH.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (15)-tag-GRAY PLATE.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (15).jpg,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (17)-tag-GHEIMEH.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (17)-tag-GRAY PLATE.png,GHORMEH in GHEIMEH
+filename_food_vs_folder,high,GHEIMEH-1,GHEIMEH/GHEIMEH-1-annonated/ghormeh-150-front-A (17).jpg,GHORMEH in GHEIMEH
+nonstandard_filename,low,ESTAMBOLI-1,ESTAMBOLI/ESTAMBOLI-1/estamboli-150-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-10,ESTAMBOLI/ESTAMBOLI-10/estamboli-225-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (1).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (2).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (3).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (1).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (2).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (3).jpg,other
+nonstandard_filename,low,ESTAMBOLI-11,ESTAMBOLI/ESTAMBOLI-11/estamboli-225-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-12,ESTAMBOLI/ESTAMBOLI-12/estamboli-225-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-14,ESTAMBOLI/ESTAMBOLI-14/estamboli-250-weight (1).jpg,other
+nonstandard_filename,low,ESTAMBOLI-14,ESTAMBOLI/ESTAMBOLI-14/estamboli-250-weight (2).jpg,other
+nonstandard_filename,low,ESTAMBOLI-15,ESTAMBOLI/ESTAMBOLI-15/estamboli-250-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-16,ESTAMBOLI/ESTAMBOLI-16/estamboli-275-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-17,ESTAMBOLI/ESTAMBOLI-17/estamboli-275-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-18,ESTAMBOLI/ESTAMBOLI-18/estamboli-275-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-2,ESTAMBOLI/ESTAMBOLI-2/estamboli-150-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-21,ESTAMBOLI/ESTAMBOLI-21/estamboli-300-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-6,ESTAMBOLI/ESTAMBOLI-6/estamboli-175-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-7,ESTAMBOLI/ESTAMBOLI-7/estamboli-200-weight.jpg,other
+nonstandard_filename,low,ESTAMBOLI-9,ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (1).jpg,other
+nonstandard_filename,low,ESTAMBOLI-9,ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (2).jpg,other
+nonstandard_filename,low,ESTAMBOLI-9,ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (3).jpg,other
+nonstandard_filename,low,ESTAMBOLI-9,ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (4).jpg,other
+nonstandard_filename,low,,GHEIMEH/IMG_20260120_163027.jpg,camera_default
+nonstandard_filename,low,,GHEIMEH/IMG_20260120_163730.jpg,camera_default
+nonstandard_filename,low,GHEIMEH-1,GHEIMEH/GHEIMEH-1/gheimeh-150-volume (without water).jpg,other
+nonstandard_filename,low,GHEIMEH-1,GHEIMEH/GHEIMEH-1/gheimeh-150-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-10a,GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (1).jpg,other
+nonstandard_filename,low,GHEIMEH-10a,GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (2).jpg,other
+nonstandard_filename,low,GHEIMEH-10a,GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (3).jpg,other
+nonstandard_filename,low,GHEIMEH-10a,GHEIMEH/GHEIMEH-10a/gheimeh-225-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-10b,GHEIMEH/GHEIMEH-10b/gheimeh-225-volume (1).jpg,other
+nonstandard_filename,low,GHEIMEH-10b,GHEIMEH/GHEIMEH-10b/gheimeh-225-volume (2).jpg,other
+nonstandard_filename,low,GHEIMEH-10b,GHEIMEH/GHEIMEH-10b/gheimeh-225-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-11,GHEIMEH/GHEIMEH-11/gheimeh-225-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-12a,GHEIMEH/GHEIMEH-12a/gheimeh-225-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-12b,GHEIMEH/GHEIMEH-12b/gheimeh-225-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-13,GHEIMEH/GHEIMEH-13/gheimeh-250-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-14,GHEIMEH/GHEIMEH-14/GHEIMEH-250-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-15a,GHEIMEH/GHEIMEH-15a/gheimeh-250-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-15b,GHEIMEH/GHEIMEH-15b/gheimeh-250-volume (1).jpg,other
+nonstandard_filename,low,GHEIMEH-15b,GHEIMEH/GHEIMEH-15b/gheimeh-250-volume (2).jpg,other
+nonstandard_filename,low,GHEIMEH-15b,GHEIMEH/GHEIMEH-15b/gheimeh-250-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-16,GHEIMEH/GHEIMEH-16/gheimeh-275-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-17,GHEIMEH/GHEIMEH-17/gheimeh-275-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-18,GHEIMEH/GHEIMEH-18/IMG_20260120_165738.jpg,camera_default
+nonstandard_filename,low,GHEIMEH-18,GHEIMEH/GHEIMEH-18/IMG_20260120_165742.jpg,camera_default
+nonstandard_filename,low,GHEIMEH-18,GHEIMEH/GHEIMEH-18/gheimeh-275-french fries- weight.jpg,other
+nonstandard_filename,low,GHEIMEH-18,GHEIMEH/GHEIMEH-18/gheimeh-275-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-19a,GHEIMEH/GHEIMEH-19a/gheimeh-300-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-19b,GHEIMEH/GHEIMEH-19b/gheimeh-300-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-2,GHEIMEH/GHEIMEH-2/gheimeh-150-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-20,GHEIMEH/GHEIMEH-20/gheimeh-300-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-21,GHEIMEH/GHEIMEH-21/gheimeh-300-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-3,GHEIMEH/GHEIMEH-3/gheimeh-150-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-4b,GHEIMEH/GHEIMEH-4b/gheimeh-175-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-4b,GHEIMEH/GHEIMEH-4b-annonated/gheimeh-175-right-B (11)-1-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHEIMEH-5,GHEIMEH/GHEIMEH-5/gheimeh-175-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-6,GHEIMEH/GHEIMEH-6/gheimeh-175-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-7,GHEIMEH/GHEIMEH-7/gheimeh-200-volume (1).jpg,other
+nonstandard_filename,low,GHEIMEH-7,GHEIMEH/GHEIMEH-7/gheimeh-200-volume (2).jpg,other
+nonstandard_filename,low,GHEIMEH-8a,GHEIMEH/GHEIMEH-8a/gheimeh-200-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-8b,GHEIMEH/GHEIMEH-8b/gheimeh-200-weight.jpg,other
+nonstandard_filename,low,GHEIMEH-9,GHEIMEH/GHEIMEH-9/gheimeh-200-weight.jpg,other
+nonstandard_filename,low,GHORMEH-1,GHORMEH/GHORMEH-1/ghormeh-150-weight.jpg,other
+nonstandard_filename,low,GHORMEH-10,GHORMEH/GHORMEH-10/ghormeh-225-volume.jpg,other
+nonstandard_filename,low,GHORMEH-10,GHORMEH/GHORMEH-10/ghormeh-225-weight.jpg,other
+nonstandard_filename,low,GHORMEH-11a,GHORMEH/GHORMEH-11a/ghormeh-225-volume with water (1).jpg,other
+nonstandard_filename,low,GHORMEH-11a,GHORMEH/GHORMEH-11a/ghormeh-225-volume with water (2).jpg,other
+nonstandard_filename,low,GHORMEH-11a,GHORMEH/GHORMEH-11a/ghormeh-225-volume without water (1).jpg,other
+nonstandard_filename,low,GHORMEH-11a,GHORMEH/GHORMEH-11a/ghormeh-225-volume without water (2).jpg,other
+nonstandard_filename,low,GHORMEH-11a,GHORMEH/GHORMEH-11a/ghormeh-225-weight (with plate).jpg,other
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140706.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140707.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140709.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140712.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140713.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140715.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140716.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140717.jpg,camera_default
+nonstandard_filename,low,GHORMEH-11b,GHORMEH/GHORMEH-11b/ghormeh-225-weight.jpg,other
+nonstandard_filename,low,GHORMEH-12a,GHORMEH/GHORMEH-12a/ghormeh-225-weight.jpg,other
+nonstandard_filename,low,GHORMEH-12b,GHORMEH/GHORMEH-12b/ghormeh-225-weight.jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (1).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (2).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (3).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (4).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (5).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (6).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (7).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-volume.jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5).jpg,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7).jpg,other
+nonstandard_filename,low,GHORMEH-14,GHORMEH/GHORMEH-14/ghormeh-250-volume.jpg,other
+nonstandard_filename,low,GHORMEH-14,GHORMEH/GHORMEH-14/ghormeh-250-weight.jpg,other
+nonstandard_filename,low,GHORMEH-15a,GHORMEH/GHORMEH-15a/ghormeh-250-weight.jpg,other
+nonstandard_filename,low,GHORMEH-15b,GHORMEH/GHORMEH-15b/IMG_20260324_181949.jpg,camera_default
+nonstandard_filename,low,GHORMEH-15b,GHORMEH/GHORMEH-15b/ghormeh-250-weight.jpg,other
+nonstandard_filename,low,GHORMEH-16,GHORMEH/GHORMEH-16/ghormeh-275-weight.jpg,other
+nonstandard_filename,low,GHORMEH-17a,GHORMEH/GHORMEH-17a/ghormeh-275-weight.jpg,other
+nonstandard_filename,low,GHORMEH-17b,GHORMEH/GHORMEH-17b/ghormeh-275-weight.jpg,other
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/IMG_20260418_182135.jpg,camera_default
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/ghormeh-275-volume (1).jpg,other
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/ghormeh-275-volume (2).jpg,other
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/ghormeh-275-volume (3).jpg,other
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/ghormeh-275-volume (4).jpg,other
+nonstandard_filename,low,GHORMEH-18,GHORMEH/GHORMEH-18/ghormeh-275-weight.jpg,other
+nonstandard_filename,low,GHORMEH-19,GHORMEH/GHORMEH-19/ghormeh-300-weight.jpg,other
+nonstandard_filename,low,GHORMEH-2,GHORMEH/GHORMEH-2/ghormeh-150-weight.jpg,other
+nonstandard_filename,low,GHORMEH-20,GHORMEH/GHORMEH-20/ghormeh-300-weight.jpg,other
+nonstandard_filename,low,GHORMEH-21,GHORMEH/GHORMEH-21/black bowl-weight.jpg,other
+nonstandard_filename,low,GHORMEH-21,GHORMEH/GHORMEH-21/ghormeh-300-weight.jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (1).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (10).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (11).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (12).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (13).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (2).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (3).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (4).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (5).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (6).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (7).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (8).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (9).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-weight.jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2).jpg,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6)-tag-GHORMEH.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6)-tag-GRAY PLATE.png,other
+nonstandard_filename,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6).jpg,other
+nonstandard_filename,low,GHORMEH-5,GHORMEH/GHORMEH-5/ghormeh-175-weight.jpg,other
+nonstandard_filename,low,GHORMEH-5,GHORMEH/GHORMEH-5-annonated/ghormeh-175-front-A (9)-1-tag-PINK PLATE.png,other
+nonstandard_filename,low,GHORMEH-6,GHORMEH/GHORMEH-6/ghormeh-175-weight.jpg,other
+nonstandard_filename,low,GHORMEH-7,GHORMEH/GHORMEH-7/ghormeh-200-weight.jpg,other
+nonstandard_filename,low,GHORMEH-8,GHORMEH/GHORMEH-8/ghormeh-200-weight.jpg,other
+nonstandard_filename,low,GHORMEH-9,GHORMEH/GHORMEH-9/ghormeh-200-volume.jpg,other
+nonstandard_filename,low,GHORMEH-9,GHORMEH/GHORMEH-9/ghormeh-200-weight.jpg,other
+nonstandard_filename,low,POLO-11,POLO/POLO-11/polo-225-weight.jpg,other
+nonstandard_filename,low,POLO-12,POLO/POLO-12/polo-225-weight.jpg,other
+nonstandard_filename,low,POLO-13,POLO/POLO-13/polo-250-weight.jpg,other
+nonstandard_filename,low,POLO-14,POLO/POLO-14/polo-250-weight.jpg,other
+nonstandard_filename,low,POLO-15,POLO/POLO-15/polo-250-weight.jpg,other
+nonstandard_filename,low,POLO-16,POLO/POLO-16/polo-275-weight.jpg,other
+nonstandard_filename,low,POLO-17,POLO/POLO-17/polo-275-volume.jpg,other
+nonstandard_filename,low,POLO-17,POLO/POLO-17/polo-275-weight.jpg,other
+nonstandard_filename,low,POLO-18,POLO/POLO-18/polo-275-weight.jpg,other
+nonstandard_filename,low,POLO-19,POLO/POLO-19/polo-300-weight.jpg,other
+nonstandard_filename,low,POLO-1a,POLO/POLO-1a/polo-150-volume.jpg,other
+nonstandard_filename,low,POLO-1a,POLO/POLO-1a/polo-150-weight.jpg,other
+nonstandard_filename,low,POLO-1a,POLO/POLO-1a/water-volume.jpg,other
+nonstandard_filename,low,POLO-1b,POLO/POLO-1b/polo-150-volume-with-water-1.jpg,other
+nonstandard_filename,low,POLO-1b,POLO/POLO-1b/polo-150-volume-with-water-2.jpg,other
+nonstandard_filename,low,POLO-20,POLO/POLO-20/polo-300-volume.jpg,other
+nonstandard_filename,low,POLO-20,POLO/POLO-20/polo-300-weight.jpg,other
+nonstandard_filename,low,POLO-21,POLO/POLO-21/polo-300-weight.jpg,other
+nonstandard_filename,low,POLO-2a,POLO/POLO-2a/polo-150-volume-with-water.jpg,other
+nonstandard_filename,low,POLO-2a,POLO/POLO-2a/polo-150-weight.jpg,other
+nonstandard_filename,low,POLO-2b,POLO/POLO-2b/polo-150-weight.jpg,other
+nonstandard_filename,low,POLO-3,POLO/POLO-3/polo-150-weight.jpg,other
+nonstandard_filename,low,POLO-6,POLO/POLO-6/polo-175-weight.jpg,other
+nonstandard_filename,low,POLO-6,POLO/POLO-6-annonated/polo-175-top (10)-1-tag-POLO.png,other
+nonstandard_filename,low,POLO-8,POLO/POLO-8/polo-200-weight.jpg,other
+nonstandard_filename,low,POLO-9,POLO/POLO-9/polo-200-weight.jpg,other
+loose_file_outside_sample_folder,medium,,GHEIMEH/IMG_20260120_163027.jpg,2917245 B
+loose_file_outside_sample_folder,medium,,GHEIMEH/IMG_20260120_163730.jpg,3728233 B
+office_temp_or_lock_file,low,,.~lock.food-information.xlsx#,Excel may be open in LibreOffice / stale temp
+office_temp_or_lock_file,low,,~$food-information.xlsx,Excel may be open in LibreOffice / stale temp
+unexpected_subfolder,medium,GHEIMEH-8b,GHEIMEH/GHEIMEH-8b/videos,9 files
+unexpected_subfolder,medium,GHORMEH-2,GHORMEH/GHORMEH-2-annonated/project-11-at-2026-04-14-21-11-00897c5b,78 files
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (1).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (2).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (3).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (4).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (5).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (6).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13/ghormeh-250-top- (7).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-13,GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (1).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (10).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (11).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (12).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (13).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (2).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (3).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (4).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (5).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (6).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (7).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (8).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4/ghormeh-175-top- (9).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2).jpg,'top-' instead of 'top'
+filename_typo_top_dash,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6).jpg,'top-' instead of 'top'
+zip_entry_count_vs_folder_pngs,low,GHORMEH-4,GHORMEH/GHORMEH-4-annonated/project-14-at-2026-05-19-17-23-ff694aae.zip,zip 79 vs folder png 78
+zip_entry_count_vs_folder_pngs,low,POLO-18,POLO/POLO-18-annonated/project-45-at-2026-07-25-01-15-aa556a1e.zip,zip 80 vs folder png 78
+zip_entry_count_vs_folder_pngs,low,POLO-1a,POLO/POLO-1a-annonated-old version/project-6-at-2026-01-18-23-56-7e7370a6.zip,zip 39 vs folder png 78
+zip_entry_count_vs_folder_pngs,low,POLO-6,POLO/POLO-6-annonated/project-33-at-2026-07-01-17-55-09d3d654.zip,zip 80 vs folder png 78

@@ -1,0 +1,81 @@
+sheet,column,pandas_dtype,n_rows,n_missing,n_unique,python_types,example_values,has_persian_chars
+POLO,N,int64,23,0,23,"{""int"": 23}","[""1"", ""2"", ""3"", ""4"", ""5""]",0
+POLO,ID,str,23,0,23,"{""str"": 23}","[""POLO-1a"", ""POLO-1b"", ""POLO-2a"", ""POLO-2b"", ""POLO-3""]",0
+POLO,weight (gr),int64,23,0,7,"{""int"": 23}","[""150"", ""175"", ""200"", ""225"", ""250""]",0
+POLO,volume 1 (ml),str,23,0,13,"{""str"": 23}","[""±10"", ""270±10"", ""320±10"", ""310±10"", ""330±10""]",0
+POLO,volume 2 (ml),str,23,0,19,"{""str"": 23}","[""⁓332"", ""⁓310"", ""⁓347"", ""⁓340"", ""⁓385""]",0
+POLO,volume 3 (ml),int64,23,0,17,"{""int"": 23}","[""132"", ""110"", ""147"", ""140"", ""185""]",0
+POLO,water volume (ml),int64,23,0,3,"{""int"": 23}","[""200"", ""300"", ""400""]",0
+POLO,source,str,23,0,2,"{""str"": 23}",,0
+POLO,plate,str,23,0,3,"{""str"": 23}","[""gray"", ""pink"", ""black""]",0
+POLO,total pictures,int64,23,0,22,"{""int"": 23}","[""74"", ""111"", ""121"", ""196"", ""135""]",0
+POLO,tag color (POLO),str,23,0,1,"{""str"": 23}","[""#9966FF""]",0
+POLO,tag color (PLATE),str,23,0,3,"{""str"": 23}","[""#f1ff2e"", ""#83bdc9"", ""#ffb380""]",0
+POLO,labeled pictures,int64,23,0,1,"{""int"": 23}","[""39""]",0
+POLO,top,int64,23,0,1,"{""int"": 23}","[""3""]",0
+POLO,right,int64,23,0,1,"{""int"": 23}","[""9""]",0
+POLO,left,int64,23,0,1,"{""int"": 23}","[""9""]",0
+POLO,front,int64,23,0,1,"{""int"": 23}","[""9""]",0
+POLO,back,int64,23,0,1,"{""int"": 23}","[""9""]",0
+POLO,date (taken),str,23,0,15,"{""str"": 23}","[""1404/10/18"", ""1404/10/29"", ""1404/11/06"", ""1404/11/10"", ""1404/11/01""]",0
+POLO,note,str,23,0,2,"{""str"": 23}",,0
+GHORMEH,N,int64,25,0,25,"{""int"": 25}","[""1"", ""2"", ""3"", ""4"", ""5""]",0
+GHORMEH,ID,str,25,0,25,"{""str"": 25}","[""GHORMEH-1"", ""GHORMEH-2"", ""GHORMEH-3"", ""GHORMEH-4"", ""GHORMEH-5""]",0
+GHORMEH,weight (gr),int64,25,0,7,"{""int"": 25}","[""150"", ""175"", ""200"", ""225"", ""250""]",0
+GHORMEH,volume 1 (ml),str,25,0,13,"{""str"": 25}","[""140±10"", ""150±10"", ""170±10"", ""160±10"", ""190±10""]",0
+GHORMEH,volume 2 (ml),object,25,0,24,"{""str"": 22, ""int"": 3}","[""⁓338"", ""⁓240"", ""⁓340"", ""⁓215"", ""⁓260""]",0
+GHORMEH,volume 3 (ml),object,25,1,20,"{""str"": 1, ""int"": 23}","[""⁓138"", ""140"", ""115"", ""160"", ""180""]",0
+GHORMEH,water volume (ml),float64,25,1,2,"{""float"": 24}","[""200.0"", ""100.0""]",0
+GHORMEH,source,str,25,0,5,"{""str"": 25}",,0
+GHORMEH,plate,str,25,0,4,"{""str"": 25}","[""gray"", ""pink"", ""black"", "" black""]",0
+GHORMEH,total pictures,int64,25,0,23,"{""int"": 25}","[""228"", ""191"", ""158"", ""179"", ""231""]",0
+GHORMEH,tag color (GHORMEH),str,25,0,1,"{""str"": 25}","[""#f05e56""]",0
+GHORMEH,tag color (PLATE),str,25,0,3,"{""str"": 25}","[""#f1ff2e"", ""#83bdc9"", ""#ffb380""]",0
+GHORMEH,labeled pictures,int64,25,0,1,"{""int"": 25}","[""39""]",0
+GHORMEH,top,int64,25,0,1,"{""int"": 25}","[""3""]",0
+GHORMEH,right,int64,25,0,1,"{""int"": 25}","[""9""]",0
+GHORMEH,left,int64,25,0,1,"{""int"": 25}","[""9""]",0
+GHORMEH,front,int64,25,0,1,"{""int"": 25}","[""9""]",0
+GHORMEH,back,int64,25,0,1,"{""int"": 25}","[""9""]",0
+GHORMEH,date (taken),str,25,0,17,"{""str"": 25}","[""1404/11/24"", ""1404/11/30"", ""1404/11/17"", ""1404/12/5"", ""1404/12/15""]",0
+GHORMEH,note,str,25,0,14,"{""str"": 25}",,0
+GHEIMEH,N,int64,27,0,27,"{""int"": 27}","[""1"", ""2"", ""3"", ""4"", ""5""]",0
+GHEIMEH,ID,str,27,0,27,"{""str"": 27}","[""GHEIMEH-1"", ""GHEIMEH-2"", ""GHEIMEH-3"", ""GHEIMEH-4a"", ""GHEIMEH-4b""]",0
+GHEIMEH,weight (gr),int64,27,0,7,"{""int"": 27}","[""150"", ""175"", ""200"", ""225"", ""250""]",0
+GHEIMEH,volume 1 (ml),str,27,0,15,"{""str"": 27}","[""150±10"", ""140±10"", ""110±10"", ""160±10"", ""170±10""]",0
+GHEIMEH,volume 2 (ml),str,27,0,19,"{""str"": 27}","[""⁓240"", ""⁓330"", ""⁓315"", ""⁓250"", ""⁓260""]",0
+GHEIMEH,volume 3 (ml),str,27,0,17,"{""str"": 27}","[""⁓140"", ""⁓130"", ""⁓115"", ""⁓150"", ""⁓160""]",0
+GHEIMEH,water volume (ml),int64,27,0,2,"{""int"": 27}","[""100"", ""200""]",0
+GHEIMEH,source,str,27,0,3,"{""str"": 27}",,0
+GHEIMEH,plate,str,27,0,4,"{""str"": 27}","[""gray"", ""pink"", ""black"", "" black""]",0
+GHEIMEH,total pictures,int64,27,0,26,"{""int"": 27}","[""314"", ""183"", ""182"", ""164"", ""323""]",0
+GHEIMEH,tag color (GHORMEH),str,27,0,1,"{""str"": 27}","[""#51e175""]",0
+GHEIMEH,tag color (PLATE),str,27,0,3,"{""str"": 27}","[""#f1ff2e"", ""#83bdc9"", ""#ffb380""]",0
+GHEIMEH,labeled pictures,int64,27,0,2,"{""int"": 27}","[""39"", ""30""]",0
+GHEIMEH,top,int64,27,0,1,"{""int"": 27}","[""3""]",0
+GHEIMEH,right,int64,27,0,1,"{""int"": 27}","[""9""]",0
+GHEIMEH,left,int64,27,0,1,"{""int"": 27}","[""9""]",0
+GHEIMEH,front,int64,27,0,2,"{""int"": 27}","[""9"", ""0""]",0
+GHEIMEH,back,int64,27,0,1,"{""int"": 27}","[""9""]",0
+GHEIMEH,date (taken),str,27,0,18,"{""str"": 27}","[""1404/12/25"", ""1404/12/12"", ""1404/12/08"", ""1404/11/25"", ""1405/01/11""]",0
+GHEIMEH,note,str,27,0,18,"{""str"": 27}",,0
+ESTAMBOLI,N,int64,21,0,21,"{""int"": 21}","[""1"", ""2"", ""3"", ""4"", ""5""]",0
+ESTAMBOLI,ID,str,21,0,21,"{""str"": 21}","[""ESTAMBOLI-1"", ""ESTAMBOLI-2"", ""ESTAMBOLI-3"", ""ESTAMBOLI-4"", ""ESTAMBOLI-5""]",0
+ESTAMBOLI,weight (gr),int64,21,0,7,"{""int"": 21}","[""150"", ""175"", ""200"", ""225"", ""250""]",0
+ESTAMBOLI,volume 1 (ml),str,21,0,11,"{""str"": 21}","[""220±10"", ""230±10"", ""250±10"", ""±10"", ""340±10""]",0
+ESTAMBOLI,volume 2 (ml),str,21,0,15,"{""str"": 21}","[""⁓330"", ""⁓360"", ""⁓350"", ""⁓375"", ""⁓420""]",0
+ESTAMBOLI,volume 3 (ml),str,21,0,13,"{""str"": 21}","[""⁓130"", ""⁓160"", ""⁓150"", ""⁓175"", ""⁓220""]",0
+ESTAMBOLI,water volume (ml),int64,21,0,3,"{""int"": 21}","[""200"", ""300"", ""400""]",0
+ESTAMBOLI,source,str,21,0,2,"{""str"": 21}",,0
+ESTAMBOLI,plate,str,21,0,3,"{""str"": 21}","[""gray"", ""pink"", ""black""]",0
+ESTAMBOLI,total pictures,int64,21,0,21,"{""int"": 21}","[""268"", ""158"", ""286"", ""182"", ""304""]",0
+ESTAMBOLI,tag color (ESTAMBOLI),str,21,0,1,"{""str"": 21}","[""#4d58ff""]",0
+ESTAMBOLI,tag color (PLATE),str,21,0,3,"{""str"": 21}","[""#f1ff2e"", ""#83bdc9"", ""#ffb380""]",0
+ESTAMBOLI,labeled pictures,int64,21,0,2,"{""int"": 21}","[""39"", ""36""]",0
+ESTAMBOLI,top,int64,21,0,1,"{""int"": 21}","[""3""]",0
+ESTAMBOLI,right,int64,21,0,1,"{""int"": 21}","[""9""]",0
+ESTAMBOLI,left,int64,21,0,2,"{""int"": 21}","[""9"", ""6""]",0
+ESTAMBOLI,front,int64,21,0,1,"{""int"": 21}","[""9""]",0
+ESTAMBOLI,back,int64,21,0,1,"{""int"": 21}","[""9""]",0
+ESTAMBOLI,date (taken),str,21,0,13,"{""str"": 21}","[""1404/12/24"", ""1404/11/27"", ""1405/01/09"", ""1404/12/07"", ""1405/01/06""]",0
+ESTAMBOLI,note,str,21,0,11,"{""str"": 21}",,0

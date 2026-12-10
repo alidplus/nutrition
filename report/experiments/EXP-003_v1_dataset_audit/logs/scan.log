@@ -1,0 +1,23 @@
+inventory: 31296 files
+jpeg headers: 23554 in 366s
+partial hashes: 9656
+  masks 0/3935 groups, 470s, load 1.94
+  masks 500/3935 groups, 559s, load 2.62
+  masks 1000/3935 groups, 647s, load 2.51
+  masks 1500/3935 groups, 736s, load 2.49
+  masks 2000/3935 groups, 828s, load 2.92
+  masks 2500/3935 groups, 920s, load 2.87
+  masks 3000/3935 groups, 1015s, load 2.73
+  masks 3500/3935 groups, 1111s, load 2.87
+mask stats: 7569 masks, 3935 groups, 1179s
+zips: 97
+videos: 73
+saved report/experiments/EXP-003_v1_dataset_audit/data/file_inventory.csv (31296 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/mask_stats.csv (7569 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/zip_contents_summary.csv (97 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/zip_entries.csv (7507 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/videos.csv (73 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/excel_column_profile.csv (80 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/data/excel_samples_public.csv (96 rows)
+saved report/private/EXP-003_v1_dataset_audit/data/excel_notes_PRIVATE.csv (96 rows)
+saved report/experiments/EXP-003_v1_dataset_audit/logs/scan_provenance.json

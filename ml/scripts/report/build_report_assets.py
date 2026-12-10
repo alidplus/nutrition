@@ -14,6 +14,7 @@ from _common import DATASETS, EXPERIMENTS, PROJECT_ROOT, REPORT, now_tehran, wri
 N5K = DATASETS / "nutrition5k"
 V1 = DATASETS / "v1_samples"
 E0, E2 = EXPERIMENTS / "EXP-000_environment", EXPERIMENTS / "EXP-002_v1_pipeline_smoke"
+E3 = EXPERIMENTS / "EXP-003_v1_dataset_audit"
 FIGS, TABS = REPORT / "figures", REPORT / "tables"
 LIT = REPORT / "literature" / "data"
 
@@ -57,6 +58,12 @@ pairs = [
     ("exp002_latency_power_mode", E2 / "figures" / "latency_power_mode", E2 / "data" / "latency_power_mode_comparison.csv"),
     ("exp002_train_step_power_mode", E2 / "figures" / "train_step_power_mode", E2 / "data" / "train_step_power_mode_comparison.csv"),
     ("exp002_onnx_parity", E2 / "figures" / "onnx_parity", E2 / "data" / "onnx_parity_random_inputs.csv"),
+    ("exp003_counts_per_food", E3 / "figures" / "counts_per_food", E3 / "data" / "per_food_summary.csv"),
+    ("exp003_images_per_sample", E3 / "figures" / "images_per_sample", E3 / "data" / "per_sample_inventory.csv"),
+    ("exp003_resolution_hist", E3 / "figures" / "resolution_hist", E3 / "data" / "resolution_counts.csv"),
+    ("exp003_mask_coverage", E3 / "figures" / "mask_coverage", E3 / "data" / "mask_coverage_summary.csv"),
+    ("exp003_issue_counts", E3 / "figures" / "issue_counts", E3 / "data" / "issue_counts.csv"),
+    ("exp003_weight_vs_volume", E3 / "figures" / "weight_vs_volume", E3 / "data" / "excel_samples_public.csv"),
     ("exp002_model_size", E2 / "figures" / "model_size", E2 / "data" / "model_params_onnx.csv"),
 ]
 FIGS.mkdir(exist_ok=True); TABS.mkdir(exist_ok=True)
@@ -81,7 +88,11 @@ extra_tables = {"env_environment": E0 / "data" / "environment.csv", "n5k_summary
                 "exp002_train_step_power_mode": E2 / "data" / "train_step_power_mode_comparison.csv",
                 "exp002_geometry_timing_summary": E2 / "data" / "geometry_timing_summary.csv", "exp002_onnx_parity_summary": E2 / "data" / "onnx_parity_summary.csv",
                 "exp002_onnx_parity_real_samples": E2 / "data" / "onnx_parity_real_samples.csv", "v1_samples_inventory": V1 / "data" / "samples_inventory.csv",
-                "v1_expected_manifest_schema": V1 / "data" / "expected_manifest_schema.csv", "paper_nutrition5k_table3": LIT / "nutrition5k_paper_table3.csv"}
+                "v1_expected_manifest_schema": V1 / "data" / "expected_manifest_schema.csv", "paper_nutrition5k_table3": LIT / "nutrition5k_paper_table3.csv",
+                "exp003_file_type_counts": E3 / "data" / "file_type_counts.csv", "exp003_excel_column_profile": E3 / "data" / "excel_column_profile.csv",
+                "exp003_container_by_food": E3 / "data" / "container_by_food.csv", "exp003_videos": E3 / "data" / "videos.csv",
+                "exp003_annotated_views": E3 / "data" / "annotated_views.csv", "exp003_issues": E3 / "data" / "issues.csv",
+                "exp003_mask_encoding_summary": E3 / "data" / "mask_encoding_summary.csv", "exp003_auxiliary_photos": E3 / "data" / "auxiliary_photos.csv"}
 for n, p in extra_tables.items():
     shutil.copyfile(p, TABS / f"{n}.csv")
 pd.DataFrame(manifest).to_csv(REPORT / "figures" / "_figure_index.csv", index=False)
@@ -94,7 +105,11 @@ sheets = {"environment": "env_environment", "n5k_split_counts": "n5k_split_count
           "train_step": "exp002_train_step_summary", "latency": "exp002_latency_summary",
           "latency_power_mode": "exp002_latency_power_mode", "train_step_power_mode": "exp002_train_step_power_mode",
           "onnx_parity": "exp002_onnx_parity_summary",
-          "model_params_onnx": "exp002_model_size"}
+          "model_params_onnx": "exp002_model_size",
+          "v1_per_food": "exp003_counts_per_food", "v1_per_sample": "exp003_images_per_sample", "v1_excel_labels": "exp003_weight_vs_volume",
+          "v1_excel_profile": "exp003_excel_column_profile", "v1_file_types": "exp003_file_type_counts", "v1_containers": "exp003_container_by_food",
+          "v1_views": "exp003_annotated_views", "v1_videos": "exp003_videos", "v1_resolution": "exp003_resolution_hist",
+          "v1_mask_coverage": "exp003_mask_coverage", "v1_mask_encoding": "exp003_mask_encoding_summary", "v1_issue_counts": "exp003_issue_counts", "v1_issues": "exp003_issues"}
 src_of = {"n5k_split_counts": "n5k_split_counts"}
 with pd.ExcelWriter(REPORT / "workbook.xlsx", engine="openpyxl") as xw:
     idx = pd.DataFrame([{"sheet": s, "source_csv": f"tables/{t}.csv"} for s, t in sheets.items()])

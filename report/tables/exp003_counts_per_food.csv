@@ -1,0 +1,5 @@
+food,n_samples_on_disk,n_samples_in_excel,n_samples_with_volume3,n_variant_pairs_ab,n_raw_jpg,n_annotated_jpg,n_annotated_images_with_both_masks,n_mp4,n_samples_with_video,weight_g_values,volume3_ml_min,volume3_ml_median,volume3_ml_max,container_types
+POLO,23,23,23,2,4014,897,856,0,0,150;175;200;225;250;275;300,110.0,190.0,288.0,BLACK PLATE;GRAY PLATE;PINK PLATE
+GHORMEH,25,25,24,4,4881,976,957,8,1,150;175;200;225;250;275;300,115.0,212.5,286.0,BLACK BOWL;GRAY PLATE;PINK PLATE
+GHEIMEH,27,27,27,6,6264,1044,1003,41,5,150;175;200;225;250;275;300,115.0,220.0,280.0,BLACK BOWL;GRAY PLATE;PINK PLATE
+ESTAMBOLI,21,21,21,0,4477,816,815,24,3,150;175;200;225;250;275;300,130.0,205.0,280.0,BLACK PLATE;GRAY PLATE;PINK PLATE

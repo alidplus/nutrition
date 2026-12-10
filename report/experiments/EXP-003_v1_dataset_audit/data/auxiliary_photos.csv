@@ -1,0 +1,148 @@
+rel_path,sample_id,folder_role,aux_category,size_bytes,width_px,height_px
+ESTAMBOLI/ESTAMBOLI-1/estamboli-150-weight.jpg,ESTAMBOLI-1,raw,weight_scale_photo,3782272,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-10/estamboli-225-weight.jpg,ESTAMBOLI-10,raw,weight_scale_photo,3970081,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (1).jpg,ESTAMBOLI-11,raw,scene_photo,3879848,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (2).jpg,ESTAMBOLI-11,raw,scene_photo,3222455,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-scene (3).jpg,ESTAMBOLI-11,raw,scene_photo,2756743,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (1).jpg,ESTAMBOLI-11,raw,volume_measurement_photo,2317719,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (2).jpg,ESTAMBOLI-11,raw,volume_measurement_photo,2159054,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-volume (3).jpg,ESTAMBOLI-11,raw,volume_measurement_photo,2154279,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-11/estamboli-225-weight.jpg,ESTAMBOLI-11,raw,weight_scale_photo,2988316,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-12/estamboli-225-weight.jpg,ESTAMBOLI-12,raw,weight_scale_photo,4227926,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-14/estamboli-250-weight (1).jpg,ESTAMBOLI-14,raw,weight_scale_photo,3783068,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-14/estamboli-250-weight (2).jpg,ESTAMBOLI-14,raw,weight_scale_photo,3669549,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-15/estamboli-250-weight.jpg,ESTAMBOLI-15,raw,weight_scale_photo,4100851,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-16/estamboli-275-weight.jpg,ESTAMBOLI-16,raw,weight_scale_photo,3712240,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-17/estamboli-275-weight.jpg,ESTAMBOLI-17,raw,weight_scale_photo,3807140,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-18/estamboli-275-weight.jpg,ESTAMBOLI-18,raw,weight_scale_photo,3690031,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-2/estamboli-150-weight.jpg,ESTAMBOLI-2,raw,weight_scale_photo,2822823,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-21/estamboli-300-weight.jpg,ESTAMBOLI-21,raw,weight_scale_photo,4139048,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-6/estamboli-175-weight.jpg,ESTAMBOLI-6,raw,weight_scale_photo,4160295,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-7/estamboli-200-weight.jpg,ESTAMBOLI-7,raw,weight_scale_photo,2884294,3456.0,4608.0
+ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (1).jpg,ESTAMBOLI-9,raw,volume_measurement_photo,3641376,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (2).jpg,ESTAMBOLI-9,raw,volume_measurement_photo,3302109,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (3).jpg,ESTAMBOLI-9,raw,volume_measurement_photo,3672344,4608.0,3456.0
+ESTAMBOLI/ESTAMBOLI-9/estamboli-200-volume (4).jpg,ESTAMBOLI-9,raw,volume_measurement_photo,3384147,4608.0,3456.0
+GHEIMEH/GHEIMEH-1/gheimeh-150-volume (without water).jpg,GHEIMEH-1,raw,volume_measurement_photo,3619885,4608.0,3456.0
+GHEIMEH/GHEIMEH-1/gheimeh-150-weight.jpg,GHEIMEH-1,raw,weight_scale_photo,3808217,3456.0,4608.0
+GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (1).jpg,GHEIMEH-10a,raw,volume_measurement_photo,3008441,4608.0,3456.0
+GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (2).jpg,GHEIMEH-10a,raw,volume_measurement_photo,2814546,3456.0,4608.0
+GHEIMEH/GHEIMEH-10a/gheimeh-225-volume (3).jpg,GHEIMEH-10a,raw,volume_measurement_photo,2906236,3456.0,4608.0
+GHEIMEH/GHEIMEH-10a/gheimeh-225-weight.jpg,GHEIMEH-10a,raw,weight_scale_photo,3716290,3456.0,4608.0
+GHEIMEH/GHEIMEH-10b/gheimeh-225-volume (1).jpg,GHEIMEH-10b,raw,volume_measurement_photo,3412332,4608.0,3456.0
+GHEIMEH/GHEIMEH-10b/gheimeh-225-volume (2).jpg,GHEIMEH-10b,raw,volume_measurement_photo,3454773,4608.0,3456.0
+GHEIMEH/GHEIMEH-10b/gheimeh-225-weight.jpg,GHEIMEH-10b,raw,weight_scale_photo,3545359,3456.0,4608.0
+GHEIMEH/GHEIMEH-11/gheimeh-225-weight.jpg,GHEIMEH-11,raw,weight_scale_photo,3788771,3456.0,4608.0
+GHEIMEH/GHEIMEH-12a/gheimeh-225-weight.jpg,GHEIMEH-12a,raw,weight_scale_photo,4864852,3456.0,4608.0
+GHEIMEH/GHEIMEH-12b/gheimeh-225-weight.jpg,GHEIMEH-12b,raw,weight_scale_photo,3730672,3456.0,4608.0
+GHEIMEH/GHEIMEH-13/gheimeh-250-weight.jpg,GHEIMEH-13,raw,weight_scale_photo,4373590,3456.0,4608.0
+GHEIMEH/GHEIMEH-14/GHEIMEH-250-weight.jpg,GHEIMEH-14,raw,weight_scale_photo,3523113,3456.0,4608.0
+GHEIMEH/GHEIMEH-15a/gheimeh-250-weight.jpg,GHEIMEH-15a,raw,weight_scale_photo,3801119,3456.0,4608.0
+GHEIMEH/GHEIMEH-15b/gheimeh-250-volume (1).jpg,GHEIMEH-15b,raw,volume_measurement_photo,3435010,4608.0,3456.0
+GHEIMEH/GHEIMEH-15b/gheimeh-250-volume (2).jpg,GHEIMEH-15b,raw,volume_measurement_photo,3340129,4608.0,3456.0
+GHEIMEH/GHEIMEH-15b/gheimeh-250-weight.jpg,GHEIMEH-15b,raw,weight_scale_photo,3450775,3456.0,4608.0
+GHEIMEH/GHEIMEH-16/gheimeh-275-weight.jpg,GHEIMEH-16,raw,weight_scale_photo,3927869,3456.0,4608.0
+GHEIMEH/GHEIMEH-17/gheimeh-275-weight.jpg,GHEIMEH-17,raw,weight_scale_photo,3703712,3456.0,4608.0
+GHEIMEH/GHEIMEH-18/gheimeh-275-french fries- weight.jpg,GHEIMEH-18,raw,weight_scale_photo,3421525,3456.0,4608.0
+GHEIMEH/GHEIMEH-18/gheimeh-275-weight.jpg,GHEIMEH-18,raw,weight_scale_photo,3801119,3456.0,4608.0
+GHEIMEH/GHEIMEH-19a/gheimeh-300-weight.jpg,GHEIMEH-19a,raw,weight_scale_photo,4109566,3456.0,4608.0
+GHEIMEH/GHEIMEH-19b/gheimeh-300-weight.jpg,GHEIMEH-19b,raw,weight_scale_photo,3426964,3456.0,4608.0
+GHEIMEH/GHEIMEH-2/gheimeh-150-weight.jpg,GHEIMEH-2,raw,weight_scale_photo,3919639,3456.0,4608.0
+GHEIMEH/GHEIMEH-20/gheimeh-300-weight.jpg,GHEIMEH-20,raw,weight_scale_photo,3974101,3456.0,4608.0
+GHEIMEH/GHEIMEH-21/gheimeh-300-weight.jpg,GHEIMEH-21,raw,weight_scale_photo,3924322,3456.0,4608.0
+GHEIMEH/GHEIMEH-3/gheimeh-150-weight.jpg,GHEIMEH-3,raw,weight_scale_photo,3892234,3456.0,4608.0
+GHEIMEH/GHEIMEH-4b/gheimeh-175-weight.jpg,GHEIMEH-4b,raw,weight_scale_photo,3511280,3456.0,4608.0
+GHEIMEH/GHEIMEH-5/gheimeh-175-weight.jpg,GHEIMEH-5,raw,weight_scale_photo,3749457,3456.0,4608.0
+GHEIMEH/GHEIMEH-6/gheimeh-175-weight.jpg,GHEIMEH-6,raw,weight_scale_photo,3552886,3456.0,4608.0
+GHEIMEH/GHEIMEH-7/gheimeh-200-volume (1).jpg,GHEIMEH-7,raw,volume_measurement_photo,3153401,3456.0,4608.0
+GHEIMEH/GHEIMEH-7/gheimeh-200-volume (2).jpg,GHEIMEH-7,raw,volume_measurement_photo,3619400,3456.0,4608.0
+GHEIMEH/GHEIMEH-8a/gheimeh-200-weight.jpg,GHEIMEH-8a,raw,weight_scale_photo,3376073,3456.0,4608.0
+GHEIMEH/GHEIMEH-8b/gheimeh-200-weight.jpg,GHEIMEH-8b,raw,weight_scale_photo,3638150,3456.0,4608.0
+GHEIMEH/GHEIMEH-9/gheimeh-200-weight.jpg,GHEIMEH-9,raw,weight_scale_photo,4326653,3456.0,4608.0
+GHORMEH/GHORMEH-1/ghormeh-150-weight.jpg,GHORMEH-1,raw,weight_scale_photo,4030731,3456.0,4608.0
+GHORMEH/GHORMEH-10/ghormeh-225-volume.jpg,GHORMEH-10,raw,volume_measurement_photo,3074685,4608.0,3456.0
+GHORMEH/GHORMEH-10/ghormeh-225-weight.jpg,GHORMEH-10,raw,weight_scale_photo,3782559,3456.0,4608.0
+GHORMEH/GHORMEH-11a/ghormeh-225-volume with water (1).jpg,GHORMEH-11a,raw,volume_measurement_photo,2841199,4608.0,3456.0
+GHORMEH/GHORMEH-11a/ghormeh-225-volume with water (2).jpg,GHORMEH-11a,raw,volume_measurement_photo,2917995,4608.0,3456.0
+GHORMEH/GHORMEH-11a/ghormeh-225-volume without water (1).jpg,GHORMEH-11a,raw,volume_measurement_photo,3161603,4608.0,3456.0
+GHORMEH/GHORMEH-11a/ghormeh-225-volume without water (2).jpg,GHORMEH-11a,raw,volume_measurement_photo,3191482,4608.0,3456.0
+GHORMEH/GHORMEH-11a/ghormeh-225-weight (with plate).jpg,GHORMEH-11a,raw,weight_scale_photo,4156164,3456.0,4608.0
+GHORMEH/GHORMEH-11b/ghormeh-225-weight.jpg,GHORMEH-11b,raw,weight_scale_photo,3069627,3456.0,4608.0
+GHORMEH/GHORMEH-12a/ghormeh-225-weight.jpg,GHORMEH-12a,raw,weight_scale_photo,3846886,3456.0,4608.0
+GHORMEH/GHORMEH-12b/ghormeh-225-weight.jpg,GHORMEH-12b,raw,weight_scale_photo,4081203,3456.0,4608.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (1).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3984420,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (2).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3898015,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (3).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3564581,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (4).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3429767,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (5).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3658125,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (6).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3564799,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-top- (7).jpg,GHORMEH-13,raw,top_view_name_typo('top-'),3459756,4608.0,3456.0
+GHORMEH/GHORMEH-13/ghormeh-250-volume.jpg,GHORMEH-13,raw,volume_measurement_photo,3566538,4608.0,3456.0
+GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (2).jpg,GHORMEH-13,annotated,top_view_name_typo('top-'),3898015,4608.0,3456.0
+GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (5).jpg,GHORMEH-13,annotated,top_view_name_typo('top-'),3658125,4608.0,3456.0
+GHORMEH/GHORMEH-13-annonated/ghormeh-250-top- (7).jpg,GHORMEH-13,annotated,top_view_name_typo('top-'),3459756,4608.0,3456.0
+GHORMEH/GHORMEH-14/ghormeh-250-volume.jpg,GHORMEH-14,raw,volume_measurement_photo,2898667,4608.0,3456.0
+GHORMEH/GHORMEH-14/ghormeh-250-weight.jpg,GHORMEH-14,raw,weight_scale_photo,4185466,3456.0,4608.0
+GHORMEH/GHORMEH-15a/ghormeh-250-weight.jpg,GHORMEH-15a,raw,weight_scale_photo,3533703,3456.0,4608.0
+GHORMEH/GHORMEH-15b/ghormeh-250-weight.jpg,GHORMEH-15b,raw,weight_scale_photo,3278469,3456.0,4608.0
+GHORMEH/GHORMEH-16/ghormeh-275-weight.jpg,GHORMEH-16,raw,weight_scale_photo,3660841,3456.0,4608.0
+GHORMEH/GHORMEH-17a/ghormeh-275-weight.jpg,GHORMEH-17a,raw,weight_scale_photo,6543470,3456.0,4608.0
+GHORMEH/GHORMEH-17b/ghormeh-275-weight.jpg,GHORMEH-17b,raw,weight_scale_photo,2845187,3456.0,4608.0
+GHORMEH/GHORMEH-18/ghormeh-275-volume (1).jpg,GHORMEH-18,raw,volume_measurement_photo,3271862,4608.0,3456.0
+GHORMEH/GHORMEH-18/ghormeh-275-volume (2).jpg,GHORMEH-18,raw,volume_measurement_photo,3340639,4608.0,3456.0
+GHORMEH/GHORMEH-18/ghormeh-275-volume (3).jpg,GHORMEH-18,raw,volume_measurement_photo,3395774,4608.0,3456.0
+GHORMEH/GHORMEH-18/ghormeh-275-volume (4).jpg,GHORMEH-18,raw,volume_measurement_photo,3480609,4608.0,3456.0
+GHORMEH/GHORMEH-18/ghormeh-275-weight.jpg,GHORMEH-18,raw,weight_scale_photo,3814185,3456.0,4608.0
+GHORMEH/GHORMEH-19/ghormeh-300-weight.jpg,GHORMEH-19,raw,weight_scale_photo,4436356,3456.0,4608.0
+GHORMEH/GHORMEH-2/ghormeh-150-weight.jpg,GHORMEH-2,raw,weight_scale_photo,4022880,4608.0,3456.0
+GHORMEH/GHORMEH-20/ghormeh-300-weight.jpg,GHORMEH-20,raw,weight_scale_photo,3939858,3456.0,4608.0
+GHORMEH/GHORMEH-21/black bowl-weight.jpg,GHORMEH-21,raw,weight_scale_photo,3549597,3456.0,4608.0
+GHORMEH/GHORMEH-21/ghormeh-300-weight.jpg,GHORMEH-21,raw,weight_scale_photo,3869219,3456.0,4608.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (1).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),4181849,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (10).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),4086215,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (11).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3793560,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (12).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3871298,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (13).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3587855,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (2).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),4413074,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (3).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),4311397,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (4).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),4325005,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (5).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3880058,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (6).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3901270,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (7).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3892715,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (8).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3895845,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-top- (9).jpg,GHORMEH-4,raw,top_view_name_typo('top-'),3857667,4608.0,3456.0
+GHORMEH/GHORMEH-4/ghormeh-175-weight.jpg,GHORMEH-4,raw,weight_scale_photo,3821649,3456.0,4608.0
+GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (10).jpg,GHORMEH-4,annotated,top_view_name_typo('top-'),4086215,4608.0,3456.0
+GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (2).jpg,GHORMEH-4,annotated,top_view_name_typo('top-'),4413074,4608.0,3456.0
+GHORMEH/GHORMEH-4-annonated/ghormeh-175-top- (6).jpg,GHORMEH-4,annotated,top_view_name_typo('top-'),3901270,4608.0,3456.0
+GHORMEH/GHORMEH-5/ghormeh-175-weight.jpg,GHORMEH-5,raw,weight_scale_photo,4119531,3456.0,4608.0
+GHORMEH/GHORMEH-6/ghormeh-175-weight.jpg,GHORMEH-6,raw,weight_scale_photo,4136382,3456.0,4608.0
+GHORMEH/GHORMEH-7/ghormeh-200-weight.jpg,GHORMEH-7,raw,weight_scale_photo,3803456,3456.0,4608.0
+GHORMEH/GHORMEH-8/ghormeh-200-weight.jpg,GHORMEH-8,raw,weight_scale_photo,3693803,3456.0,4608.0
+GHORMEH/GHORMEH-9/ghormeh-200-volume.jpg,GHORMEH-9,raw,volume_measurement_photo,3705155,4608.0,3456.0
+GHORMEH/GHORMEH-9/ghormeh-200-weight.jpg,GHORMEH-9,raw,weight_scale_photo,3285893,3456.0,4608.0
+POLO/POLO-11/polo-225-weight.jpg,POLO-11,raw,weight_scale_photo,2754472,3456.0,4608.0
+POLO/POLO-12/polo-225-weight.jpg,POLO-12,raw,weight_scale_photo,3633234,3456.0,4608.0
+POLO/POLO-13/polo-250-weight.jpg,POLO-13,raw,weight_scale_photo,3741357,3456.0,4608.0
+POLO/POLO-14/polo-250-weight.jpg,POLO-14,raw,weight_scale_photo,3245725,4608.0,3456.0
+POLO/POLO-15/polo-250-weight.jpg,POLO-15,raw,weight_scale_photo,3881353,3456.0,4608.0
+POLO/POLO-16/polo-275-weight.jpg,POLO-16,raw,weight_scale_photo,3494833,3456.0,4608.0
+POLO/POLO-17/polo-275-volume.jpg,POLO-17,raw,volume_measurement_photo,2428685,4608.0,3456.0
+POLO/POLO-17/polo-275-weight.jpg,POLO-17,raw,weight_scale_photo,3423238,3456.0,4608.0
+POLO/POLO-18/polo-275-weight.jpg,POLO-18,raw,weight_scale_photo,3798808,3456.0,4608.0
+POLO/POLO-19/polo-300-weight.jpg,POLO-19,raw,weight_scale_photo,3850520,3456.0,4608.0
+POLO/POLO-1a/polo-150-volume.jpg,POLO-1a,raw,volume_measurement_photo,2844763,4608.0,3456.0
+POLO/POLO-1a/polo-150-weight.jpg,POLO-1a,raw,weight_scale_photo,3030262,3456.0,4608.0
+POLO/POLO-1a/water-volume.jpg,POLO-1a,raw,volume_measurement_photo,2983762,4608.0,3456.0
+POLO/POLO-1b/polo-150-volume-with-water-1.jpg,POLO-1b,raw,volume_measurement_photo,3573020,4608.0,3456.0
+POLO/POLO-1b/polo-150-volume-with-water-2.jpg,POLO-1b,raw,volume_measurement_photo,3534456,4608.0,3456.0
+POLO/POLO-20/polo-300-volume.jpg,POLO-20,raw,volume_measurement_photo,3288289,4608.0,3456.0
+POLO/POLO-20/polo-300-weight.jpg,POLO-20,raw,weight_scale_photo,3875553,3456.0,4608.0
+POLO/POLO-21/polo-300-weight.jpg,POLO-21,raw,weight_scale_photo,3642998,4608.0,3456.0
+POLO/POLO-2a/polo-150-volume-with-water.jpg,POLO-2a,raw,volume_measurement_photo,3415802,4608.0,3456.0
+POLO/POLO-2a/polo-150-weight.jpg,POLO-2a,raw,weight_scale_photo,3539299,3456.0,4608.0
+POLO/POLO-2b/polo-150-weight.jpg,POLO-2b,raw,weight_scale_photo,3589415,3456.0,4608.0
+POLO/POLO-3/polo-150-weight.jpg,POLO-3,raw,weight_scale_photo,3780575,3456.0,4608.0
+POLO/POLO-6/polo-175-weight.jpg,POLO-6,raw,weight_scale_photo,3914284,3456.0,4608.0
+POLO/POLO-8/polo-200-weight.jpg,POLO-8,raw,weight_scale_photo,3079565,3456.0,4608.0
+POLO/POLO-9/polo-200-weight.jpg,POLO-9,raw,weight_scale_photo,3539776,4608.0,3456.0

@@ -1,0 +1,184 @@
+extra_mask,extra_tag,extra_fg_frac,canonical_annotated_image,canonical_food_fg_frac,canonical_container_fg_frac,closer_to
+POLO/POLO-1a-annonated-old version/Polo-150-back-A1.png,UNTAGGED,0.10077,POLO/POLO-1a-annonated/Polo-150-right-A (1).jpg,0.10299,0.20738,food
+POLO/POLO-1a-annonated-old version/Polo-150-back-A3.png,UNTAGGED,0.07167,POLO/POLO-1a-annonated/Polo-150-right-A (3).jpg,0.07277,0.1324,food
+POLO/POLO-1a-annonated-old version/Polo-150-back-A5.png,UNTAGGED,0.03684,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-back-B1.png,UNTAGGED,0.25926,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-back-B3.png,UNTAGGED,0.10352,POLO/POLO-1a-annonated/Polo-150-right-B (3).jpg,0.10351,0.31708,food
+POLO/POLO-1a-annonated-old version/Polo-150-back-B5.png,UNTAGGED,0.04846,POLO/POLO-1a-annonated/Polo-150-right-B (5).jpg,0.04929,0.13458,food
+POLO/POLO-1a-annonated-old version/Polo-150-back-C1.png,UNTAGGED,0.31088,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-back-C3.png,UNTAGGED,0.13559,POLO/POLO-1a-annonated/Polo-150-right-C (3).jpg,0.1376,0.43802,food
+POLO/POLO-1a-annonated-old version/Polo-150-back-C6.png,UNTAGGED,0.06573,POLO/POLO-1a-annonated/Polo-150-right-C (6).jpg,0.06713,0.20568,food
+POLO/POLO-1a-annonated-old version/Polo-150-front-A2.png,UNTAGGED,0.12736,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-front-A3.png,UNTAGGED,0.08382,POLO/POLO-1a-annonated/Polo-150-front-A (3).jpg,0.08436,0.16488,food
+POLO/POLO-1a-annonated-old version/Polo-150-front-A5.png,UNTAGGED,0.04415,POLO/POLO-1a-annonated/Polo-150-front-A (5).jpg,0.0446,0.07581,food
+POLO/POLO-1a-annonated-old version/Polo-150-front-B2.png,UNTAGGED,0.12722,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-front-B4.png,UNTAGGED,0.05872,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-front-B6.png,UNTAGGED,0.04067,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-front-C2.png,UNTAGGED,0.15948,POLO/POLO-1a-annonated/Polo-150-front-C (2).jpg,0.16183,0.52924,food
+POLO/POLO-1a-annonated-old version/Polo-150-front-C3.png,UNTAGGED,0.09589,POLO/POLO-1a-annonated/Polo-150-front-C (3).jpg,0.09647,0.30724,food
+POLO/POLO-1a-annonated-old version/Polo-150-front-C4.png,UNTAGGED,0.06188,POLO/POLO-1a-annonated/Polo-150-front-C (4).jpg,0.06254,0.19273,food
+POLO/POLO-1a-annonated-old version/Polo-150-left-A2.png,UNTAGGED,0.14304,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-A4.png,UNTAGGED,0.07176,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-A6.png,UNTAGGED,0.04327,POLO/POLO-1a-annonated/Polo-150-left-A (6).jpg,0.04311,0.08373,food
+POLO/POLO-1a-annonated-old version/Polo-150-left-B1.png,UNTAGGED,0.30084,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-B3.png,UNTAGGED,0.09457,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-B5.png,UNTAGGED,0.05944,POLO/POLO-1a-annonated/Polo-150-left-B (5).jpg,0.05955,0.17825,food
+POLO/POLO-1a-annonated-old version/Polo-150-left-C1.png,UNTAGGED,0.3255,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-C3.png,UNTAGGED,0.12282,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-left-C5.png,UNTAGGED,0.06781,POLO/POLO-1a-annonated/Polo-150-left-C (5).jpg,0.06843,0.21213,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-A1.png,UNTAGGED,0.19674,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-right-A2.png,UNTAGGED,0.10217,POLO/POLO-1a-annonated/Polo-150-back-A (2).jpg,0.10284,0.23325,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-A4.png,UNTAGGED,0.04608,POLO/POLO-1a-annonated/Polo-150-back-A (4).jpg,0.04666,0.08503,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-B2.png,UNTAGGED,0.18951,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-right-B4.png,UNTAGGED,0.13523,POLO/POLO-1a-annonated/Polo-150-back-B (4).jpg,0.13829,0.41973,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-B7.png,UNTAGGED,0.05736,POLO/POLO-1a-annonated/Polo-150-back-B (7).jpg,0.05774,0.16163,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-C1.png,UNTAGGED,0.30639,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-right-C4.png,UNTAGGED,0.15279,POLO/POLO-1a-annonated/Polo-150-back-C (4).jpg,0.15466,0.50123,food
+POLO/POLO-1a-annonated-old version/Polo-150-right-C6.png,UNTAGGED,0.08523,POLO/POLO-1a-annonated/Polo-150-back-C (6).jpg,0.08591,0.27096,food
+POLO/POLO-1a-annonated-old version/Polo-150-top1.png,UNTAGGED,0.33073,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-top3.png,UNTAGGED,0.13566,,nan,nan,no_canonical_match
+POLO/POLO-1a-annonated-old version/Polo-150-top5.png,UNTAGGED,0.07563,,nan,nan,no_canonical_match
+Polo_Seg/polo-150-back-A (1)-tag-PINK PLATE.png,PINK PLATE,0.23872,POLO/POLO-2a-annonated/polo-150-back-A (1).jpg,0.09498,0.23872,container
+Polo_Seg/polo-150-back-A (4)-tag-PINK PLATE.png,PINK PLATE,0.10378,POLO/POLO-2a-annonated/polo-150-back-A (4).jpg,0.04874,0.10378,container
+Polo_Seg/polo-150-back-A (6)-tag-PINK PLATE.png,PINK PLATE,0.06745,POLO/POLO-2a-annonated/polo-150-back-A (6).jpg,0.03369,0.06745,container
+Polo_Seg/polo-150-back-B (1)-tag-PINK PLATE.png,PINK PLATE,0.51766,POLO/POLO-2a-annonated/polo-150-back-B (1).jpg,0.15175,0.51766,container
+Polo_Seg/polo-150-back-B (4)-tag-PINK PLATE.png,PINK PLATE,0.25365,POLO/POLO-2a-annonated/polo-150-back-B (4).jpg,0.07872,0.25365,container
+Polo_Seg/polo-150-back-B (6)-tag-PINK PLATE.png,PINK PLATE,0.14121,POLO/POLO-2a-annonated/polo-150-back-B (6).jpg,0.04467,0.14121,container
+Polo_Seg/polo-150-back-C (11)-tag-PINK PLATE.png,PINK PLATE,0.38686,POLO/POLO-2a-annonated/polo-150-back-C (11).jpg,0.11524,0.38686,container
+Polo_Seg/polo-150-back-C (13)-tag-PINK PLATE.png,PINK PLATE,0.22244,POLO/POLO-2a-annonated/polo-150-back-C (13).jpg,0.0675,0.22244,container
+Polo_Seg/polo-150-back-C (16)-tag-PINK PLATE.png,PINK PLATE,0.12875,POLO/POLO-2a-annonated/polo-150-back-C (16).jpg,0.04016,0.12875,container
+Polo_Seg/polo-150-front-A (1)-tag-PINK PLATE.png,PINK PLATE,0.22212,POLO/POLO-2a-annonated/polo-150-front-A (1).jpg,0.08804,0.22212,container
+Polo_Seg/polo-150-front-A (4)-tag-PINK PLATE.png,PINK PLATE,0.11389,POLO/POLO-2a-annonated/polo-150-front-A (4).jpg,0.05099,0.11389,container
+Polo_Seg/polo-150-front-A (6)-tag-PINK PLATE.png,PINK PLATE,0.06556,POLO/POLO-2a-annonated/polo-150-front-A (6).jpg,0.03179,0.06556,container
+Polo_Seg/polo-150-front-B (1)-tag-PINK PLATE.png,PINK PLATE,0.61669,POLO/POLO-2a-annonated/polo-150-front-B (1).jpg,0.17147,0.61669,container
+Polo_Seg/polo-150-front-B (5)-tag-PINK PLATE.png,PINK PLATE,0.29034,POLO/POLO-2a-annonated/polo-150-front-B (5).jpg,0.08685,0.29034,container
+Polo_Seg/polo-150-front-B (9)-tag-PINK PLATE.png,PINK PLATE,0.1424,POLO/POLO-2a-annonated/polo-150-front-B (9).jpg,0.04481,0.1424,container
+Polo_Seg/polo-150-front-C (2)-tag-PINK PLATE.png,PINK PLATE,0.58049,POLO/POLO-2a-annonated/polo-150-front-C (2).jpg,0.16781,0.58049,container
+Polo_Seg/polo-150-front-C (5)-tag-PINK PLATE.png,PINK PLATE,0.29193,POLO/POLO-2a-annonated/polo-150-front-C (5).jpg,0.08648,0.29193,container
+Polo_Seg/polo-150-front-C (9)-tag-PINK PLATE.png,PINK PLATE,0.14806,POLO/POLO-2a-annonated/polo-150-front-C (9).jpg,0.04554,0.14806,container
+Polo_Seg/polo-150-left-A (1)-tag-PINK PLATE.png,PINK PLATE,0.32201,POLO/POLO-2a-annonated/polo-150-left-A (1).jpg,0.12146,0.32201,container
+Polo_Seg/polo-150-left-A (6)-tag-PINK PLATE.png,PINK PLATE,0.11503,POLO/POLO-2a-annonated/polo-150-left-A (6).jpg,0.05222,0.11503,container
+Polo_Seg/polo-150-left-A (9)-tag-PINK PLATE.png,PINK PLATE,0.0646,POLO/POLO-2a-annonated/polo-150-left-A (9).jpg,0.02943,0.0646,container
+Polo_Seg/polo-150-left-B (2)-tag-PINK PLATE.png,PINK PLATE,0.62912,POLO/POLO-2a-annonated/polo-150-left-B (2).jpg,0.17915,0.62912,container
+Polo_Seg/polo-150-left-B (5)-tag-PINK PLATE.png,PINK PLATE,0.35113,POLO/POLO-2a-annonated/polo-150-left-B (5).jpg,0.10544,0.35113,container
+Polo_Seg/polo-150-left-B (8)-tag-PINK PLATE.png,PINK PLATE,0.17643,POLO/POLO-2a-annonated/polo-150-left-B (8).jpg,0.05601,0.17643,container
+Polo_Seg/polo-150-left-C (1)-tag-PINK PLATE.png,PINK PLATE,0.58211,POLO/POLO-2a-annonated/polo-150-left-C (1).jpg,0.16786,0.58211,container
+Polo_Seg/polo-150-left-C (3)-tag-PINK PLATE.png,PINK PLATE,0.30717,POLO/POLO-2a-annonated/polo-150-left-C (3).jpg,0.09284,0.30717,container
+Polo_Seg/polo-150-left-C (7)-tag-PINK PLATE.png,PINK PLATE,0.11907,POLO/POLO-2a-annonated/polo-150-left-C (7).jpg,0.03729,0.11907,container
+Polo_Seg/polo-150-right-A (2)-tag-PINK PLATE.png,PINK PLATE,0.24969,POLO/POLO-2a-annonated/polo-150-right-A (2).jpg,0.10409,0.24969,container
+Polo_Seg/polo-150-right-A (6)-tag-PINK PLATE.png,PINK PLATE,0.08415,POLO/POLO-2a-annonated/polo-150-right-A (6).jpg,0.0426,0.08415,container
+Polo_Seg/polo-150-right-A (8)-tag-PINK PLATE.png,PINK PLATE,0.05441,POLO/POLO-2a-annonated/polo-150-right-A (8).jpg,0.02641,0.05441,container
+Polo_Seg/polo-150-right-B (1)-tag-PINK PLATE.png,PINK PLATE,0.58942,POLO/POLO-2a-annonated/polo-150-right-B (1).jpg,0.16598,0.58942,container
+Polo_Seg/polo-150-right-B (10)-tag-PINK PLATE.png,PINK PLATE,0.10511,POLO/POLO-2a-annonated/polo-150-right-B (10).jpg,0.03333,0.10511,container
+Polo_Seg/polo-150-right-B (6)-tag-PINK PLATE.png,PINK PLATE,0.23577,POLO/POLO-2a-annonated/polo-150-right-B (6).jpg,0.07151,0.23577,container
+Polo_Seg/polo-150-right-C (1)-tag-PINK PLATE.png,PINK PLATE,0.53894,POLO/POLO-2a-annonated/polo-150-right-C (1).jpg,0.15631,0.53894,container
+Polo_Seg/polo-150-right-C (4)-tag-PINK PLATE.png,PINK PLATE,0.2908,POLO/POLO-2a-annonated/polo-150-right-C (4).jpg,0.08833,0.2908,container
+Polo_Seg/polo-150-right-C (8)-tag-PINK PLATE.png,PINK PLATE,0.14449,POLO/POLO-2a-annonated/polo-150-right-C (8).jpg,0.04449,0.14449,container
+Polo_Seg/polo-150-top (1)-tag-PINK PLATE.png,PINK PLATE,0.54587,POLO/POLO-2a-annonated/polo-150-top (1).jpg,0.16187,0.54587,container
+Polo_Seg/polo-150-top (3)-tag-PINK PLATE.png,PINK PLATE,0.30214,POLO/POLO-2a-annonated/polo-150-top (3).jpg,0.09061,0.30214,container
+Polo_Seg/polo-150-top (5)-tag-PINK PLATE.png,PINK PLATE,0.17065,POLO/POLO-2a-annonated/polo-150-top (5).jpg,0.05199,0.17065,container
+Polo_Seg_Renamed_1a/masks/1.png,UNTAGGED,0.23325,POLO/POLO-1a-annonated/Polo-150-back-A (2).jpg,0.10284,0.23325,container
+Polo_Seg_Renamed_1a/masks/10.png,UNTAGGED,0.50123,POLO/POLO-1a-annonated/Polo-150-back-C (4).jpg,0.15466,0.50123,container
+Polo_Seg_Renamed_1a/masks/11.png,UNTAGGED,0.46516,POLO/POLO-1b-annonated/polo-150-back-C (5).jpg,0.14052,0.46516,container
+Polo_Seg_Renamed_1a/masks/12.png,UNTAGGED,0.27096,POLO/POLO-1a-annonated/Polo-150-back-C (6).jpg,0.08591,0.27096,container
+Polo_Seg_Renamed_1a/masks/13.png,UNTAGGED,0.20003,POLO/POLO-1a-annonated/Polo-150-back-C (7).jpg,0.06448,0.20003,container
+Polo_Seg_Renamed_1a/masks/14.png,UNTAGGED,0.18145,POLO/POLO-1b-annonated/polo-150-back-C (9).jpg,0.05785,0.18145,container
+Polo_Seg_Renamed_1a/masks/15.png,UNTAGGED,0.16488,POLO/POLO-1a-annonated/Polo-150-front-A (3).jpg,0.08436,0.16488,container
+Polo_Seg_Renamed_1a/masks/16.png,UNTAGGED,0.10353,POLO/POLO-1a-annonated/Polo-150-front-A (4).jpg,0.05888,0.10353,container
+Polo_Seg_Renamed_1a/masks/17.png,UNTAGGED,0.07581,POLO/POLO-1a-annonated/Polo-150-front-A (5).jpg,0.0446,0.07581,container
+Polo_Seg_Renamed_1a/masks/18.png,UNTAGGED,0.11376,POLO/POLO-1b-annonated/polo-150-front-A (7).jpg,0.05752,0.11376,container
+Polo_Seg_Renamed_1a/masks/19.png,UNTAGGED,0.08128,POLO/POLO-1b-annonated/polo-150-front-A (9).jpg,0.0425,0.08128,container
+Polo_Seg_Renamed_1a/masks/2.png,UNTAGGED,0.12906,POLO/POLO-1a-annonated/Polo-150-back-A (3).jpg,0.06512,0.12906,container
+Polo_Seg_Renamed_1a/masks/20.png,UNTAGGED,0.50834,POLO/POLO-1a-annonated/Polo-150-front-B (1).jpg,0.15311,0.50834,container
+Polo_Seg_Renamed_1a/masks/21.png,UNTAGGED,0.24396,POLO/POLO-1a-annonated/Polo-150-front-B (3).jpg,0.08038,0.24396,container
+Polo_Seg_Renamed_1a/masks/22.png,UNTAGGED,0.44171,POLO/POLO-1b-annonated/polo-150-front-B (4).jpg,0.14152,0.44171,container
+Polo_Seg_Renamed_1a/masks/23.png,UNTAGGED,0.13884,POLO/POLO-1a-annonated/Polo-150-front-B (5).jpg,0.04864,0.13884,container
+Polo_Seg_Renamed_1a/masks/24.png,UNTAGGED,0.26904,POLO/POLO-1b-annonated/polo-150-front-B (6).jpg,0.09123,0.26904,container
+Polo_Seg_Renamed_1a/masks/25.png,UNTAGGED,0.19715,POLO/POLO-1b-annonated/polo-150-front-B (7).jpg,0.06928,0.19715,container
+Polo_Seg_Renamed_1a/masks/26.png,UNTAGGED,0.52924,POLO/POLO-1a-annonated/Polo-150-front-C (2).jpg,0.16183,0.52924,container
+Polo_Seg_Renamed_1a/masks/27.png,UNTAGGED,0.30724,POLO/POLO-1a-annonated/Polo-150-front-C (3).jpg,0.09647,0.30724,container
+Polo_Seg_Renamed_1a/masks/28.png,UNTAGGED,0.19273,POLO/POLO-1a-annonated/Polo-150-front-C (4).jpg,0.06254,0.19273,container
+Polo_Seg_Renamed_1a/masks/29.png,UNTAGGED,0.2819,POLO/POLO-1b-annonated/polo-150-front-C (5).jpg,0.08936,0.2819,container
+Polo_Seg_Renamed_1a/masks/3.png,UNTAGGED,0.08503,POLO/POLO-1a-annonated/Polo-150-back-A (4).jpg,0.04666,0.08503,container
+Polo_Seg_Renamed_1a/masks/30.png,UNTAGGED,0.17048,POLO/POLO-1b-annonated/polo-150-front-C (7).jpg,0.05605,0.17048,container
+Polo_Seg_Renamed_1a/masks/31.png,UNTAGGED,0.2102,POLO/POLO-1a-annonated/Polo-150-left-A (3).jpg,0.09619,0.2102,container
+Polo_Seg_Renamed_1a/masks/32.png,UNTAGGED,0.10109,POLO/POLO-1a-annonated/Polo-150-left-A (5).jpg,0.05361,0.10109,container
+Polo_Seg_Renamed_1a/masks/33.png,UNTAGGED,0.08373,POLO/POLO-1a-annonated/Polo-150-left-A (6).jpg,0.04311,0.08373,container
+Polo_Seg_Renamed_1a/masks/34.png,UNTAGGED,0.08438,POLO/POLO-1b-annonated/polo-150-left-A (7).jpg,0.04536,0.08438,container
+Polo_Seg_Renamed_1a/masks/35.png,UNTAGGED,0.05387,POLO/POLO-1b-annonated/polo-150-left-A (10).jpg,0.02983,0.05387,container
+Polo_Seg_Renamed_1a/masks/36.png,UNTAGGED,0.38833,POLO/POLO-1a-annonated/Polo-150-left-B (2).jpg,0.12322,0.38833,container
+Polo_Seg_Renamed_1a/masks/37.png,UNTAGGED,0.22925,POLO/POLO-1a-annonated/Polo-150-left-B (4).jpg,0.07597,0.22925,container
+Polo_Seg_Renamed_1a/masks/38.png,UNTAGGED,0.17825,POLO/POLO-1a-annonated/Polo-150-left-B (5).jpg,0.05955,0.17825,container
+Polo_Seg_Renamed_1a/masks/39.png,UNTAGGED,0.25442,POLO/POLO-1b-annonated/polo-150-left-B (8).jpg,0.08476,0.25442,container
+Polo_Seg_Renamed_1a/masks/4.png,UNTAGGED,0.07892,POLO/POLO-1b-annonated/polo-150-back-A (5).jpg,0.0411,0.07892,container
+Polo_Seg_Renamed_1a/masks/40.png,UNTAGGED,0.15457,POLO/POLO-1b-annonated/polo-150-left-B (11).jpg,0.05486,0.15457,container
+Polo_Seg_Renamed_1a/masks/41.png,UNTAGGED,0.5914,POLO/POLO-1a-annonated/Polo-150-left-C (2).jpg,0.18223,0.5914,container
+Polo_Seg_Renamed_1a/masks/42.png,UNTAGGED,0.25848,POLO/POLO-1a-annonated/Polo-150-left-C (4).jpg,0.0823,0.25848,container
+Polo_Seg_Renamed_1a/masks/43.png,UNTAGGED,0.21213,POLO/POLO-1a-annonated/Polo-150-left-C (5).jpg,0.06843,0.21213,container
+Polo_Seg_Renamed_1a/masks/44.png,UNTAGGED,0.3675,POLO/POLO-1b-annonated/polo-150-left-C (6).jpg,0.11301,0.3675,container
+Polo_Seg_Renamed_1a/masks/45.png,UNTAGGED,0.14259,POLO/POLO-1b-annonated/polo-150-left-C (8).jpg,0.04685,0.14259,container
+Polo_Seg_Renamed_1a/masks/46.png,UNTAGGED,0.20738,POLO/POLO-1a-annonated/Polo-150-right-A (1).jpg,0.10299,0.20738,container
+Polo_Seg_Renamed_1a/masks/47.png,UNTAGGED,0.1324,POLO/POLO-1a-annonated/Polo-150-right-A (3).jpg,0.07277,0.1324,container
+Polo_Seg_Renamed_1a/masks/48.png,UNTAGGED,0.08358,POLO/POLO-1a-annonated/Polo-150-right-A (4).jpg,0.05021,0.08358,container
+Polo_Seg_Renamed_1a/masks/49.png,UNTAGGED,0.08936,POLO/POLO-1b-annonated/polo-150-right-A (5).jpg,0.054,0.08936,container
+Polo_Seg_Renamed_1a/masks/5.png,UNTAGGED,0.41973,POLO/POLO-1a-annonated/Polo-150-back-B (4).jpg,0.13829,0.41973,container
+Polo_Seg_Renamed_1a/masks/50.png,UNTAGGED,0.06625,POLO/POLO-1b-annonated/polo-150-right-A (6).jpg,0.04151,0.06625,container
+Polo_Seg_Renamed_1a/masks/51.png,UNTAGGED,0.51496,POLO/POLO-1a-annonated/Polo-150-right-B (2).jpg,0.15949,0.51496,container
+Polo_Seg_Renamed_1a/masks/52.png,UNTAGGED,0.31708,POLO/POLO-1a-annonated/Polo-150-right-B (3).jpg,0.10351,0.31708,container
+Polo_Seg_Renamed_1a/masks/53.png,UNTAGGED,0.13458,POLO/POLO-1a-annonated/Polo-150-right-B (5).jpg,0.04929,0.13458,container
+Polo_Seg_Renamed_1a/masks/54.png,UNTAGGED,0.25907,POLO/POLO-1b-annonated/polo-150-right-B (7).jpg,0.09123,0.25907,container
+Polo_Seg_Renamed_1a/masks/55.png,UNTAGGED,0.15003,POLO/POLO-1b-annonated/polo-150-right-B (11).jpg,0.05504,0.15003,container
+Polo_Seg_Renamed_1a/masks/56.png,UNTAGGED,0.43802,POLO/POLO-1a-annonated/Polo-150-right-C (3).jpg,0.1376,0.43802,container
+Polo_Seg_Renamed_1a/masks/57.png,UNTAGGED,0.32744,POLO/POLO-1a-annonated/Polo-150-right-C (4).jpg,0.10304,0.32744,container
+Polo_Seg_Renamed_1a/masks/58.png,UNTAGGED,0.45431,POLO/POLO-1b-annonated/polo-150-right-C (5).jpg,0.14164,0.45431,container
+Polo_Seg_Renamed_1a/masks/59.png,UNTAGGED,0.20568,POLO/POLO-1a-annonated/Polo-150-right-C (6).jpg,0.06713,0.20568,container
+Polo_Seg_Renamed_1a/masks/6.png,UNTAGGED,0.33279,POLO/POLO-1b-annonated/polo-150-back-B (5).jpg,0.10698,0.33279,container
+Polo_Seg_Renamed_1a/masks/60.png,UNTAGGED,0.25063,POLO/POLO-1b-annonated/polo-150-right-C (8).jpg,0.08091,0.25063,container
+Polo_Seg_Renamed_1a/masks/61.png,UNTAGGED,0.18422,POLO/POLO-1b-annonated/polo-150-right-C (11).jpg,0.05971,0.18422,container
+Polo_Seg_Renamed_1a/masks/62.png,UNTAGGED,0.56751,POLO/POLO-1a-annonated/Polo-150-top (2).jpg,0.18175,0.56751,container
+Polo_Seg_Renamed_1a/masks/63.png,UNTAGGED,0.44958,POLO/POLO-1b-annonated/polo-150-top (3).jpg,0.13895,0.44958,container
+Polo_Seg_Renamed_1a/masks/64.png,UNTAGGED,0.30817,POLO/POLO-1a-annonated/Polo-150-top (4).jpg,0.09854,0.30817,container
+Polo_Seg_Renamed_1a/masks/65.png,UNTAGGED,0.29145,POLO/POLO-1b-annonated/polo-150-top (5).jpg,0.0914,0.29145,container
+Polo_Seg_Renamed_1a/masks/66.png,UNTAGGED,0.16142,POLO/POLO-1a-annonated/Polo-150-top (6).jpg,0.05339,0.16142,container
+Polo_Seg_Renamed_1a/masks/7.png,UNTAGGED,0.2121,POLO/POLO-1a-annonated/Polo-150-back-B (6).jpg,0.07466,0.2121,container
+Polo_Seg_Renamed_1a/masks/8.png,UNTAGGED,0.16163,POLO/POLO-1a-annonated/Polo-150-back-B (7).jpg,0.05774,0.16163,container
+Polo_Seg_Renamed_1a/masks/9.png,UNTAGGED,0.14846,POLO/POLO-1b-annonated/polo-150-back-B (9).jpg,0.05081,0.14846,container
+Polo_Seg_Renamed_1b/masks/100.png,UNTAGGED,0.45431,POLO/POLO-1b-annonated/polo-150-right-C (5).jpg,0.14164,0.45431,container
+Polo_Seg_Renamed_1b/masks/101.png,UNTAGGED,0.25063,POLO/POLO-1b-annonated/polo-150-right-C (8).jpg,0.08091,0.25063,container
+Polo_Seg_Renamed_1b/masks/102.png,UNTAGGED,0.18422,POLO/POLO-1b-annonated/polo-150-right-C (11).jpg,0.05971,0.18422,container
+Polo_Seg_Renamed_1b/masks/103.png,UNTAGGED,0.53408,POLO/POLO-1b-annonated/polo-150-top (2).jpg,0.16546,0.53408,container
+Polo_Seg_Renamed_1b/masks/104.png,UNTAGGED,0.44958,POLO/POLO-1b-annonated/polo-150-top (3).jpg,0.13895,0.44958,container
+Polo_Seg_Renamed_1b/masks/105.png,UNTAGGED,0.29145,POLO/POLO-1b-annonated/polo-150-top (5).jpg,0.0914,0.29145,container
+Polo_Seg_Renamed_1b/masks/67.png,UNTAGGED,0.1406,POLO/POLO-1b-annonated/polo-150-back-A (3).jpg,0.07228,0.1406,container
+Polo_Seg_Renamed_1b/masks/68.png,UNTAGGED,0.10407,POLO/POLO-1b-annonated/polo-150-back-A (4).jpg,0.05499,0.10407,container
+Polo_Seg_Renamed_1b/masks/69.png,UNTAGGED,0.07892,POLO/POLO-1b-annonated/polo-150-back-A (5).jpg,0.0411,0.07892,container
+Polo_Seg_Renamed_1b/masks/70.png,UNTAGGED,0.33279,POLO/POLO-1b-annonated/polo-150-back-B (5).jpg,0.10698,0.33279,container
+Polo_Seg_Renamed_1b/masks/71.png,UNTAGGED,0.19192,POLO/POLO-1b-annonated/polo-150-back-B (7).jpg,0.06512,0.19192,container
+Polo_Seg_Renamed_1b/masks/72.png,UNTAGGED,0.14846,POLO/POLO-1b-annonated/polo-150-back-B (9).jpg,0.05081,0.14846,container
+Polo_Seg_Renamed_1b/masks/73.png,UNTAGGED,0.46516,POLO/POLO-1b-annonated/polo-150-back-C (5).jpg,0.14052,0.46516,container
+Polo_Seg_Renamed_1b/masks/74.png,UNTAGGED,0.29215,POLO/POLO-1b-annonated/polo-150-back-C (7).jpg,0.0921,0.29215,container
+Polo_Seg_Renamed_1b/masks/75.png,UNTAGGED,0.18145,POLO/POLO-1b-annonated/polo-150-back-C (9).jpg,0.05785,0.18145,container
+Polo_Seg_Renamed_1b/masks/76.png,UNTAGGED,0.19868,POLO/POLO-1b-annonated/polo-150-front-A (4).jpg,0.09447,0.19868,container
+Polo_Seg_Renamed_1b/masks/77.png,UNTAGGED,0.11376,POLO/POLO-1b-annonated/polo-150-front-A (7).jpg,0.05752,0.11376,container
+Polo_Seg_Renamed_1b/masks/78.png,UNTAGGED,0.08128,POLO/POLO-1b-annonated/polo-150-front-A (9).jpg,0.0425,0.08128,container
+Polo_Seg_Renamed_1b/masks/79.png,UNTAGGED,0.44171,POLO/POLO-1b-annonated/polo-150-front-B (4).jpg,0.14152,0.44171,container
+Polo_Seg_Renamed_1b/masks/80.png,UNTAGGED,0.26904,POLO/POLO-1b-annonated/polo-150-front-B (6).jpg,0.09123,0.26904,container
+Polo_Seg_Renamed_1b/masks/81.png,UNTAGGED,0.19715,POLO/POLO-1b-annonated/polo-150-front-B (7).jpg,0.06928,0.19715,container
+Polo_Seg_Renamed_1b/masks/82.png,UNTAGGED,0.49366,POLO/POLO-1b-annonated/polo-150-front-C (3).jpg,0.14892,0.49366,container
+Polo_Seg_Renamed_1b/masks/83.png,UNTAGGED,0.2819,POLO/POLO-1b-annonated/polo-150-front-C (5).jpg,0.08936,0.2819,container
+Polo_Seg_Renamed_1b/masks/84.png,UNTAGGED,0.17048,POLO/POLO-1b-annonated/polo-150-front-C (7).jpg,0.05605,0.17048,container
+Polo_Seg_Renamed_1b/masks/85.png,UNTAGGED,0.20603,POLO/POLO-1b-annonated/polo-150-left-A (3).jpg,0.09916,0.20603,container
+Polo_Seg_Renamed_1b/masks/86.png,UNTAGGED,0.08438,POLO/POLO-1b-annonated/polo-150-left-A (7).jpg,0.04536,0.08438,container
+Polo_Seg_Renamed_1b/masks/87.png,UNTAGGED,0.05387,POLO/POLO-1b-annonated/polo-150-left-A (10).jpg,0.02983,0.05387,container
+Polo_Seg_Renamed_1b/masks/88.png,UNTAGGED,0.4296,POLO/POLO-1b-annonated/polo-150-left-B (4).jpg,0.1325,0.4296,container
+Polo_Seg_Renamed_1b/masks/89.png,UNTAGGED,0.25442,POLO/POLO-1b-annonated/polo-150-left-B (8).jpg,0.08476,0.25442,container
+Polo_Seg_Renamed_1b/masks/90.png,UNTAGGED,0.15457,POLO/POLO-1b-annonated/polo-150-left-B (11).jpg,0.05486,0.15457,container
+Polo_Seg_Renamed_1b/masks/91.png,UNTAGGED,0.46223,POLO/POLO-1b-annonated/polo-150-left-C (5).jpg,0.13954,0.46223,container
+Polo_Seg_Renamed_1b/masks/92.png,UNTAGGED,0.3675,POLO/POLO-1b-annonated/polo-150-left-C (6).jpg,0.11301,0.3675,container
+Polo_Seg_Renamed_1b/masks/93.png,UNTAGGED,0.14259,POLO/POLO-1b-annonated/polo-150-left-C (8).jpg,0.04685,0.14259,container
+Polo_Seg_Renamed_1b/masks/94.png,UNTAGGED,0.12763,POLO/POLO-1b-annonated/polo-150-right-A (4).jpg,0.07718,0.12763,container
+Polo_Seg_Renamed_1b/masks/95.png,UNTAGGED,0.08936,POLO/POLO-1b-annonated/polo-150-right-A (5).jpg,0.054,0.08936,container
+Polo_Seg_Renamed_1b/masks/96.png,UNTAGGED,0.06625,POLO/POLO-1b-annonated/polo-150-right-A (6).jpg,0.04151,0.06625,container
+Polo_Seg_Renamed_1b/masks/97.png,UNTAGGED,0.32338,POLO/POLO-1b-annonated/polo-150-right-B (5).jpg,0.11032,0.32338,container
+Polo_Seg_Renamed_1b/masks/98.png,UNTAGGED,0.25907,POLO/POLO-1b-annonated/polo-150-right-B (7).jpg,0.09123,0.25907,container
+Polo_Seg_Renamed_1b/masks/99.png,UNTAGGED,0.15003,POLO/POLO-1b-annonated/polo-150-right-B (11).jpg,0.05504,0.15003,container

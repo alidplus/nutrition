@@ -1,0 +1,10 @@
+folder_role,width_px,height_px,n_images
+annotated,3456.0,4608.0,5
+annotated,4608.0,3456.0,3728
+annotated_old,4608.0,3456.0,39
+extra_polo_seg,4608.0,3456.0,39
+extra_polo_seg_renamed_1a,4608.0,3456.0,66
+extra_polo_seg_renamed_1b,4608.0,3456.0,39
+loose_in_food_folder,3456.0,4608.0,2
+raw,3456.0,4608.0,109
+raw,4608.0,3456.0,19516

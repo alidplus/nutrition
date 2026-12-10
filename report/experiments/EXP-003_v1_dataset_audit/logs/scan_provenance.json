@@ -1,0 +1,24 @@
+{
+  "script": "ml/scripts/report/exp003_v1_audit.py scan",
+  "generated_at": "2026-12-10 11:57:15 +0330 (Asia/Tehran)",
+  "ml_git_commit": "b134392+uncommitted-changes",
+  "python": "3.12.16",
+  "loadavg_1_5_15": [
+    "2.38",
+    "2.61",
+    "2.10"
+  ],
+  "root": "/run/media/ali/STORAGE/nutrition/labeled",
+  "wall_seconds": 1195.0,
+  "log": [
+    "inventory: 31296 files",
+    "jpeg headers: 23554 in 366s",
+    "partial hashes: 9656",
+    "mask stats: 7569 masks, 3935 groups, 1179s",
+    "zips: 97",
+    "videos: 73"
+  ],
+  "read_only": true,
+  "workers": 2,
+  "nice": "run under nice -n 19 ionice -c3"
+}

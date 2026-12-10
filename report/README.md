@@ -13,9 +13,11 @@ Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k an
 | Literature notes | [literature/nutrition5k_thames2021.md](literature/nutrition5k_thames2021.md), paper Table 3 as CSV: `literature/data/` |
 | Dataset card: Nutrition5k overhead subset | [datasets/nutrition5k.md](datasets/nutrition5k.md) (CSVs `datasets/nutrition5k/data/`, figures `.../figures/`, raw audit `.../logs/sanity_report.json`) |
 | Dataset card: v1 samples (pending) | [datasets/v1_samples.md](datasets/v1_samples.md) |
+| Dataset card: v1 labeled dataset (96 dishes) | [datasets/v1_labeled.md](datasets/v1_labeled.md); organisation proposal: [datasets/v1_labeled_organization_proposal.md](datasets/v1_labeled_organization_proposal.md) |
 | EXP-000 environment (hardware/software) | [experiments/EXP-000_environment/](experiments/EXP-000_environment/README.md) |
 | EXP-001 Nutrition5k audit | [experiments/EXP-001_nutrition5k_audit/](experiments/EXP-001_nutrition5k_audit/README.md) |
 | EXP-002 v1 pipeline smoke + performance (incl. CPU-governor comparison) | [experiments/EXP-002_v1_pipeline_smoke/](experiments/EXP-002_v1_pipeline_smoke/README.md) |
+| EXP-003 v1 labeled dataset audit (read-only) | [experiments/EXP-003_v1_dataset_audit/](experiments/EXP-003_v1_dataset_audit/README.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
 | Key tables as Excel workbook | [workbook.xlsx](workbook.xlsx) (sheet `index` lists the source CSV of each sheet) |
@@ -46,6 +48,11 @@ python exp002_measure.py all       # geometry + train_step + latency + onnx (~6 
 # or, to re-time only: python exp002_measure.py train_step && python exp002_measure.py latency
 python exp002_figures.py           # summaries + figures from the CSVs (including the power-mode comparison)
 python v1_samples_card.py          # v1 samples card data (private gallery goes to report/private/)
+# EXP-003 (read-only on the HDD; ~20 min; low priority):
+nice -n 19 ionice -c3 python exp003_v1_audit.py scan   # HDD -> data/*.csv (+ private Excel copy)
+python exp003_v1_audit.py excel    # Excel part only (seconds)
+python exp003_analyze.py           # checks, tables, figures from the CSVs (no HDD access)
+python exp003_previews.py          # PRIVATE previews -> report/private/ and ~/.cache/n5k_preview
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.
