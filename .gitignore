@@ -53,5 +53,10 @@ secrets*
 .idea/
 .vscode/
 
+# --- Dashboard frontend ---
+node_modules/
+dashboard/dist/
+dashboard/.vite/
+
 # EXP-003: plain file inventory is > 5 MB; the gzip copy (file_inventory.csv.gz) is committed instead
 /report/experiments/EXP-003_v1_dataset_audit/data/file_inventory.csv
