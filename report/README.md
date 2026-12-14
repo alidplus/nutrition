@@ -18,6 +18,7 @@ Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k an
 | EXP-001 Nutrition5k audit | [experiments/EXP-001_nutrition5k_audit/](experiments/EXP-001_nutrition5k_audit/README.md) |
 | EXP-002 v1 pipeline smoke + performance (incl. CPU-governor comparison) | [experiments/EXP-002_v1_pipeline_smoke/](experiments/EXP-002_v1_pipeline_smoke/README.md) |
 | EXP-003 v1 labeled dataset audit (read-only) | [experiments/EXP-003_v1_dataset_audit/](experiments/EXP-003_v1_dataset_audit/README.md) |
+| EXP-004 dataset QA follow-up (Ali's answers, Q5/Q6/Q8, vol3/vol1 ratio) | [experiments/EXP-004_dataset_qa_followup/](experiments/EXP-004_dataset_qa_followup/README.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
 | Key tables as Excel workbook | [workbook.xlsx](workbook.xlsx) (sheet `index` lists the source CSV of each sheet) |
@@ -53,6 +54,12 @@ nice -n 19 ionice -c3 python exp003_v1_audit.py scan   # HDD -> data/*.csv (+ pr
 python exp003_v1_audit.py excel    # Excel part only (seconds)
 python exp003_analyze.py           # checks, tables, figures from the CSVs (no HDD access)
 python exp003_previews.py          # PRIVATE previews -> report/private/ and ~/.cache/n5k_preview
+# EXP-004 (read-only):
+nice -n 19 ionice -c3 python exp004_qa_followup.py q6
+nice -n 19 ionice -c3 python exp004_qa_followup.py q8      # full JPEG decode, slow
+nice -n 19 ionice -c3 python exp004_qa_followup.py q5
+python exp004_qa_followup.py ratio && python exp004_qa_followup.py figures
+nice -n 19 python exp004_qa_followup.py previews           # PRIVATE outputs
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.

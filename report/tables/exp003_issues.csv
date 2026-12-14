@@ -121,8 +121,8 @@ excel_total_pictures_vs_raw_count,low,POLO-19,POLO-19,Excel 227 vs raw jpg 228
 excel_total_pictures_vs_raw_count,low,POLO-20,POLO-20,Excel 251 vs raw jpg 253
 excel_total_pictures_vs_raw_count,low,POLO-21,POLO-21,Excel 200 vs raw jpg 201
 excel_header_wrong_food,low,,sheet GHEIMEH,column 'tag color (GHORMEH)'
-excel_source_vocab,low,,sheet GHEIMEH,"['cafeteria', 'home', 'other_person']"
-excel_source_vocab,low,,sheet GHORMEH,"['cafeteria', 'home', 'other_person', 'self_cooked']"
+excel_source_vocab,low,,sheet GHEIMEH,"['other_person', 'self_cooked']"
+excel_source_vocab,low,,sheet GHORMEH,"['other_person', 'self_cooked']"
 excel_N_not_consecutive,low,,sheet POLO,"N values [20, 21, 22, 24] (len 23)"
 jpeg_unreadable,high,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,OSError: [Errno 22] Invalid argument
 tiny_jpeg,medium,GHORMEH-11b,GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,0 B

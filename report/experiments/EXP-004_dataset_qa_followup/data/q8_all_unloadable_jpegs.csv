@@ -1,0 +1,13 @@
+rel_path,size_bytes,error
+POLO/POLO-13/polo-250-back-C (6).jpg,0,OSError: zero bytes
+POLO/POLO-12/polo-225-right-B (7).jpg,2592768,OSError: image file is truncated (8 bytes not processed)
+GHORMEH/GHORMEH-11b/IMG_20260130_140704.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140706.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140707.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140709.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140712.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140713.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140715.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140716.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-11b/IMG_20260130_140717.jpg,0,OSError: zero bytes
+GHORMEH/GHORMEH-15b/IMG_20260324_181949.jpg,5376074,UnidentifiedImageError: cannot identify image file '/run/media/ali/STORAGE/nutrition/labeled/GHORMEH/GHORMEH-15b/IMG_20260324_181949.jpg'

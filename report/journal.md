@@ -104,3 +104,18 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - Main issues: 10 zero-byte JPEGs; masks only in the zip for 2 dishes; POLO-7 weight conflict (Excel 200 g vs 175 g in 166 file names); GHEIMEH-4a mask tagged GHORMEH; GHORMEH-17b has no volume; container type confounded with food; volume 1 vs volume 3 differ 1.8x for rice. Four extra POLO folders are duplicates.
 - Pitfalls found and fixed in the analysis: the Huawei JPEG trailer breaks a naive end-marker check (23,543 false "truncated" files; check dropped); 10 masks were drawn on EXIF-rotated photos; the public Excel table contained a person's name (now mapped to `other_person`; raw copy kept private).
 - Written: dataset card `datasets/v1_labeled.md`, `experiments/EXP-003_v1_dataset_audit/` (19 CSVs, 6 figures, logs), the **organisation proposal** `datasets/v1_labeled_organization_proposal.md` (manifest-only, not built) with 14 questions for Ali, and decisions D-018 to D-023. Private previews are in `report/private/EXP-003_v1_dataset_audit/`.
+
+## J-017 - 2026-12-14 22:19-23:30 (Asia/Tehran) - QA follow-up on the v1 dataset after Ali's answers (EXP-004)
+- Ali answered the EXP-003 questions (decisions D-024 to D-030). Read-only verification on the VivoBook; nothing under `labeled/` was modified; no manifest, cache or split was built.
+- **Q6:**
+  - GHEIMEH-4a: all 39 food-mask PNGs in `GHEIMEH/GHEIMEH-4a-annonated/` and the 39 zip entries `task-473..511-...-tag-GHORMEH-0.png` carry the label `GHORMEH`. The folder, the photo names, the Excel row and the image content (stew with fries) say gheymeh, so only the label string is wrong.
+  - GHEIMEH-1-annonated: `ghormeh-150-front-A (13|15|17).jpg` and their 6 masks are byte-identical (SHA-1) to raw `GHEIMEH/GHEIMEH-1/gheimeh-150-front-A (13|15|17).jpg`, inside one capture sequence. So they are gheymeh; only the prefix of the annotated copies is wrong.
+- **Q8:**
+  - The 10 zero-byte files (9 IMG files in GHORMEH-11b, 1 in POLO-13) and the non-JPEG `GHORMEH-15b/IMG_20260324_181949.jpg` (5,376,074 bytes) are confirmed.
+  - The GHORMEH-15b file contains embedded JPEGs of gheymeh from 2026-03-18, so the original cannot be recovered from it.
+  - A full-decode scan found one more truncated file, `POLO/POLO-12/polo-225-right-B (7).jpg`.
+  - No intact copy of any of the 12 files exists in `labeled/`, on disk or in the zips.
+- **Q5:** container-ellipse elevation on 576 side views gives medians of **A 20.1°, B 43.3°, C 63.1°**, with A < B < C in 96/96 dish-view groups. So the letters are ordered camera elevations (approximate).
+- **Ratio vol3/vol1:** POLO 0.553 (CV 8.9%), GHORMEH 0.964 (7.4%), GHEIMEH 0.959 (4.0%), ESTAMBOLI 0.614 (8.0%). This supports a class-dependent ratio.
+- **Privacy (D-030):** the EXP-003 public tables still showed `home`/`cafeteria` in `source`. They are now mapped to `self_cooked` (94) / `other_person` (2) in 6 CSVs, the issues detail and 2 workbook sheets.
+- Record: `experiments/EXP-004_dataset_qa_followup/` (README, 13 CSVs, 2 figures). Private previews are in `report/private/EXP-004_dataset_qa_followup/`.

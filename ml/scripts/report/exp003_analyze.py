@@ -156,7 +156,7 @@ def main() -> None:
         d = g[g.sample_id.duplicated(keep=False)]
         for s in d.sample_id.unique():
             issue("excel_duplicate_id", "high", f"sheet {sh}", s, s)
-        if g.source.nunique() and set(g.source) - {"home", "cafeteria", "self_cooked"}:
+        if g.source.nunique() and set(g.source) - {"self_cooked", "other_person"}:
             issue("excel_source_vocab", "low", f"sheet {sh}", str(sorted(set(g.source))))
 
     # ---------------- image-level checks

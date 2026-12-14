@@ -210,7 +210,7 @@ def parse_num(v):
 
 
 
-PUBLIC_SOURCE = {"home": "home", "cafeteria": "cafeteria", "myself": "self_cooked"}
+PUBLIC_SOURCE = {"home": "self_cooked", "cafeteria": "self_cooked", "myself": "self_cooked", "self_cooked": "self_cooked"}  # D-030 (Ali, 2026-12-14): public outputs show only self_cooked / other_person
 
 
 def public_source(s: str) -> str:

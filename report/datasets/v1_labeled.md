@@ -53,3 +53,10 @@ See the [organisation proposal](v1_labeled_organization_proposal.md). It is a pr
 ## Files
 - Public (git): `experiments/EXP-003_v1_dataset_audit/data/*.csv` (except the plain `file_inventory.csv`; the `.gz` copy is committed) and `figures/`.
 - Private (`report/private/EXP-003_v1_dataset_audit/`): the Excel copy, the notes CSV, and preview figures of photos and masks.
+
+## Update 2026-12-14 (Ali's answers, EXP-004)
+- Targets: both **visual volume** (vol1) and **real volume** (vol3). Real volume = class ratio x visual volume (D-024).
+- POLO-7 = 200 g (override; file names wrong). GHORMEH-17b excluded. a/b pairs stay in the same split. Polo_Seg* and old-version folders ignored. Container set pending (D-025 to D-029).
+- A/B/C are ordered camera elevations, about 20° / 43° / 63° estimated from container ellipses (EXP-004).
+- GHEIMEH-4a mask label `GHORMEH` and the `ghormeh-*` copies in GHEIMEH-1-annonated are naming errors; the content is gheymeh.
+- Broken files: 10 zero-byte JPEGs, 1 non-JPEG (`GHORMEH-15b/IMG_20260324_181949.jpg`) and 1 truncated JPEG (`POLO/POLO-12/polo-225-right-B (7).jpg`). See [EXP-004](../experiments/EXP-004_dataset_qa_followup/README.md).
