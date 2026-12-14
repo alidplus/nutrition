@@ -1,0 +1,37 @@
+panel,image_id,dish_id,view,height,food_mask_source,container_mask_source
+zip-only POLO-14,POLO-14__polo_250_back_B_1__ann,POLO-14,back,B,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip
+zip-only POLO-14,POLO-14__polo_250_right_B_12__ann,POLO-14,right,B,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip
+zip-only GHEIMEH-12b,GHEIMEH-12b__gheimeh_225_front_C_10__ann,GHEIMEH-12b,front,C,zip_newest:project-77-at-2026-09-08-13-33-06b03dd6.zip,zip_newest:project-77-at-2026-09-08-13-33-06b03dd6.zip
+zip-only GHEIMEH-12b,GHEIMEH-12b__gheimeh_225_top_18__ann,GHEIMEH-12b,top,,zip_newest:project-77-at-2026-09-08-13-33-06b03dd6.zip,
+task-named masks GHORMEH-18,GHORMEH-18__ghormeh_275_right_A_30__ann,GHORMEH-18,right,A,annotated_folder_png_task_named,annotated_folder_png_task_named
+task-named masks GHORMEH-18,GHORMEH-18__ghormeh_275_right_C_13__ann,GHORMEH-18,right,C,annotated_folder_png_task_named,annotated_folder_png_task_named
+POLO-5 left-A (7) food mask from zip,POLO-5__polo_175_left_A_7__ann,POLO-5,left,A,zip_newest:project-32-at-2026-07-01-02-26-9f9f04c4.zip,annotated_folder_png
+GHORMEH-7 untagged container mask,GHORMEH-7__ghormeh_200_right_C_5__ann,GHORMEH-7,right,C,annotated_folder_png,annotated_folder_png
+GHEIMEH-4a tag GHORMEH,GHEIMEH-4a__gheimeh_175_back_B_1__ann,GHEIMEH-4a,back,B,annotated_folder_png,annotated_folder_png
+GHEIMEH-4a tag GHORMEH,GHEIMEH-4a__gheimeh_175_left_A_7__ann,GHEIMEH-4a,left,A,annotated_folder_png,annotated_folder_png
+GHEIMEH-1 ghormeh-named,GHEIMEH-1__ghormeh_150_front_A_15__ann,GHEIMEH-1,front,A,annotated_folder_png,annotated_folder_png
+GHEIMEH-1 ghormeh-named,GHEIMEH-1__ghormeh_150_front_A_17__ann,GHEIMEH-1,front,A,annotated_folder_png,annotated_folder_png
+top- typo,GHORMEH-13__ghormeh_250_top_2__ann,GHORMEH-13,top,,annotated_folder_png,annotated_folder_png
+top- typo,GHORMEH-13__ghormeh_250_top_7__ann,GHORMEH-13,top,,annotated_folder_png,annotated_folder_png
+EXIF rotated,GHEIMEH-19b__gheimeh_300_top_10__ann,GHEIMEH-19b,top,,annotated_folder_png,annotated_folder_png
+EXIF rotated,GHORMEH-14__ghormeh_250_top_5__ann,GHORMEH-14,top,,annotated_folder_png,annotated_folder_png
+GHEIMEH-2 disk vs zip diff,GHEIMEH-2__gheimeh_150_right_A_6__ann,GHEIMEH-2,right,A,annotated_folder_png,annotated_folder_png
+GHORMEH-3 newest zip,GHORMEH-3__ghormeh_150_back_C_4__ann,GHORMEH-3,back,C,annotated_folder_png,annotated_folder_png
+GHORMEH-3 newest zip,GHORMEH-3__ghormeh_150_front_B_9__ann,GHORMEH-3,front,B,annotated_folder_png,annotated_folder_png
+GHEIMEH-21 BLACK BOW typo,GHEIMEH-21__gheimeh_300_left_A_33__ann,GHEIMEH-21,left,A,annotated_folder_png,annotated_folder_png
+random sample,ESTAMBOLI-9__estamboli_200_front_C_2__ann,ESTAMBOLI-9,front,C,annotated_folder_png,annotated_folder_png
+random sample,ESTAMBOLI-14__estamboli_250_left_A_12__ann,ESTAMBOLI-14,left,A,annotated_folder_png,annotated_folder_png
+random sample,ESTAMBOLI-17__estamboli_275_front_B_10__ann,ESTAMBOLI-17,front,B,annotated_folder_png,annotated_folder_png
+random sample,ESTAMBOLI-18__estamboli_275_front_A_9__ann,ESTAMBOLI-18,front,A,annotated_folder_png,annotated_folder_png
+random sample,GHEIMEH-3__gheimeh_150_left_A_3__ann,GHEIMEH-3,left,A,annotated_folder_png,annotated_folder_png
+random sample,GHEIMEH-6__gheimeh_175_back_A_14__ann,GHEIMEH-6,back,A,annotated_folder_png,annotated_folder_png
+random sample,GHEIMEH-12b__gheimeh_225_back_A_37__ann,GHEIMEH-12b,back,A,zip_newest:project-77-at-2026-09-08-13-33-06b03dd6.zip,zip_newest:project-77-at-2026-09-08-13-33-06b03dd6.zip
+random sample,GHEIMEH-19a__gheimeh_300_top_24__ann,GHEIMEH-19a,top,,annotated_folder_png,annotated_folder_png
+random sample,GHORMEH-4__ghormeh_175_top_6__ann,GHORMEH-4,top,,annotated_folder_png,annotated_folder_png
+random sample,GHORMEH-7__ghormeh_200_left_C_2__ann,GHORMEH-7,left,C,annotated_folder_png,annotated_folder_png
+random sample,GHORMEH-14__ghormeh_250_back_B_8__ann,GHORMEH-14,back,B,annotated_folder_png,annotated_folder_png
+random sample,GHORMEH-16__ghormeh_275_back_C_9__ann,GHORMEH-16,back,C,annotated_folder_png,annotated_folder_png
+random sample,POLO-9__polo_200_back_C_9__ann,POLO-9,back,C,annotated_folder_png,annotated_folder_png
+random sample,POLO-14__polo_250_left_B_8__ann,POLO-14,left,B,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip,zip_newest:project-41-at-2026-07-19-16-41-6eff966f.zip
+random sample,POLO-19__polo_300_left_A_19__ann,POLO-19,left,A,annotated_folder_png,annotated_folder_png
+random sample,POLO-21__polo_300_front_A_2__ann,POLO-21,front,A,annotated_folder_png,annotated_folder_png

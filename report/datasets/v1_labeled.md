@@ -48,7 +48,7 @@ labeled/
 See [EXP-003 section 4](../experiments/EXP-003_v1_dataset_audit/README.md#4-issues-986-rows-in-issuescsv-counts-in-issue_countscsv-figure-figuresissue_countspng) and `issues.csv`.
 
 ## Organisation
-See the [organisation proposal](v1_labeled_organization_proposal.md). It is a proposal only: nothing has been built yet.
+See the [organisation proposal](v1_labeled_organization_proposal.md). **Built on 2026-12-15 as the organised v1 dataset** (EXP-005, see update below).
 
 ## Files
 - Public (git): `experiments/EXP-003_v1_dataset_audit/data/*.csv` (except the plain `file_inventory.csv`; the `.gz` copy is committed) and `figures/`.
@@ -60,3 +60,22 @@ See the [organisation proposal](v1_labeled_organization_proposal.md). It is a pr
 - A/B/C are ordered camera elevations, about 20° / 43° / 63° estimated from container ellipses (EXP-004).
 - GHEIMEH-4a mask label `GHORMEH` and the `ghormeh-*` copies in GHEIMEH-1-annonated are naming errors; the content is gheymeh.
 - Broken files: 10 zero-byte JPEGs, 1 non-JPEG (`GHORMEH-15b/IMG_20260324_181949.jpg`) and 1 truncated JPEG (`POLO/POLO-12/polo-225-right-B (7).jpg`). See [EXP-004](../experiments/EXP-004_dataset_qa_followup/README.md).
+
+## Update 2026-12-15 - organised v1 dataset (EXP-005)
+Ali approved building the dataset on 2026-12-15; no training has been run. Details: [EXP-005](../experiments/EXP-005_v1_dataset_build/README.md).
+
+| item | value |
+|---|---|
+| manifest (git) | `ml/data_manifest/`: `dishes.csv`, `images.csv.gz` (plain `images.csv` gitignored), `overrides.csv`, `splits.csv`, `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv` |
+| builder | `cd ml && .venv/bin/python -m nutrition_ml.data.build_v1 {manifest,splits,cache,validate,all}` (seed 42) |
+| dishes | 96 (ESTAMBOLI 21, GHEIMEH 27, GHORMEH 25, POLO 23); GHORMEH-17b excluded; 84 batch groups (a/b merged) |
+| images | 19,637 rows: 3,733 annotated + 15,904 raw-only. An annotated photo and its identical raw copy are one row |
+| annotated, used | 3,693; 3,692 with both food and container masks (GHEIMEH-12b `top (18)` has no container mask) |
+| excluded image rows | 179 = 166 (GHORMEH-17b) + 12 broken + 1 misfiled (GHORMEH-11b annotated `back-A (3)`) |
+| targets | `vol1_visual_ml` (empty for 19 dishes with only "±10"), `vol3_real_ml`, `ratio_vol3_over_vol1` |
+| container dimensions | `plate_diameter_mm`, `plate_height_mm`, `bowl_diameter_mm`, `bowl_height_mm`: empty, TODO (pending, D-029) |
+| splits | fixed train/val/test 69/13/13 dishes; 5-fold grouped CV (19 dishes per fold); leave-one-container-out; grouped by `batch_group` |
+| SSD cache (gitignored) | `ml/cache/v1_1024/` (558 MB) and `ml/cache/v1_640/` (256 MB): annotated images + masks, EXIF-rotated |
+| validation | 9/9 PASS (`EXP-005/data/validation_results.csv`) |
+
+Images are fingerprinted by full SHA-1. `images.csv` paths are relative to `labeled/`; masks inside zips are written as `<zip path>!<entry>`.

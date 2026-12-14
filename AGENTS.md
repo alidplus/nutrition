@@ -35,8 +35,25 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
     nutrition5k/              downloaded subset of Nutrition5k (+ processed/ manifests)
     samples/                  Ali's 2 sample triplets (private; never commit)
     labeled/                  Ali's v1 dataset as delivered (READ-ONLY; see report/datasets/v1_labeled.md)
-    v1/                       (future) manifest.csv, overrides.csv, generated YOLO labels
+    v1/                       (not used) the organised v1 manifest lives in the repo instead: ml/data_manifest/
 ```
+**Organised v1 dataset (built 2026-12-15, EXP-005; no training yet):**
+- Manifest (tracked in git): `ml/data_manifest/` - `dishes.csv` (one row per dish), `images.csv.gz` (one row per photo; the plain
+  `images.csv` is written too but gitignored because it is about 6 MB), `overrides.csv`, `splits.csv` (5-fold CV + fixed train/val/test,
+  grouped by `batch_group`), `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv`.
+- SSD cache (gitignored, rebuildable): `ml/cache/v1_1024/` and `ml/cache/v1_640/` (annotated images + masks, EXIF-rotated), plus
+  `ml/cache/v1_probe_cache.csv` (SHA-1 / decode cache).
+- Rebuild (HDD must be mounted; originals are only read):
+  ```bash
+  cd ml
+  nice -n 19 ionice -c3 .venv/bin/python -m nutrition_ml.data.build_v1 manifest   # first run ~30 min (SHA-1 + full decode), rebuild ~10 s
+  .venv/bin/python -m nutrition_ml.data.build_v1 splits
+  nice -n 19 ionice -c3 .venv/bin/python -m nutrition_ml.data.build_v1 cache --sizes 1024 640   # resumable, skips finished files
+  .venv/bin/python -m nutrition_ml.data.build_v1 validate
+  zcat data_manifest/images.csv.gz > data_manifest/images.csv    # if only the .gz is present after a fresh clone
+  ```
+- Container dimensions (`plate_diameter_mm` etc. in `dishes.csv`) are empty TODO fields until Ali provides them.
+
 **Data location and limits:** the HDD partition is **vfat/FAT32**: max **4 GB per file**, **no symlinks**, no Unix permissions.
 Keep checkpoints and archives < 4 GB there (checkpoints normally live in `ml/runs/` on the SSD). It must be mounted
 (`udisksctl mount -b /dev/sda3`) before use. Never modify or delete anything under it except via the project's own scripts;

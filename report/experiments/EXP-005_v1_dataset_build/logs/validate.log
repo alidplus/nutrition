@@ -1,0 +1,10 @@
+PASS  T1 every file in the manifest exists: 46736 references checked, 0 missing []
+PASS  T2 masks match their image size: 7463 masks checked, 0 stored rotated by 90 deg (same pixels, transposed), 0 mismatched []
+PASS  T3 no batch_group (a/b pair) or dish crosses splits: 84 batch groups checked in cv_fold, fixed_split and 4 LOCO protocols; violations []; images with unknown dish 0
+PASS  T4 no excluded dish or broken/excluded file in the splits: excluded dishes ['GHORMEH-17b'] not among 95 split dishes: 0 violations; broken files in split dishes: 0; excluded image rows total 179 (broken 12)
+PASS  T5 class counts match the Excel: Excel {'ESTAMBOLI': 21, 'GHEIMEH': 27, 'GHORMEH': 25, 'POLO': 23} vs dishes.csv {'ESTAMBOLI': 21, 'GHEIMEH': 27, 'GHORMEH': 25, 'POLO': 23}; per-dish class equals Excel sheet: True; images with class != folder: 0
+PASS  T6 mask completeness: only the known incomplete photo lacks a mask: 3692/3693 used annotated photos have both masks; incomplete: ['GHEIMEH/GHEIMEH-12b-annonated/gheimeh-225-top (18).jpg'] (known: GHEIMEH-12b zip task 2686 has no BLACK BOWL mask); without food mask: 0; unexpected: []
+PASS  T7 source column only self_cooked / other_person: {'self_cooked': 94, 'other_person': 2}
+PASS  T8 cache v1_1024: all files present and masks match image size: 3693 cached photos (expected 3693), missing files 0, size mismatches 0
+PASS  T8 cache v1_640: all files present and masks match image size: 3693 cached photos (expected 3693), missing files 0, size mismatches 0
+wrote report/experiments/EXP-005_v1_dataset_build/data/validation_results.csv (9 rows)

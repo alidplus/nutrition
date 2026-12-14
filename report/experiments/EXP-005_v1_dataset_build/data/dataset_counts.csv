@@ -1,0 +1,17 @@
+item,value
+dishes,96
+dishes excluded (GHORMEH-17b),1
+batch groups (a/b merged),84
+"image rows (photos, annotated copies merged with raw)",19637
+annotated image rows,3733
+annotated images used (not excluded),3693
+annotated images with food and container mask,3731
+"annotated images with food and container mask, used",3692
+raw (unannotated) image rows,15904
+broken files,12
+excluded image rows (all reasons),179
+excluded image rows in GHORMEH-17b,166
+dishes ESTAMBOLI,21
+dishes GHEIMEH,27
+dishes GHORMEH,25
+dishes POLO,23
