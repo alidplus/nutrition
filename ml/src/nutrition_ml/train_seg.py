@@ -97,10 +97,27 @@ def convert(df: pd.DataFrame, classes: ClassSpace, out_dir: str | Path, threshol
     return out / "data.yaml"
 
 
-def train(cfg, data_yaml: str | Path, name: str = "v1", **overrides):
+def train(cfg, data_yaml: str | Path, name: str = "v1", callbacks: dict | None = None,
+          resume_from: str | Path | None = None, **overrides):
+    """Train YOLO11-seg. `resume_from` is an Ultralytics `last.pt` (epoch granularity).
+
+    `callbacks` maps an Ultralytics event name (`on_train_batch_end`, `on_train_epoch_end`,
+    `on_model_save`, …) to a function of the trainer. Mid-epoch bitwise resume is not available:
+    Ultralytics continues at `checkpoint epoch + 1`.
+    """
     from ultralytics import YOLO
     s = cfg.seg
-    model = YOLO(s.model)
+    overrides = dict(overrides)
+    if resume_from:
+        model = YOLO(str(resume_from))
+    else:
+        model = YOLO(str(overrides.pop("model", None) or s.model))
+    if callbacks:
+        for event, fn in callbacks.items():
+            model.add_callback(event, fn)
+    if resume_from:
+        # Ultralytics reads the rest of the args from the checkpoint when resume=True.
+        return model.train(resume=True)
     args = dict(data=str(data_yaml), imgsz=s.imgsz, epochs=s.epochs, batch=s.batch,
                 amp=resolve_amp(s.amp, "cuda" if cfg.train.device == "cuda" else "cpu"),
                 workers=s.workers, cache=s.cache, overlap_mask=s.overlap_mask, patience=s.patience,

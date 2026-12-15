@@ -17,7 +17,8 @@ nutritionist; the final deliverable is an organised set of records plus a report
   Until then only 2 sample triplets exist, and Nutrition5k (public, CC BY 4.0) is used for audits / optional pre-training.
 - Runtime goal: **fast inference** (lightweight, ONNX-exportable models).
 - Later versions: add weight and nutrition (calories/macros). Nothing for these is built yet.
-- **Out of scope for now:** server app, client app, DevOps. Do not start them unless Ali asks.
+- **Out of scope for now:** the product server, the product client, DevOps. Do not start them unless Ali asks.
+  The local training dashboard (`dashboard/` + `python -m nutrition_ml.dashboard`) is a demo-day screen for the queue, not that product.
 
 ## 2. Folder map
 ```
@@ -25,9 +26,11 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
   AGENTS.md  CLAUDE.md        this guide
   ml/                         ALL machine-learning code (uv project) - see ml/AGENTS.md
     configs/v1.yaml           classes, paths, hyper-parameters
-    src/nutrition_ml/         geometry, dataset, models, training, export
+    src/nutrition_ml/         geometry, dataset, models, training, export, queue, dashboard API
     scripts/                  smoke_test.py, bench_latency.py
     scripts/report/           scripts that generate every report CSV/figure
+  dashboard/                  local React + Vite screen for the queue (no auth)
+  scripts/dev_dashboard.sh    one command: API on :8765 and Vite on :5173
   report/                     the academic record (see report/README.md)
     journal.md decisions.md references.md  literature/  datasets/  experiments/  figures/  tables/  workbook.xlsx
     private/                  GITIGNORED: figures containing Ali's own photos
@@ -65,8 +68,21 @@ cd ml
 ~/.local/bin/uv sync                       # creates ml/.venv (Python 3.12, torch 2.6.0+cu124)
 .venv/bin/python scripts/smoke_test.py     # end-to-end check on the sample triplets
 .venv/bin/python scripts/report/exp000_environment.py   # example: regenerate a report record
+.venv/bin/python -m nutrition_ml.queue worker          # one GPU job at a time (SQLite in runs/queue/)
 ```
 Use only `uv` and the project `.venv`; do not `pip install` into the system.
+
+**Training queue and dashboard** (design: `report/design/training_engine_and_dashboard.md`)
+
+The queue is SQLite (`ml/runs/queue/queue.sqlite`, or `NUTRITION_QUEUE_DB`). One worker claims one job. Pause writes a checkpoint and resume continues that job; fine-tune is a different job type (weights only, new optimizer). A manifest job is refused unless `confirm_real` is set. Simulated jobs draw labeled curves and do not train.
+
+```bash
+cd ml && ~/.local/bin/uv sync --all-groups          # once; adds the API packages
+cd ../dashboard && npm install                      # once
+cd .. && scripts/dev_dashboard.sh                   # API :8765 with --demo, Vite :5173
+```
+
+Open `http://127.0.0.1:5173`. `--demo` seeds simulated jobs only when the database is empty. On the laptop, leave `train.amp` at `auto` (fp32 on the GTX 1050). The queue records the CPU governor and still trains if it is not `performance`; do not quote those timings as official benchmarks (rule 10). Submit a real manifest job only when training is supposed to start.
 
 **GPU notes (important)**
 - GPU = NVIDIA **GTX 1050, 4 GB, Pascal sm_61**. Newer PyTorch CUDA 12.8+ wheels dropped Pascal -> **stay on torch 2.6.0 + cu124**

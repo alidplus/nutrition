@@ -30,6 +30,8 @@ uv run python -m nutrition_ml.train_seg train              # stage 1
 uv run python -m nutrition_ml.train_volume                 # stage 2 (+ test metrics, K=1 vs K>=2)
 uv run python -m nutrition_ml.export --ckpt runs/volume/<run>/best.pt --out runs/volume/<run>/volume_net.onnx
 uv run python -m nutrition_ml.train_seg export --weights runs/seg/v1/weights/best.pt
+uv run python -m nutrition_ml.queue worker             # one job at a time; recovers a dead run from the last checkpoint
+uv run python -m nutrition_ml.dashboard --demo         # local API on 127.0.0.1:8765 (see ../scripts/dev_dashboard.sh)
 ```
 Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
 

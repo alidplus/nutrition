@@ -4,6 +4,8 @@ Academic record of the project: food detection + food **volume (mL)** estimation
 
 Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k and pipeline smoke tests done; **no model has been trained and Ali's v1 dataset has not been received.**
 
+Status on 2026-12-15: the labeled set is on the HDD (J-016) and the organised manifest, splits and cache were built (J-019, EXP-005). No model has been trained. A local queue and dashboard exist (J-018, D-033 to D-038) and were checked with synthetic and simulated jobs only.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -20,6 +22,7 @@ Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k an
 | EXP-003 v1 labeled dataset audit (read-only) | [experiments/EXP-003_v1_dataset_audit/](experiments/EXP-003_v1_dataset_audit/README.md) |
 | EXP-004 dataset QA follow-up (Ali's answers, Q5/Q6/Q8, vol3/vol1 ratio) | [experiments/EXP-004_dataset_qa_followup/](experiments/EXP-004_dataset_qa_followup/README.md) |
 | EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
+| Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
 | Key tables as Excel workbook | [workbook.xlsx](workbook.xlsx) (sheet `index` lists the source CSV of each sheet) |
