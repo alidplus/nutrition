@@ -1,0 +1,4 @@
+when_tehran,mount,filesystem,size_bytes,free_bytes,free_gib,note
+2026-12-15 00:17,/,(SSD nvme0n1p2),250374057984,97576251392,90.9,before Phase 2
+2026-12-15 01:47,/,(SSD nvme0n1p2),250374057984,97266778112,90.6,before cache build
+2026-12-15 02:15,/,(SSD nvme0n1p2),250374057984,96396939264,89.8,after both caches

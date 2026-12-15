@@ -127,3 +127,14 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Decisions:** D-033 to D-038. D-009 (fp32, `cudnn.benchmark` off) and D-017 (official timings need governor `performance`) still apply. The queue records the governor and does not abort when it is something else.
 - **Open:** bitwise resume is not claimed once DataLoader workers run augmentation. YOLO cannot resume mid-epoch. A real manifest job stays behind `confirm_real`.
 - **Next:** on the laptop, `scripts/dev_dashboard.sh`, then a manifest job only when training is supposed to start.
+
+## J-019 - 2026-12-15 00:17-02:30 (Asia/Tehran) - organised v1 dataset built (EXP-005)
+- Ali approved Phase 2 on 2026-12-15 ("Yes, you can make the dataset. Just don't start training yet"). **No training was run.**
+- Built `ml/src/nutrition_ml/data/build_v1.py` (CLI `python -m nutrition_ml.data.build_v1 manifest|splits|cache|validate|all`, seed 42). It reads `labeled/` read-only and writes `ml/data_manifest/`:
+  `dishes.csv` (96), `images.csv` (19,637 rows; committed as `images.csv.gz`, the plain file is gitignored because it is about 6 MB), `overrides.csv` (60), `splits.csv`, `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv`.
+- Counts: 3,733 annotated photos, 3,693 used; 3,692 used annotated photos have both masks. 12 broken files excluded (D-032, proposed). 179 image rows excluded in total (166 belong to GHORMEH-17b).
+- Splits grouped by `batch_group` (a/b together): fixed train/val/test = 69/13/13 dishes; 5 CV folds of 19 dishes; LOCO protocols for 4 containers.
+- SSD cache: `ml/cache/v1_1024` 558 MB (855 s) and `ml/cache/v1_640` 256 MB (808 s), 3,693 photos each with masks; rerun skips everything (about 1 s). SSD free after build: 89.8 GiB.
+- Validation: 9/9 PASS (files exist, mask sizes, no group crosses splits, no excluded/broken files in splits, class counts = Excel, mask completeness, source privacy, cache).
+- New findings: misfiled `GHORMEH-11b-annonated/ghormeh-225-back-A (3).jpg` (copy of a GHORMEH-12a photo, excluded, proposed D-039); GHEIMEH-12b `top (18)` has no container mask; POLO-5 `left-A (7)` food mask saved under a wrong name (recovered from the zip); manifest-only organisation and cache location recorded as proposed D-040 and D-041.
+- Record: `experiments/EXP-005_v1_dataset_build/`. Private overlays: `report/private/EXP-005_v1_dataset_build/`.

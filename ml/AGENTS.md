@@ -8,7 +8,11 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
   `report/design/training_engine_and_dashboard.md`. Start both from the repo root with `scripts/dev_dashboard.sh`.
 - **Config:** everything tunable is in `configs/v1.yaml`; override from the CLI with `--set a.b=value`. Do not hard-code paths
   (use `paths.*`; relative paths resolve against `ml/`). No absolute `~/www/...` paths in code or docs.
-- **Manifest schema** (one row per photo): `dish_id, image_path, dish_mask_path, food_mask_path, food_class, plate_type, volume_ml`.
+- **Organised v1 data:** built by `src/nutrition_ml/data/build_v1.py` (CLI `python -m nutrition_ml.data.build_v1 manifest|splits|cache|validate|all`,
+  seed 42). Manifest: `data_manifest/` (tracked; `images.csv.gz` is the committed copy of `images.csv`). Cache: `cache/v1_<size>/` (gitignored).
+  Paths in the manifest are relative to `/run/media/ali/STORAGE/nutrition/labeled`; masks inside zips use `<zip rel path>!<entry>`.
+  Splits are grouped by `batch_group` (a/b = same batch). Never write under `labeled/`. See `../AGENTS.md` and report EXP-005.
+- **Manifest schema** (one row per photo; the older training schema, not the EXP-005 manifest): `dish_id, image_path, dish_mask_path, food_mask_path, food_class, plate_type, volume_ml`.
   Validate with `data.dataset.load_manifest`; split with `split_by_dish` (never by photo).
 - **Masks** are JPEG-compressed: always threshold `> 127` (`geometry.binarize`). Geometry features are scale-free ratios.
 - **Model I/O contract** (also the ONNX contract): inputs `images[B,V,5,224,224]` (0..255; R,G,B,food,dish), `geo[B,V,14]`,

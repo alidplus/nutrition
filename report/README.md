@@ -4,7 +4,7 @@ Academic record of the project: food detection + food **volume (mL)** estimation
 
 Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k and pipeline smoke tests done; **no model has been trained and Ali's v1 dataset has not been received.**
 
-Status on 2026-12-15: the labeled set is on the HDD (J-016) and has not been trained. A local queue and dashboard exist (J-018, D-033 to D-038) and were checked with synthetic and simulated jobs only.
+Status on 2026-12-15: the labeled set is on the HDD (J-016) and the organised manifest, splits and cache were built (J-019, EXP-005). No model has been trained. A local queue and dashboard exist (J-018, D-033 to D-038) and were checked with synthetic and simulated jobs only.
 
 ## Index
 | Record | File / folder |
@@ -15,12 +15,13 @@ Status on 2026-12-15: the labeled set is on the HDD (J-016) and has not been tra
 | Literature notes | [literature/nutrition5k_thames2021.md](literature/nutrition5k_thames2021.md), paper Table 3 as CSV: `literature/data/` |
 | Dataset card: Nutrition5k overhead subset | [datasets/nutrition5k.md](datasets/nutrition5k.md) (CSVs `datasets/nutrition5k/data/`, figures `.../figures/`, raw audit `.../logs/sanity_report.json`) |
 | Dataset card: v1 samples (pending) | [datasets/v1_samples.md](datasets/v1_samples.md) |
-| Dataset card: v1 labeled dataset (96 dishes) | [datasets/v1_labeled.md](datasets/v1_labeled.md); organisation proposal: [datasets/v1_labeled_organization_proposal.md](datasets/v1_labeled_organization_proposal.md) |
+| Dataset card: v1 labeled dataset (96 dishes) | [datasets/v1_labeled.md](datasets/v1_labeled.md); organisation proposal: [datasets/v1_labeled_organization_proposal.md](datasets/v1_labeled_organization_proposal.md); organised v1 built in EXP-005 |
 | EXP-000 environment (hardware/software) | [experiments/EXP-000_environment/](experiments/EXP-000_environment/README.md) |
 | EXP-001 Nutrition5k audit | [experiments/EXP-001_nutrition5k_audit/](experiments/EXP-001_nutrition5k_audit/README.md) |
 | EXP-002 v1 pipeline smoke + performance (incl. CPU-governor comparison) | [experiments/EXP-002_v1_pipeline_smoke/](experiments/EXP-002_v1_pipeline_smoke/README.md) |
 | EXP-003 v1 labeled dataset audit (read-only) | [experiments/EXP-003_v1_dataset_audit/](experiments/EXP-003_v1_dataset_audit/README.md) |
 | EXP-004 dataset QA follow-up (Ali's answers, Q5/Q6/Q8, vol3/vol1 ratio) | [experiments/EXP-004_dataset_qa_followup/](experiments/EXP-004_dataset_qa_followup/README.md) |
+| EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |

@@ -1,4 +1,4 @@
-# Proposal - organising the v1 labeled dataset (status: PROPOSED, not built)
+# Proposal - organising the v1 labeled dataset (status: BUILT on 2026-12-15 as EXP-005, see [v1_labeled.md](v1_labeled.md))
 
 Date: 2026-12-10 (Asia/Tehran). Based on [EXP-003](../experiments/EXP-003_v1_dataset_audit/README.md). Decisions D-020 to D-023.
 

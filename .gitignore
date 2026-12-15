@@ -60,3 +60,7 @@ dashboard/.vite/
 
 # EXP-003: plain file inventory is > 5 MB; the gzip copy (file_inventory.csv.gz) is committed instead
 /report/experiments/EXP-003_v1_dataset_audit/data/file_inventory.csv
+
+# v1 dataset build (EXP-005): resized cache and probe cache are rebuildable; plain images.csv is ~6 MB, the .gz copy is committed
+/ml/cache/
+/ml/data_manifest/images.csv

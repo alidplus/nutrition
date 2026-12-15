@@ -1,0 +1,7 @@
+step,wall_seconds,note
+manifest first build (incl. SHA-1 + full JPEG decode of 23369 photos from HDD),1922.2,3 workers; nice 19; ionice idle
+manifest rebuild (probe cache hit),8-12,probe cache keyed by size + mtime
+splits (5-fold CV + fixed + 4 LOCO),28.4,seed 42
+cache v1_1024 first build,854.9,3 workers; nice 19; ionice idle
+cache v1_640 first build,808.3,3 workers; nice 19; ionice idle
+cache rerun both sizes (idempotent; 0 written; 22156 skipped),2.8,
