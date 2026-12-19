@@ -1,0 +1,2 @@
+source,stage,amp,imgsz_px,batch,workers,deterministic,min_per_epoch,estimated_100_epochs_h,notes
+job_e73295e515,seg,False,640,4,2,True,17.8,29.7,full-run mosaic and plots enabled; slower than the fraction=0.05 micro-benchmark extrapolation of 15.5 min/epoch

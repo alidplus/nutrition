@@ -31,7 +31,9 @@ def test_dry_run_sanity_vs_full(capsys, tmp_path):
     main(["--db", str(tmp_path / "q.sqlite"), "enqueue-baseline", "--confirm-real", "--dry-run"])
     full = json.loads(capsys.readouterr().out)
     assert full[0]["config"]["epochs"] == 100
+    assert full[0]["config"]["batch_size"] == 8
     assert full[1]["config"]["epochs"] == 60
+    assert full[1]["config"]["batch_size"] == 4
     store = Store(tmp_path / "q.sqlite")
     assert store.count() == 0
 
@@ -46,8 +48,15 @@ def test_enqueue_writes_queue_and_seg_epochs_override(tmp_path):
     assert seg["config"]["confirm_real"] is True
     cfg = config_from_job(seg)
     assert int(cfg.seg.epochs) == 1
-    assert cfg.seg.amp is False
+    assert cfg.seg.amp is True
+    assert int(cfg.seg.batch) == 8
+    assert int(cfg.seg.workers) == 4
+    assert cfg.seg.deterministic is False
+    assert "seg.amp" not in (seg["config"].get("overrides") or {})
     vcfg = config_from_job(vol)
     assert int(vcfg.train.epochs) == 1
     assert vcfg.train.amp is False
+    assert int(vcfg.train.batch_size) == 4
+    assert int(vcfg.train.num_workers) == 2
+    assert vcfg.train.cache_in_ram is True
     assert vcfg.volume.target == "vol1_visual_ml"

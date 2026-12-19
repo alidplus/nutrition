@@ -8,6 +8,8 @@ Status on 2026-12-15: the labeled set is on the HDD (J-016) and the organised ma
 
 Status on 2026-12-19: Ali confirmed 6 physical containers and their millimetre dimensions (J-020, D-029, D-044). The v1 manifest now uses those 6 ids. Baseline training is wired to the queue and dashboard (J-021); no model has been trained. The queue can retry a failed job, the dashboard shows pause-in-progress and the last error (J-022, D-045).
 
+Status on 2026-12-20: GTX 1050 speed measurements for the two baseline stages are recorded in EXP-006 (J-023). Stage 1 YOLO11n-seg now uses AMP, batch 8, workers 4 and `deterministic: false` (D-046). Stage 2 keeps fp32, batch 4 and workers 2 (D-047). Full baseline training has not been started.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -24,6 +26,7 @@ Status on 2026-12-19: Ali confirmed 6 physical containers and their millimetre d
 | EXP-003 v1 labeled dataset audit (read-only) | [experiments/EXP-003_v1_dataset_audit/](experiments/EXP-003_v1_dataset_audit/README.md) |
 | EXP-004 dataset QA follow-up (Ali's answers, Q5/Q6/Q8, vol3/vol1 ratio) | [experiments/EXP-004_dataset_qa_followup/](experiments/EXP-004_dataset_qa_followup/README.md) |
 | EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
+| EXP-006 GTX 1050 baseline speed (Stage 1 AMP / Stage 2 fp32) | [experiments/EXP-006_gtx1050_baseline_speed/](experiments/EXP-006_gtx1050_baseline_speed/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
@@ -66,6 +69,7 @@ nice -n 19 ionice -c3 python exp004_qa_followup.py q8      # full JPEG decode, s
 nice -n 19 ionice -c3 python exp004_qa_followup.py q5
 python exp004_qa_followup.py ratio && python exp004_qa_followup.py figures
 nice -n 19 python exp004_qa_followup.py previews           # PRIVATE outputs
+python exp006_figures.py           # EXP-006 figures from the recorded CSVs (does not re-time the GPU)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.

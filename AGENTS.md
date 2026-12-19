@@ -88,7 +88,7 @@ Open `http://127.0.0.1:5173`. Without `--demo` the dashboard uses `ml/runs/queue
 **GPU notes (important)**
 - GPU = NVIDIA **GTX 1050, 4 GB, Pascal sm_61**. Newer PyTorch CUDA 12.8+ wheels dropped Pascal -> **stay on torch 2.6.0 + cu124**
   (pinned in `pyproject.toml`). After any dependency change, verify a real CUDA matmul works.
-- Use **fp32, not fp16**: measured on this card fp16 autocast is ~2.5x slower (it does use ~43% less VRAM, but fp32 fits easily) - see report EXP-002. `amp: auto` handles it.
+- Precision is stage-specific on this card. Stage 2 volume training stays **fp32**: EXP-002 measured fp16 autocast ~2.5x slower for that net, and EXP-006 remeasured AMP ~2x slower. Stage 1 YOLO11n-seg uses **AMP** (`baseline_seg_v1.yaml` `amp: true`): EXP-006 measured it several times faster than fp32. `amp: auto` still means fp16 only on sm_70+ for configs that leave it on auto.
   Also note `torch.backends.cudnn.benchmark=True` makes the first steps allocate up to ~3.6 GiB of autotuning workspace on this 4 GB card; leave it off or expect a transient spike.
 - The **AMD Radeon iGPU drives the desktop**; the NVIDIA GPU is compute-only. Keep 4 GB VRAM in mind (batch 8 dishes x 4 views fits in fp32).
 - Laptop CPU is a Ryzen 7 3700U (4C/8T) with 28 GB RAM. Ali switches power mode with **cpupower-gui**. **Official benchmarks must run with the CPU governor set to `performance`** (all 8 CPUs; confirm `/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor` before starting). `powersave` made GPU inference 2.3x slower (EXP-002). The measure script logs the governor and aborts if it is not performance.

@@ -36,5 +36,6 @@ uv run python -m nutrition_ml.dashboard                # local API on 127.0.0.1:
 ```
 Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
 
-Note: on the GTX 1050 (Pascal) fp16 AMP is ~2.5x slower than fp32 (it saves ~43% VRAM, but fp32 at batch 8x4 views needs only ~1.5 GiB), so `amp: auto`
-keeps it off there and turns it on automatically on newer (sm_70+) GPUs. Measurements: `report/experiments/EXP-002_v1_pipeline_smoke`.
+Note: on the GTX 1050 (Pascal) Stage 2 fp16 AMP is slower than fp32 (EXP-002, EXP-006), so the volume baseline keeps `amp: false`.
+Stage 1 YOLO11n-seg AMP was faster than fp32 on the same card (EXP-006), so `baseline_seg_v1.yaml` sets `amp: true`.
+`amp: auto` in `configs/v1.yaml` still turns AMP on only for sm_70+ GPUs. Measurements: `report/experiments/EXP-002_v1_pipeline_smoke` and `report/experiments/EXP-006_gtx1050_baseline_speed`.

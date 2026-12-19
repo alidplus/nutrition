@@ -1,4 +1,4 @@
-# GTX 1050 4 GB baseline for Stage 1 YOLO11n-seg. fp32 only (Pascal sm_61).
+# GTX 1050 4 GB baseline for Stage 1 YOLO11n-seg. AMP on (measured faster than fp32 on this card).
 version: v1-baseline-seg
 seed: 42
 
@@ -30,11 +30,12 @@ seg:
   model: yolo11n-seg.pt
   imgsz: 640
   epochs: 100
-  batch: 4                 # conservative for 4 GB VRAM
-  amp: false               # fp32; fp16 is slower on the GTX 1050
-  workers: 2
-  cache: false
-  overlap_mask: false
+  batch: 8                 # measured to fit 4 GB VRAM with AMP; batch 12 AMP also fitted
+  amp: true                # YOLO11n-seg AMP was ~3.6x faster than fp32 on this GTX 1050 (EXP-006)
+  workers: 4
+  cache: false             # cache=ram gave no speedup
+  overlap_mask: false      # overlap_mask=true gave no speedup
+  deterministic: false     # deterministic=true was slower; seed is still set
   patience: 30
   polygon_epsilon: 0.002
   min_polygon_area: 0.0005

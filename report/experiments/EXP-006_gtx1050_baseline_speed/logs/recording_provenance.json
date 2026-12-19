@@ -1,0 +1,26 @@
+{
+  "experiment": "EXP-006_gtx1050_baseline_speed",
+  "recorded_at": "2026-12-20 (Asia/Tehran)",
+  "source": "GTX 1050 measurements supplied with the request to apply the Stage 1 speed improvements. This cloud VM has no NVIDIA GPU and did not re-run the timings.",
+  "hardware": {
+    "machine": "Ali's VivoBook",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "gpu_vram_mib": 4096,
+    "compute_capability": 6.1,
+    "driver_version": "580.196.07",
+    "cpu_cores": 8,
+    "cpu_governor": "performance"
+  },
+  "software": {
+    "pytorch": "2.6.0+cu124",
+    "ultralytics": "8.4.225"
+  },
+  "limitations": [
+    "Stage 1 micro-benchmarks used fraction=0.05 (134 train images, 504 val images); per-epoch times are extrapolated.",
+    "Each micro-benchmark row is a single recorded run; repeats and standard deviations were not provided.",
+    "loadavg and per-run GPU clocks for the micro-benchmarks were not provided; they were recorded for the Stage 1 sanity job.",
+    "The dashboard process held about 996 MiB of VRAM, leaving about 3035 MiB free.",
+    "Stage 2 MAE values are after 2 epochs and are not final accuracy results.",
+    "Random seed of the micro-benchmarks was not stated in the supplied record."
+  ]
+}

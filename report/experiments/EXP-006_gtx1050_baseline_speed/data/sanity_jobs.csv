@@ -1,0 +1,4 @@
+job_id,stage,attempt,status,wall_s,wall_human,steps_done,steps_planned,final_loss,multi_view_mae_ml,single_view_mae_ml,error,notes
+job_e73295e515,seg,1,completed,1123,18 min 43 s,671,671,5.8658342361450195,,,,"1-epoch Stage 1 sanity; diagnosis in stage1_sanity_diagnosis.csv"
+job_f5d476eec0,volume,1,failed,,,,,,"ValueError: Unknown scheme for proxy URL URL('socks://127.0.0.1:10808')","failed while downloading pretrained weights"
+job_f5d476eec0,volume,2,completed,58,58 s,13,13,0.6707279429985926,74.66703796386719,72.36578369140625,,"completed after retry; MAE is from the 1-epoch sanity job, not a trained baseline"

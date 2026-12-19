@@ -121,6 +121,7 @@ def train(cfg, data_yaml: str | Path, name: str = "v1", callbacks: dict | None =
     args = dict(data=str(data_yaml), imgsz=s.imgsz, epochs=s.epochs, batch=s.batch,
                 amp=resolve_amp(s.amp, "cuda" if cfg.train.device == "cuda" else "cpu"),
                 workers=s.workers, cache=s.cache, overlap_mask=s.overlap_mask, patience=s.patience,
+                deterministic=bool(s.get("deterministic", True)),
                 device=0 if cfg.train.device == "cuda" else "cpu", seed=cfg.seed,
                 project=str(resolve_path(cfg.paths.runs_dir) / "seg"), name=name, exist_ok=True,
                 fliplr=0.5, degrees=8.0, scale=0.3, hsv_h=0.015, hsv_s=0.5, hsv_v=0.35, mosaic=0.5)
