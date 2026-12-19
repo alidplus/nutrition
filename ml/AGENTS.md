@@ -12,8 +12,10 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
   seed 42). Manifest: `data_manifest/` (tracked; `containers.csv` holds the 6 physical containers; `images.csv.gz` is the committed copy of `images.csv`). Cache: `cache/v1_<size>/` (gitignored).
   Paths in the manifest are relative to `/run/media/ali/STORAGE/nutrition/labeled`; masks inside zips use `<zip rel path>!<entry>`.
   Splits are grouped by `batch_group` (a/b = same batch). Never write under `labeled/`. See `../AGENTS.md` and report EXP-005.
-- **Manifest schema** (one row per photo; the older training schema, not the EXP-005 manifest): `dish_id, image_path, dish_mask_path, food_mask_path, food_class, plate_type, volume_ml`.
+- **Manifest schema** (one row per photo; the older training schema): `dish_id, image_path, dish_mask_path, food_mask_path, food_class, plate_type, volume_ml`.
   Validate with `data.dataset.load_manifest`; split with `split_by_dish` (never by photo).
+  Real v1 training loads `data_manifest/` + `cache/v1_640/` through `data.v1_manifest.load_training_manifest`. YOLO labels: `python -m nutrition_ml.data.export_yolo_seg`.
+  Baseline jobs: `python -m nutrition_ml.queue enqueue-baseline --confirm-real` (`--sanity-check` for 1 epoch). Configs: `configs/baseline_seg_v1.yaml`, `configs/baseline_volume_v1.yaml`.
 - **Masks** are JPEG-compressed: always threshold `> 127` (`geometry.binarize`). Geometry features are scale-free ratios.
 - **Model I/O contract** (also the ONNX contract): inputs `images[B,V,5,224,224]` (0..255; R,G,B,food,dish), `geo[B,V,14]`,
   `food_idx[B,V]`, `plate_idx[B,V]` (index n = unknown), `view_mask[B,V]`; outputs `volume_ml, view_attn, food_logits, plate_logits`.

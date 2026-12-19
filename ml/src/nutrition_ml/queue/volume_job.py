@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import yaml
+from PIL import Image, ImageDraw
 
 from ..config import load_config
 from ..train_volume import FitHooks, fit, load_resume, prepare_run, seed_everything
@@ -23,16 +24,28 @@ def config_from_job(job: dict):
     spec = job["config"]
     overrides = [f"seed={int(job['seed'])}"]
     if spec.get("epochs") is not None:
-        overrides.append(f"train.epochs={int(spec['epochs'])}")
+        if job.get("model") == "seg":
+            overrides.append(f"seg.epochs={int(spec['epochs'])}")
+        else:
+            overrides.append(f"train.epochs={int(spec['epochs'])}")
     if spec.get("batch_size") is not None:
-        overrides.append(f"train.batch_size={int(spec['batch_size'])}")
+        if job.get("model") == "seg":
+            overrides.append(f"seg.batch={int(spec['batch_size'])}")
+        else:
+            overrides.append(f"train.batch_size={int(spec['batch_size'])}")
     if spec.get("lr") is not None:
         overrides.append(f"train.lr={spec['lr']}")
+    if spec.get("volume_target"):
+        overrides.append(f"volume.target={spec['volume_target']}")
     for key, value in (spec.get("overrides") or {}).items():
         overrides.append(f"{key}={value}")
     if job["dataset_label"] == "synthetic" and not any(item.startswith("train.num_workers=") for item in overrides):
         overrides.append("train.num_workers=0")
-    return load_config(spec.get("config_path"), overrides)
+    config_path = spec.get("config_path")
+    if config_path:
+        from ..config import resolve_path
+        config_path = str(resolve_path(config_path))
+    return load_config(config_path, overrides)
 
 
 def run_volume_job(store: Store, job: dict, run_dir: Path) -> str:
@@ -110,6 +123,8 @@ def run_volume_job(store: Store, job: dict, run_dir: Path) -> str:
             store.set_finals(job["id"], loss=float(rec["loss"]), mae_ml=float(block["mae_ml"]))
         if synthetic:
             _synthetic_preview(model, dataset, device, run_dir, store, job, state["step"])
+        elif val_suite is not None:
+            _real_preview(model, val_suite, device, run_dir, store, job, state["step"], classes)
 
     def on_checkpoint(path: Path) -> None:
         store.set_checkpoint(job["id"], str(path))
@@ -167,3 +182,59 @@ def _synthetic_preview(model, dataset, device, run_dir: Path, store: Store, job:
     food = FOODS[int(item["food_target"]) % len(FOODS)]
     store.add_prediction(job["id"], dish_id=dish, food_class=food, gt_volume_ml=float(item["volume_ml"]),
                          pred_volume_ml=float(volume.view(-1)[0]), n_views=1, image_name=image_name, simulated=False)
+
+
+def _real_preview(model, val_suite, device, run_dir: Path, store: Store, job: dict, step: int,
+                  classes, n_preview: int = 4) -> None:
+    """Validation overlays for a real run. Must not advance the training RNGs."""
+    dataset = getattr(val_suite, "single", None)
+    if dataset is None or len(dataset) == 0:
+        return
+    py, npy, th = random.getstate(), np.random.get_state(), torch.get_rng_state()
+    was_training = model.training
+    picks = np.linspace(0, len(dataset) - 1, num=min(n_preview, len(dataset)), dtype=int)
+    try:
+        model.eval()
+        for idx in picks:
+            item = dataset[int(idx)]
+            batch = {k: v.unsqueeze(0).to(device) if torch.is_tensor(v) else v for k, v in item.items()}
+            with torch.no_grad():
+                volume, *_rest = model(batch["images"], batch["geo"], batch["food_idx"],
+                                       batch["plate_idx"], batch["view_mask"])
+            dish = dataset.items[int(idx)][0]
+            food_i = int(item["food_target"])
+            food = classes.foods[food_i] if classes is not None and 0 <= food_i < len(classes.foods) else FOODS[food_i % 4]
+            pred = float(volume.view(-1)[0])
+            gt = float(item["volume_ml"])
+            image_name = f"{dish}-step{step}-{int(idx)}.png"
+            _write_volume_overlay(item["images"], run_dir / "previews" / image_name, pred, gt)
+            store.add_prediction(job["id"], dish_id=str(dish), food_class=food, gt_volume_ml=gt,
+                                 pred_volume_ml=pred, n_views=int(item["n_views"]),
+                                 image_name=image_name, simulated=False)
+    finally:
+        random.setstate(py)
+        np.random.set_state(npy)
+        torch.set_rng_state(th)
+        model.train(was_training)
+
+
+def _write_volume_overlay(images: torch.Tensor, path: Path, pred_ml: float, gt_ml: float) -> None:
+    """Save the first view crop with predicted vs true volume drawn on the plate."""
+    view = images.detach().cpu()
+    if view.ndim == 4:
+        view = view[0]
+    rgb = view[:3].permute(1, 2, 0).numpy()
+    rgb = np.clip(rgb, 0, 255).astype(np.uint8)
+    food = view[3].numpy() if view.shape[0] > 3 else None
+    dish = view[4].numpy() if view.shape[0] > 4 else None
+    overlay = rgb.copy()
+    if dish is not None:
+        overlay[dish > 127] = (0.65 * overlay[dish > 127] + 0.35 * np.array([230, 230, 230])).astype(np.uint8)
+    if food is not None:
+        overlay[food > 127] = (0.55 * overlay[food > 127] + 0.45 * np.array([228, 164, 92])).astype(np.uint8)
+    img = Image.fromarray(overlay, mode="RGB").resize((224, 224), Image.Resampling.NEAREST)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 196, 224, 224), fill=(20, 18, 16))
+    draw.text((6, 202), f"pred {pred_ml:.0f} mL  true {gt_ml:.0f} mL", fill=(236, 224, 200))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)

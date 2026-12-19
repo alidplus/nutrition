@@ -168,7 +168,7 @@ From the repo root, one process group:
 scripts/dev_dashboard.sh
 ```
 
-That syncs nothing by itself. It expects `ml/.venv` and `dashboard/node_modules`. It starts the API on `127.0.0.1:8765` with `--demo` (seeds two finished simulated runs if the queue is empty, and queues a live simulated run) and Vite on `127.0.0.1:5173`.
+That syncs nothing by itself. It expects `ml/.venv` and `dashboard/node_modules`. By default it starts the API on `127.0.0.1:8765` against `ml/runs/queue/queue.sqlite` and Vite on `127.0.0.1:5173`. Pass `--demo` to seed simulated jobs on the separate file `ml/runs/queue/demo.sqlite`.
 
 On the laptop, later, with the real GPU: install the existing uv env (`cd ml && ~/.local/bin/uv sync --all-groups`), `cd dashboard && npm install`, then the same script. Submit a manifest job only when training is supposed to start, with `confirm_real`, `train.device=cuda` and `train.amp=auto`. fp16 stays off on the GTX 1050. Set the CPU governor to `performance` before any run whose timings you will publish.
 

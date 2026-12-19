@@ -161,3 +161,16 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Decisions:** D-029 resolved; D-044.
 - **Open:** a full `build_v1 splits` re-run would re-optimise CV/fixed assignments with the 6 container labels; the committed `splits.csv` keeps the EXP-005 assignments on purpose.
 - **Next:** training is still not started.
+
+## J-021 - 2026-12-19 23:20 (Asia/Tehran) - baseline training wiring, no training run
+- **Objective:** make real Stage 1 (YOLO11n-seg) and Stage 2 (FastMultiViewVolumeNet) jobs runnable through the existing queue and dashboard, without starting training.
+- **What was missing:** `train_volume.prepare_run` and `data.dataset.load_manifest` still expected the older one-row-per-photo CSV (`image_path`, `plate_type`, `volume_ml`). The organised v1 files are `dishes.csv` + `images.csv.gz` + `splits.csv` + `containers.csv`, with photos/masks in `ml/cache/v1_640/`. `volume_job.py` wrote dashboard previews only for synthetic jobs. `scripts/dev_dashboard.sh` always passed `--demo`, so a normal dashboard start seeded simulated jobs into the real queue.
+- **Wiring:**
+  - `data/v1_manifest.py` joins the v1 tables, the fixed train/val/test split, the 6 container ids and verified millimetre columns, and the SSD cache. Volume training accepts `vol1_visual_ml` or `vol3_real_ml`. Dishes with `use_for_volume_visual == 0` (19 dishes, empty vol1) are dropped so the loss never sees NaN. Segmentation keeps `use_for_segmentation == 1` and `excluded == 0`. Splits stay grouped by `batch_group`.
+  - `data/export_yolo_seg.py` writes `ml/cache/yolo_seg_v1_640/` with symlinks (copy fallback), YOLO polygons for 4 foods + 6 plate classes (`ClassSpace.yolo_names()`), and `data.yaml`. Re-runs skip finished files.
+  - GTX 1050 configs: `configs/baseline_seg_v1.yaml` and `configs/baseline_volume_v1.yaml` (`amp: false`, batch 4, `num_workers` 2, seed 42, checkpointing on).
+  - `python -m nutrition_ml.queue enqueue-baseline --confirm-real` queues the jobs and does not train. `--sanity-check` sets 1 epoch. Real volume jobs now write validation overlays (predicted vs true mL) for the dashboard.
+  - `scripts/dev_dashboard.sh` uses `ml/runs/queue/queue.sqlite` by default. `--demo` is forwarded only when passed, and then uses `ml/runs/queue/demo.sqlite`.
+- **Checks:** `cd ml && .venv/bin/python -m pytest tests -q` → **27 passed in 5.70 s**. `enqueue-baseline` without `--confirm-real` exits with the safety message. `--dry-run --sanity-check` plans 1-epoch seg + volume jobs. **No training was started.** The SSD cache is not on this machine, so the exporter was tested on tiny synthetic masks only.
+- **Decisions:** D-015 resolved (keep YOLO11n-seg for v1 / academic / demo).
+- **Next:** on the laptop, rebuild the cache if needed, export YOLO labels, start the dashboard without `--demo`, enqueue a 1-epoch sanity job, then the full baseline.

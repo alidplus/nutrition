@@ -5,7 +5,7 @@ Food detection and **volume (mL)** estimation from one or several photos, with l
 Status: research prototype. Infrastructure, a Nutrition5k audit and pipeline smoke tests are done. **No model has been trained yet**, and the project's own v1 dataset (private) has not been received.
 
 - `ml/` - training and export code (Python, uv), including the local job queue. See `ml/README.md`.
-- `dashboard/` - local React screen for that queue. `scripts/dev_dashboard.sh` starts it with simulated jobs.
+- `dashboard/` - local React screen for that queue. `scripts/dev_dashboard.sh` starts the real queue; pass `--demo` for simulated jobs on a separate database.
 - `report/` - the academic research record: journal, design decisions, dataset cards, experiments with raw CSVs, figures and a workbook. Start at [`report/README.md`](report/README.md).
 - `AGENTS.md` - project rules and conventions (for humans and coding agents).
 
