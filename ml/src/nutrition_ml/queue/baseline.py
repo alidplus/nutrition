@@ -54,8 +54,6 @@ def plan_baseline_jobs(
         missing = [p for p in V1_CONTAINERS if p not in classes.plates]
         if missing:
             raise BaselineError(f"baseline_seg_v1.yaml is missing containers {missing}")
-        if cfg.seg.amp not in (False, "false"):
-            raise BaselineError("baseline seg config must keep amp: false on the GTX 1050")
         epochs = 1 if sanity_check else int(cfg.seg.epochs)
         jobs.append({
             "name": "baseline-seg-v1-sanity" if sanity_check else "baseline-seg-v1",
@@ -73,8 +71,6 @@ def plan_baseline_jobs(
                 "overrides": {
                     "paths.cache_dir": str(cache),
                     "paths.yolo_dir": str(yolo),
-                    "seg.amp": "false",
-                    "train.amp": "false",
                 },
             },
         })

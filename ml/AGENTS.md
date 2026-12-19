@@ -20,7 +20,7 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
 - **Model I/O contract** (also the ONNX contract): inputs `images[B,V,5,224,224]` (0..255; R,G,B,food,dish), `geo[B,V,14]`,
   `food_idx[B,V]`, `plate_idx[B,V]` (index n = unknown), `view_mask[B,V]`; outputs `volume_ml, view_attn, food_logits, plate_logits`.
   Normalisation lives inside the model. If you change the contract, update `export.py`, the parity check and the smoke test.
-- **Precision:** fp32 by default on this GPU (`amp: auto`). Never turn fp16 on for the GTX 1050 without re-measuring.
+- **Precision:** Stage 2 stays fp32 on this GPU. Stage 1 YOLO11n-seg baseline uses AMP after the EXP-006 GTX 1050 measurement. Do not change either setting without a new measurement.
 - **Determinism / provenance:** seed via `cfg.seed`; training saves `config.yaml`, `manifest_with_splits.csv`, `metrics.json`, `best.pt`
   under `runs/` (gitignored). Copy the metrics and CSVs you need into `report/experiments/EXP-NNN_*`.
 - **Style:** type hints, short docstrings that state shapes/units, no dead code, keep functions small and fast (pre-processing target < 5 ms/photo).

@@ -1,0 +1,14 @@
+run_name,imgsz_px,batch,amp,workers,deterministic,extra_setting,estimated_full_epoch_min,status
+s1_base,640,4,False,2,True,nan,15.5,OK
+s1_b8_w4,640,8,False,4,True,nan,15.8,OK
+s1_b12_w4,640,12,False,4,True,nan,nan,OOM auto-reduced to batch 6
+s1_b8_ram,640,8,False,4,True,cache=ram,16.1,OK
+s1_b8_nondet,640,8,False,4,False,nan,11.9,OK
+s1_b8_ovmask,640,8,False,4,False,overlap_mask=True,11.9,OK
+s1_512_b8,512,8,False,4,True,nan,10.4,OK
+s1_512_b16,512,16,False,4,True,nan,nan,OOM auto-reduced to batch 8
+s1_b8_amp,640,8,True,4,True,nan,4.9,OK
+s1_val_s1_b8_amp,640,8,True,4,True,val=True,4.8,OK
+s1_b8_amp_nondet,640,8,True,4,False,nan,4.4,OK
+s1_b12_amp,640,12,True,4,False,nan,4.3,OK
+s1_512_b8_amp,512,8,True,4,False,nan,4.6,OK

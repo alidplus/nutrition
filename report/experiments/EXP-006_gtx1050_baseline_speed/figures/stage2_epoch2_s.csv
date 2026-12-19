@@ -1,0 +1,7 @@
+run_name,batch_size,amp,workers,epoch_2_s,estimated_60_epochs_including_prep_min,status
+s2_b4_fp32_w2,4,False,2,3.56,4.0,OK
+s2_b8_fp32_w2,8,False,2,3.06,3.5,OK
+s2_b8_fp32_w4,8,False,4,3.71,4.1,OK
+s2_b8_amp_w4,8,True,4,6.89,7.3,OK
+s2_b16_fp32_w4,16,False,4,3.6,4.0,OK
+s2_b16_amp_w4,16,True,4,7.1,7.5,OK
