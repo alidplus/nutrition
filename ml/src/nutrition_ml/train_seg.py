@@ -151,12 +151,19 @@ def main(argv=None) -> None:
     cfg = load_config(args.config, args.set)
     classes = class_space(cfg)
     if args.cmd == "convert":
-        df = load_manifest(args.manifest or cfg.paths.manifest, classes, check_files=True)
-        if "split" not in df.columns or df["split"].isna().any():
-            df = split_by_dish(df, cfg.split.val_frac, cfg.split.test_frac, cfg.seed, tuple(cfg.split.stratify_by))
-        assert_no_leakage(df)
-        convert(df, classes, args.out or cfg.paths.yolo_dir, cfg.preprocess.mask_threshold,
-                cfg.seg.polygon_epsilon, cfg.seg.min_polygon_area)
+        from .data.export_yolo_seg import export_yolo_seg
+        from .data.v1_manifest import is_v1_source
+        source = args.manifest or cfg.paths.manifest
+        if is_v1_source(source):
+            export_yolo_seg(manifest_dir=source, cache_dir=cfg.paths.get("cache_dir"),
+                            out_dir=args.out or cfg.paths.yolo_dir, config_path=args.config)
+        else:
+            df = load_manifest(args.manifest or cfg.paths.manifest, classes, check_files=True)
+            if "split" not in df.columns or df["split"].isna().any():
+                df = split_by_dish(df, cfg.split.val_frac, cfg.split.test_frac, cfg.seed, tuple(cfg.split.stratify_by))
+            assert_no_leakage(df)
+            convert(df, classes, args.out or cfg.paths.yolo_dir, cfg.preprocess.mask_threshold,
+                    cfg.seg.polygon_epsilon, cfg.seg.min_polygon_area)
     elif args.cmd == "train":
         train(cfg, args.data or Path(cfg.paths.yolo_dir) / "data.yaml", args.name)
     else:

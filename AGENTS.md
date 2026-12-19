@@ -79,10 +79,11 @@ The queue is SQLite (`ml/runs/queue/queue.sqlite`, or `NUTRITION_QUEUE_DB`). One
 ```bash
 cd ml && ~/.local/bin/uv sync --all-groups          # once; adds the API packages
 cd ../dashboard && npm install                      # once
-cd .. && scripts/dev_dashboard.sh                   # API :8765 with --demo, Vite :5173
+cd .. && scripts/dev_dashboard.sh                   # real queue: API :8765, Vite :5173
+# scripts/dev_dashboard.sh --demo                  # simulated jobs on ml/runs/queue/demo.sqlite
 ```
 
-Open `http://127.0.0.1:5173`. `--demo` seeds simulated jobs only when the database is empty. On the laptop, leave `train.amp` at `auto` (fp32 on the GTX 1050). The queue records the CPU governor and still trains if it is not `performance`; do not quote those timings as official benchmarks (rule 10). Submit a real manifest job only when training is supposed to start.
+Open `http://127.0.0.1:5173`. Without `--demo` the dashboard uses `ml/runs/queue/queue.sqlite`. `--demo` seeds simulated jobs only when the demo database is empty. On the laptop, leave `train.amp` at `auto` (fp32 on the GTX 1050). The queue records the CPU governor and still trains if it is not `performance`; do not quote those timings as official benchmarks (rule 10). Submit a real manifest job only when training is supposed to start.
 
 **GPU notes (important)**
 - GPU = NVIDIA **GTX 1050, 4 GB, Pascal sm_61**. Newer PyTorch CUDA 12.8+ wheels dropped Pascal -> **stay on torch 2.6.0 + cu124**

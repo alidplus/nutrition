@@ -12,9 +12,10 @@ paths:
   # Bulk data lives on the HDD (vfat: no symlinks, 4 GB max file). Code/runs stay on the SSD.
   data_root: /run/media/ali/STORAGE/nutrition
   samples_dir: /run/media/ali/STORAGE/nutrition/samples
-  dataset_dir: /run/media/ali/STORAGE/nutrition/v1/raw        # incoming 3000+ labeled photos
-  manifest: /run/media/ali/STORAGE/nutrition/v1/manifest.csv   # one row per photo (see data/dataset.py)
-  yolo_dir: /run/media/ali/STORAGE/nutrition/v1/yolo           # generated YOLO-seg dataset
+  dataset_dir: /run/media/ali/STORAGE/nutrition/labeled       # delivered v1 photos (read-only)
+  manifest: data_manifest                                      # organised v1 tables (dishes/images/splits/containers)
+  cache_dir: cache/v1_640                                      # SSD cache used by training and the YOLO exporter
+  yolo_dir: cache/yolo_seg_v1_640                              # generated YOLO-seg dataset (symlinks into the cache)
   runs_dir: runs                                               # relative to project root (SSD)
 
 split:
@@ -54,6 +55,7 @@ volume:
   volume_scale_ml: 250.0  # output = softplus(x) * scale
   max_views: 4
   p_single_view: 0.5      # fraction of training samples that use K=1
+  target: vol1_visual_ml  # vol1_visual_ml | vol3_real_ml; missing vol1 dishes are dropped
 
 train:
   device: cuda

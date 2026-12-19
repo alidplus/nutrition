@@ -26,7 +26,8 @@ import yaml
 from torch.utils.data import DataLoader, default_collate
 
 from .config import ClassSpace, class_space, load_config, resolve_amp, resolve_path
-from .data.dataset import MultiViewVolumeDataset, assert_no_leakage, load_manifest, split_by_dish
+from .data.dataset import MultiViewVolumeDataset, assert_no_leakage, split_by_dish
+from .data.v1_manifest import load_training_manifest
 from .geometry import FEATURE_NAMES, N_GEO
 from .models.volume_net import FastMultiViewVolumeNet, build_model
 
@@ -536,7 +537,12 @@ def prepare_run(cfg, manifest: str | Path | None, run_dir: Path, *, no_pretraine
     amp = resolve_amp(tcfg.amp, device.type)
     if device.type == "cuda":
         torch.backends.cudnn.benchmark = False
-    df = load_manifest(manifest or cfg.paths.manifest, classes, check_files=True)
+    cache_dir = cfg.paths.get("cache_dir") if hasattr(cfg.paths, "get") else None
+    volume_target = str(vcfg.get("target", "vol1_visual_ml") or "vol1_visual_ml")
+    df = load_training_manifest(
+        manifest or cfg.paths.manifest, classes, check_files=True,
+        cache_dir=cache_dir, volume_target=volume_target, purpose="volume",
+    )
     if "split" not in df.columns or df["split"].isna().any():
         df = split_by_dish(df, cfg.split.val_frac, cfg.split.test_frac, cfg.seed, tuple(cfg.split.stratify_by))
     else:

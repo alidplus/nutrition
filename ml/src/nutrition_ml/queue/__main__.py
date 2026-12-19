@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 
+from .baseline import BaselineError, enqueue_baseline, plan_baseline_jobs
 from .simulate import seed_demo
 from .store import Store, default_db_path
 from .worker import run_worker
@@ -48,6 +49,19 @@ def main(argv=None) -> None:
     mv = sub.add_parser("move")
     mv.add_argument("job_id")
     mv.add_argument("direction", choices=("up", "down"))
+    b = sub.add_parser("enqueue-baseline", help="queue GTX 1050 Stage-1/Stage-2 baseline jobs; does not train")
+    b.add_argument("--confirm-real", action="store_true",
+                   help="required. Same safety guard as other real manifest jobs.")
+    b.add_argument("--sanity-check", action="store_true", help="1 epoch each, so the dashboard can be watched first")
+    b.add_argument("--stages", choices=("seg", "volume", "both"), default="both")
+    b.add_argument("--volume-target", choices=("vol1_visual_ml", "vol3_real_ml"), default="vol1_visual_ml")
+    b.add_argument("--manifest", default=None)
+    b.add_argument("--cache", default=None)
+    b.add_argument("--yolo-dir", default=None)
+    b.add_argument("--seed", type=int, default=42)
+    b.add_argument("--dry-run", action="store_true", help="print the jobs and exit without writing the queue")
+    b.add_argument("--export-yolo", action="store_true",
+                   help="build cache/yolo_seg_v1_640 before enqueueing a seg job (needs the SSD cache)")
 
     args = ap.parse_args(argv)
     store = _store(args.db)
@@ -82,6 +96,30 @@ def main(argv=None) -> None:
                               dataset_label=args.dataset, config=config, priority=args.priority,
                               split_label=args.dataset, init_checkpoint=args.init_checkpoint)
         print(job_id)
+        return
+    if args.cmd == "enqueue-baseline":
+        try:
+            planned = plan_baseline_jobs(
+                confirm_real=args.confirm_real, sanity_check=args.sanity_check, stages=args.stages,
+                volume_target=args.volume_target, manifest=args.manifest, cache_dir=args.cache,
+                yolo_dir=args.yolo_dir, seed=args.seed,
+            )
+        except BaselineError as exc:
+            raise SystemExit(str(exc)) from exc
+        if args.dry_run:
+            import json
+            print(json.dumps(planned, indent=2))
+            return
+        if args.export_yolo and args.stages in {"seg", "both"}:
+            from ..data.export_yolo_seg import export_yolo_seg
+            export_yolo_seg(manifest_dir=args.manifest, cache_dir=args.cache, out_dir=args.yolo_dir)
+        ids = enqueue_baseline(
+            store, confirm_real=args.confirm_real, sanity_check=args.sanity_check, stages=args.stages,
+            volume_target=args.volume_target, manifest=args.manifest, cache_dir=args.cache,
+            yolo_dir=args.yolo_dir, seed=args.seed,
+        )
+        print("queued", *ids)
+        print("Start the worker / dashboard separately. This command does not train.")
         return
     if args.cmd == "pause":
         print(store.request_pause(args.job_id)["status"])
