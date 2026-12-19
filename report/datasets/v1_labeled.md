@@ -56,7 +56,7 @@ See the [organisation proposal](v1_labeled_organization_proposal.md). **Built on
 
 ## Update 2026-12-14 (Ali's answers, EXP-004)
 - Targets: both **visual volume** (vol1) and **real volume** (vol3). Real volume = class ratio x visual volume (D-024).
-- POLO-7 = 200 g (override; file names wrong). GHORMEH-17b excluded. a/b pairs stay in the same split. Polo_Seg* and old-version folders ignored. Container set pending (D-025 to D-029).
+- POLO-7 = 200 g (override; file names wrong). GHORMEH-17b excluded. a/b pairs stay in the same split. Polo_Seg* and old-version folders ignored. Container set later confirmed as 6 physical containers (D-025 to D-029, D-044).
 - A/B/C are ordered camera elevations, about 20° / 43° / 63° estimated from container ellipses (EXP-004).
 - GHEIMEH-4a mask label `GHORMEH` and the `ghormeh-*` copies in GHEIMEH-1-annonated are naming errors; the content is gheymeh.
 - Broken files: 10 zero-byte JPEGs, 1 non-JPEG (`GHORMEH-15b/IMG_20260324_181949.jpg`) and 1 truncated JPEG (`POLO/POLO-12/polo-225-right-B (7).jpg`). See [EXP-004](../experiments/EXP-004_dataset_qa_followup/README.md).
@@ -66,15 +66,15 @@ Ali approved building the dataset on 2026-12-15; no training has been run. Detai
 
 | item | value |
 |---|---|
-| manifest (git) | `ml/data_manifest/`: `dishes.csv`, `images.csv.gz` (plain `images.csv` gitignored), `overrides.csv`, `splits.csv`, `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv` |
+| manifest (git) | `ml/data_manifest/`: `containers.csv`, `dishes.csv`, `images.csv.gz` (plain `images.csv` gitignored), `overrides.csv`, `splits.csv`, `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv` |
 | builder | `cd ml && .venv/bin/python -m nutrition_ml.data.build_v1 {manifest,splits,cache,validate,all}` (seed 42) |
 | dishes | 96 (ESTAMBOLI 21, GHEIMEH 27, GHORMEH 25, POLO 23); GHORMEH-17b excluded; 84 batch groups (a/b merged) |
 | images | 19,637 rows: 3,733 annotated + 15,904 raw-only. An annotated photo and its identical raw copy are one row |
 | annotated, used | 3,693; 3,692 with both food and container masks (GHEIMEH-12b `top (18)` has no container mask) |
 | excluded image rows | 179 = 166 (GHORMEH-17b) + 12 broken + 1 misfiled (GHORMEH-11b annotated `back-A (3)`) |
 | targets | `vol1_visual_ml` (empty for 19 dishes with only "±10"), `vol3_real_ml`, `ratio_vol3_over_vol1` |
-| container dimensions | `plate_diameter_mm`, `plate_height_mm`, `bowl_diameter_mm`, `bowl_height_mm`: empty, TODO (pending, D-029) |
-| splits | fixed train/val/test 69/13/13 dishes; 5-fold grouped CV (19 dishes per fold); leave-one-container-out; grouped by `batch_group` |
+| container dimensions | verified 2026-12-19 (D-029, D-044): 6 containers in `containers.csv`; unified `container_*_mm` columns plus compatibility `plate_*` / `bowl_*` (outer height) |
+| splits | fixed train/val/test 69/13/13 dishes; 5-fold grouped CV (19 dishes per fold); leave-one-container-out with 6 physical containers; grouped by `batch_group` |
 | SSD cache (gitignored) | `ml/cache/v1_1024/` (558 MB) and `ml/cache/v1_640/` (256 MB): annotated images + masks, EXIF-rotated |
 | validation | 9/9 PASS (`EXP-005/data/validation_results.csv`) |
 

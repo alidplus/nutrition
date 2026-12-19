@@ -1,0 +1,7 @@
+container_id,dish_group,container_type,color,diameter_mm,inner_depth_mm,outer_height_mm,hollow_arc_mm,outer_bottom_diameter_mm,rim_thickness_mm
+stew_gray_plate,stew,plate,gray,180,26,31,196,88,
+stew_pink_plate,stew,plate,pink,228,26,34,244,110,
+stew_black_bowl,stew,bowl,black,149,47,55,190,65,2
+rice_gray_plate,rice,plate,gray,239,13,20,245,141,
+rice_pink_plate,rice,plate,pink,255,15,21.5,263,147,
+rice_black_plate,rice,plate,black,245,19,26,257,170,5

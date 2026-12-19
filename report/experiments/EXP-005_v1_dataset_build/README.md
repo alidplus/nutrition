@@ -81,7 +81,7 @@ Visual check: overlays of cached images with food mask (red) and container outli
 
 ## Limitations
 - Elevation values are EXP-004 medians per height letter, not per-photo measurements.
-- Container dimensions are pending (TODO columns).
+- Container dimensions were pending at build time; they were filled on 2026-12-19 (J-020, D-044) without changing the EXP-005 fixed/CV dish assignments.
 - Stratification is approximate: 95 dishes in up to 84 food x container x weight cells.
 - The cache stores annotated photos only; raw photos can be cached later with `--include-raw`.
 

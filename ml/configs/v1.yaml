@@ -5,8 +5,8 @@ seed: 42
 classes:
   foods: [polo, ghormeh, gheymeh, estamboli]
   food_names_fa: {polo: "پلو", ghormeh: "قورمه", gheymeh: "قیمه", estamboli: "استانبولی"}
-  # 3 colors x 2 plate types. Placeholder names: rename to the real colors/shapes when the dataset arrives.
-  plates: [color1_type1, color1_type2, color2_type1, color2_type2, color3_type1, color3_type2]
+  # 6 physical containers: stew (GHORMEH/GHEIMEH) vs rice (POLO/ESTAMBOLI). See ml/data_manifest/containers.csv.
+  plates: [stew_gray_plate, stew_pink_plate, stew_black_bowl, rice_gray_plate, rice_pink_plate, rice_black_plate]
 
 paths:
   # Bulk data lives on the HDD (vfat: no symlinks, 4 GB max file). Code/runs stay on the SSD.
