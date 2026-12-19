@@ -120,6 +120,10 @@ def create_app(store: Store, *, start_worker: bool = False) -> FastAPI:
     def cancel(job_id: str):
         return _act(store, job_id, store.request_cancel)
 
+    @app.post("/api/jobs/{job_id}/retry")
+    def retry(job_id: str):
+        return _act(store, job_id, store.retry)
+
     @app.post("/api/jobs/{job_id}/priority")
     def priority(job_id: str, body: PriorityIn):
         return _act(store, job_id, lambda jid: store.set_priority(jid, body.priority))

@@ -68,7 +68,7 @@ def run_volume_job(store: Store, job: dict, run_dir: Path) -> str:
                     f"governor={facts['cpu_governor']} device={cfg.train.device} amp={cfg.train.amp}",
                     payload=facts)
 
-    resume_from = job["last_checkpoint"]
+    resume_from = job["last_checkpoint"] if job["last_checkpoint"] and Path(job["last_checkpoint"]).exists() else None
     synthetic = job["dataset_label"] == "synthetic"
     if synthetic:
         syn = spec.get("synthetic") or {}

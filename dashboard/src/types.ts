@@ -33,8 +33,21 @@ export interface Job {
   final_loss: number | null;
   final_mae_ml: number | null;
   error: string | null;
+  pause_requested: boolean;
+  cancel_requested: boolean;
+  last_checkpoint: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface JobEvent {
+  id: number;
+  job_id: string;
+  ts: string;
+  level: string;
+  kind: string;
+  message: string;
+  payload: unknown;
 }
 
 export interface MetricPoint {

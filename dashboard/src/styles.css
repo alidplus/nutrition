@@ -253,6 +253,54 @@ table.data button.link {
 @keyframes pulse { 50% { opacity: 0.35; } }
 
 .note { color: var(--muted); margin: 0 0 12px; }
+.job-error {
+  margin: 4px 0 0;
+  max-width: 28rem;
+  color: var(--bad);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.error-callout {
+  border: 1px solid color-mix(in srgb, var(--bad) 55%, var(--line));
+  background: color-mix(in srgb, var(--bad) 14%, var(--bg-elev));
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+}
+.error-callout strong {
+  display: block;
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--bad);
+  text-transform: uppercase;
+}
+.error-callout p { margin: 6px 0 0; }
+.error-callout details { margin-top: 10px; }
+.error-callout summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.error-callout pre {
+  margin: 8px 0 0;
+  max-height: 240px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 .bar {
   height: 8px;
   background: var(--bg-inset);
@@ -326,6 +374,7 @@ dl.facts dd {
   padding: 7px 10px;
 }
 .menu-items button[data-focus] { background: var(--bg-inset); }
+.menu-items button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .dialog-root { position: relative; z-index: 20; }
 .backdrop { position: fixed; inset: 0; background: rgba(12, 10, 8, 0.55); }

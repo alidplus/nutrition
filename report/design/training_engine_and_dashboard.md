@@ -71,9 +71,10 @@ Claim is one SQLite transaction: the highest `priority`, then the lowest `positi
 Controls:
 
 - **Pause** a queued job: it leaves the claim set (`paused`) and will not start.
-- **Pause** a running job: the worker finishes the current optimizer step, writes a checkpoint, then marks `paused`.
+- **Pause** a running job: the worker finishes the current optimizer step, writes a checkpoint, then marks `paused`. A Stage-1 YOLO job waits until the end of the current epoch. While `pause_requested` is set, the API reports `phase: "pausing"` and the dashboard disables Pause (`Pausing…`, or `Pausing after epoch…` for YOLO).
 - **Resume**: `paused` returns to `queued` and keeps `last_checkpoint`.
-- **Cancel** a queued or paused job: `cancelled` immediately. Cancel a running job: the worker stops after the current step and does not stay resumable.
+- **Cancel** a queued or paused job: `cancelled` immediately. Cancel a running job: the worker stops after the current step and does not stay resumable. While `cancel_requested` is set, the API reports `phase: "cancelling"`.
+- **Retry** a `failed` job: it returns to `queued`. `error`, `finished_at`, `pause_requested`, `cancel_requested` and `worker_pid` are cleared, and a `retried` event is logged. If the job never wrote `last_checkpoint`, step/epoch/progress counters reset to 0 and the next claim starts fresh. If a checkpoint exists, it stays resumable and the progress counters are kept. Retry of any other status is rejected.
 - **Reorder / priority**: queued and paused jobs only.
 
 If the process dies or the power fails, the row can stay `running`. The next worker start runs `recover_interrupted`: those rows go back to `queued` and the next claim passes `last_checkpoint` into `fit`. If no checkpoint exists yet, the job starts over and an event says so. Checkpoint writes go to `resume.pt.tmp` and then `os.replace`, so a half-written file does not replace a good one.
@@ -137,7 +138,7 @@ Governor: the queue **records** `cpu_governor` and does not refuse to train when
 
 `dashboard/` is a Vite + React + TypeScript app. Data fetching is TanStack Query. The queue and the history comparison are TanStack Table. Dialogs, menus, tabs and the theme switch are Headless UI. Charts are an inline SVG component so a chart cannot get out of sync with a second chart library's theme.
 
-The API is `python -m nutrition_ml.dashboard` (FastAPI + uvicorn + the worker thread). Live updates are Server-Sent Events at `GET /api/stream` (a snapshot of jobs and the GPU about twice a second). Metrics for the open run are a normal query that refetches.
+The API is `python -m nutrition_ml.dashboard` (FastAPI + uvicorn + the worker thread). Live updates are Server-Sent Events at `GET /api/stream` (a snapshot of jobs and the GPU about twice a second). Metrics for the open run are a normal query that refetches. `pause_requested` and `cancel_requested` are JSON booleans. A failed job shows its `error` string in the queue, the history table and a callout at the top of the run view; the latest `traceback` event is in a collapsible block under that callout.
 
 GPU: `nvidia-smi` query for name, utilization, VRAM used/total (MiB) and temperature (°C). If the binary is missing or fails, the panel says the GPU reading is unavailable and the rest of the UI keeps working. No NVML Python package is required.
 
@@ -156,7 +157,8 @@ Pytest, CPU only, no dataset download:
 - Progress math: after one step, percent-complete and dataset coverage are different numbers, and the progress note does not say photos are finished.
 - GPU reader returns `available: false` when `nvidia-smi` cannot be run.
 - Seg callbacks do not stop mid-batch; they stop at epoch end. `train_seg.train` registers the callbacks on the YOLO object.
-- FastAPI: create a job, list it, reject a manifest job without `confirm_real`.
+- FastAPI: create a job, list it, reject a manifest job without `confirm_real`. Pause serializes `pause_requested` / `cancel_requested` as booleans. Retry requeues a failed job and returns 409 for any other status.
+- Retry of a failed job with no checkpoint resets progress counters; retry with `last_checkpoint` keeps the checkpoint and the counters. A synthetic volume job pauses after the current step and keeps `resume.pt`.
 
 Frontend: `npm run build` runs `tsc --noEmit` and Vite.
 

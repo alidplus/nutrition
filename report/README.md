@@ -6,7 +6,7 @@ Status on 2026-12-05 (Asia/Tehran): infrastructure, data audit of Nutrition5k an
 
 Status on 2026-12-15: the labeled set is on the HDD (J-016) and the organised manifest, splits and cache were built (J-019, EXP-005). No model has been trained. A local queue and dashboard exist (J-018, D-033 to D-038) and were checked with synthetic and simulated jobs only.
 
-Status on 2026-12-19: Ali confirmed 6 physical containers and their millimetre dimensions (J-020, D-029, D-044). The v1 manifest now uses those 6 ids. Baseline training is wired to the queue and dashboard (J-021); no model has been trained.
+Status on 2026-12-19: Ali confirmed 6 physical containers and their millimetre dimensions (J-020, D-029, D-044). The v1 manifest now uses those 6 ids. Baseline training is wired to the queue and dashboard (J-021); no model has been trained. The queue can retry a failed job, the dashboard shows pause-in-progress and the last error (J-022, D-045).
 
 ## Index
 | Record | File / folder |

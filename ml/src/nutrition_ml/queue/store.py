@@ -237,7 +237,11 @@ class Store:
         job = self._require(job_id)
         if job["status"] == "running":
             self._update(job_id, pause_requested=1)
-            self.add_event(job_id, "pause_requested", "Pause requested; the worker stops after the current step")
+            if job["model"] == "seg" and not job["simulated"]:
+                message = "Pause requested; YOLO stops at the end of the current epoch"
+            else:
+                message = "Pause requested; the worker stops after the current step"
+            self.add_event(job_id, "pause_requested", message)
         elif job["status"] == "queued":
             self._update(job_id, status="paused", pause_requested=0)
             self.add_event(job_id, "paused", "Held before start")
@@ -253,6 +257,46 @@ class Store:
             raise RuntimeError(f"cannot resume a {job['status']} job")
         self._update(job_id, status="queued", pause_requested=0, cancel_requested=0)
         self.add_event(job_id, "resumed", "Returned to the queue")
+        return self._require(job_id)
+
+    def retry(self, job_id: str) -> dict:
+        """Put a failed job back on the queue. Resume from last_checkpoint when one exists."""
+        job = self._require(job_id)
+        if job["status"] != "failed":
+            raise RuntimeError(f"cannot retry a {job['status']} job")
+        checkpoint = job.get("last_checkpoint")
+        fields = {
+            "status": "queued",
+            "error": None,
+            "finished_at": None,
+            "pause_requested": 0,
+            "cancel_requested": 0,
+            "worker_pid": None,
+            "started_at": None,
+        }
+        if checkpoint:
+            note = "Returned to the queue from the last checkpoint"
+        else:
+            fields.update({
+                "last_checkpoint": None,
+                "epoch": 0,
+                "epochs_planned": 0,
+                "step": 0,
+                "steps_planned": 0,
+                "samples_seen": 0,
+                "samples_planned": 0,
+                "unique_dishes_seen": 0,
+                "unique_dishes_total": 0,
+                "dataset_coverage_ratio": 0,
+                "pct_complete": 0,
+                "eta_sec": None,
+                "progress_note": PROGRESS_NOTE,
+                "final_loss": None,
+                "final_mae_ml": None,
+            })
+            note = "Returned to the queue from the start (no checkpoint)"
+        self._update(job_id, **fields)
+        self.add_event(job_id, "retried", note, payload={"last_checkpoint": checkpoint})
         return self._require(job_id)
 
     def request_cancel(self, job_id: str) -> dict:
