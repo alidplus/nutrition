@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchMetrics, fetchPredictions, formatEta } from "../api";
+import { fetchEvents, fetchMetrics, fetchPredictions, formatEta } from "../api";
 import type { Job } from "../types";
 import { Chart, type Series } from "./Chart";
 
@@ -17,10 +17,18 @@ export function RunView({ job }: { job: Job | null }) {
     enabled: Boolean(job),
     refetchInterval: job?.status === "running" ? 2000 : false,
   });
+  const events = useQuery({
+    queryKey: ["events", id],
+    queryFn: () => fetchEvents(id),
+    enabled: Boolean(job),
+    refetchInterval: job?.status === "running" || job?.status === "failed" ? 2000 : false,
+  });
 
   if (!job) {
     return <p className="empty">Select a job to see its steps, curves and previews.</p>;
   }
+
+  const traceback = [...(events.data ?? [])].reverse().find((event) => event.kind === "traceback");
 
   const train = (metrics.data ?? []).filter((point) => point.split === "train");
   const loss: Series = {
@@ -37,6 +45,18 @@ export function RunView({ job }: { job: Job | null }) {
   };
   return (
     <div>
+      {(job.error || traceback) && (
+        <div className="error-callout" role="alert">
+          <strong>Last error</strong>
+          {job.error && <p>{job.error}</p>}
+          {traceback && (
+            <details>
+              <summary>Traceback</summary>
+              <pre>{traceback.message}</pre>
+            </details>
+          )}
+        </div>
+      )}
       <p className="note">{job.progress_note}</p>
       <div className="bar" aria-label="Share of planned optimizer steps">
         <span style={{ width: `${Math.round(job.pct_complete * 100)}%` }} />
@@ -115,7 +135,6 @@ export function RunView({ job }: { job: Job | null }) {
           </figure>
         ))}
       </div>
-      {job.error && <p className="error">{job.error}</p>}
     </div>
   );
 }

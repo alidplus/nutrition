@@ -1,4 +1,4 @@
-"""Queue control: submit, list, pause, resume, cancel, reorder, run the worker.
+"""Queue control: submit, list, pause, resume, cancel, retry, reorder, run the worker.
 
     uv run python -m nutrition_ml.queue worker
     uv run python -m nutrition_ml.queue submit --model volume --type simulated --name demo
@@ -40,7 +40,7 @@ def main(argv=None) -> None:
     p.add_argument("--init-checkpoint", default=None)
     p.add_argument("--confirm-real", action="store_true")
     p.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
-    for name in ("pause", "resume", "cancel"):
+    for name in ("pause", "resume", "cancel", "retry"):
         cmd = sub.add_parser(name)
         cmd.add_argument("job_id")
     pr = sub.add_parser("priority")
@@ -127,6 +127,8 @@ def main(argv=None) -> None:
         print(store.resume(args.job_id)["status"])
     elif args.cmd == "cancel":
         print(store.request_cancel(args.job_id)["status"])
+    elif args.cmd == "retry":
+        print(store.retry(args.job_id)["status"])
     elif args.cmd == "priority":
         print(store.set_priority(args.job_id, args.value)["priority"])
     elif args.cmd == "move":

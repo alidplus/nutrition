@@ -141,6 +141,127 @@ def test_gpu_fallback_when_nvidia_smi_missing():
     assert "nvidia-smi" in reading["reason"]
 
 
+def test_retry_failed_job_without_checkpoint_starts_fresh(tmp_path):
+    store = Store(tmp_path / "q.sqlite")
+    job_id = store.submit(name="x", model="volume", job_type="simulated", seed=1, dataset_label="simulated",
+                          config=_sim_config())
+    store.claim_next()
+    store.update_progress(job_id, {"epoch": 1, "global_step": 4, "pct_complete": 0.5, "samples_seen": 16})
+    store.fail(job_id, "RuntimeError: boom")
+    failed = store.get(job_id)
+    assert failed["status"] == "failed"
+    assert failed["error"] == "RuntimeError: boom"
+    retried = store.retry(job_id)
+    assert retried["status"] == "queued"
+    assert retried["error"] is None
+    assert retried["finished_at"] is None
+    assert retried["pause_requested"] is False
+    assert retried["cancel_requested"] is False
+    assert retried["worker_pid"] is None
+    assert retried["last_checkpoint"] is None
+    assert retried["step"] == 0
+    assert retried["epoch"] == 0
+    assert retried["pct_complete"] == 0
+    assert retried["samples_seen"] == 0
+    kinds = [e["kind"] for e in store.events(job_id)]
+    assert "retried" in kinds
+    claimed = store.claim_next()
+    assert claimed["id"] == job_id
+    assert claimed["status"] == "running"
+
+
+def test_retry_failed_job_with_checkpoint_stays_resumable(tmp_path):
+    store = Store(tmp_path / "q.sqlite")
+    job_id = store.submit(name="x", model="volume", job_type="simulated", seed=1, dataset_label="simulated",
+                          config=_sim_config())
+    store.claim_next()
+    ckpt = str(tmp_path / "resume.pt")
+    store.set_checkpoint(job_id, ckpt)
+    store.update_progress(job_id, {"epoch": 2, "global_step": 7, "pct_complete": 0.7, "samples_seen": 28})
+    store.fail(job_id, "CUDA out of memory")
+    retried = store.retry(job_id)
+    assert retried["status"] == "queued"
+    assert retried["error"] is None
+    assert retried["last_checkpoint"] == ckpt
+    assert retried["step"] == 7
+    assert retried["epoch"] == 2
+    assert retried["pct_complete"] == pytest.approx(0.7)
+    events = store.events(job_id)
+    retried_event = next(e for e in events if e["kind"] == "retried")
+    assert retried_event["payload"]["last_checkpoint"] == ckpt
+
+
+def test_retry_rejects_jobs_that_are_not_failed(tmp_path):
+    store = Store(tmp_path / "q.sqlite")
+    queued = store.submit(name="q", model="volume", job_type="simulated", seed=1, dataset_label="simulated",
+                          config=_sim_config())
+    with pytest.raises(RuntimeError, match="cannot retry a queued job"):
+        store.retry(queued)
+    store.claim_next()
+    with pytest.raises(RuntimeError, match="cannot retry a running job"):
+        store.retry(queued)
+    store.mark_paused(queued)
+    with pytest.raises(RuntimeError, match="cannot retry a paused job"):
+        store.retry(queued)
+    store.mark_completed(queued)
+    with pytest.raises(RuntimeError, match="cannot retry a completed job"):
+        store.retry(queued)
+
+
+def test_pause_and_cancel_flags_serialize_as_booleans(tmp_path):
+    store = Store(tmp_path / "q.sqlite")
+    job_id = store.submit(name="x", model="seg", job_type="simulated", seed=1, dataset_label="simulated",
+                          config=_sim_config())
+    store.claim_next()
+    paused = store.request_pause(job_id)
+    assert paused["pause_requested"] is True
+    assert paused["cancel_requested"] is False
+    assert paused["phase"] == "pausing"
+    cancelled = store.request_cancel(job_id)
+    assert cancelled["cancel_requested"] is True
+    assert isinstance(cancelled["pause_requested"], bool)
+    assert isinstance(cancelled["cancel_requested"], bool)
+
+
+def test_cli_retry_requeues_a_failed_job(tmp_path, capsys):
+    from nutrition_ml.queue.__main__ import main
+
+    store = Store(tmp_path / "q.sqlite")
+    job_id = store.submit(name="x", model="volume", job_type="simulated", seed=1, dataset_label="simulated",
+                          config=_sim_config())
+    store.fail(job_id, "failed on purpose")
+    main(["--db", str(tmp_path / "q.sqlite"), "retry", job_id])
+    assert capsys.readouterr().out.strip() == "queued"
+    assert store.get(job_id)["status"] == "queued"
+
+
+def test_synthetic_volume_job_honors_pause(tmp_path):
+    store = Store(tmp_path / "q.sqlite")
+    job_id = store.submit(
+        name="syn", model="volume", job_type="from_scratch", seed=1, dataset_label="synthetic",
+        config={"epochs": 2, "batch_size": 2, "synthetic": {"n_dishes": 8, "img_size": 16},
+                "overrides": {"train.device": "cpu", "train.amp": "false", "train.num_workers": "0",
+                              "train.checkpoint_every": "1"}},
+    )
+    stop = threading.Event()
+    thread = threading.Thread(target=run_worker, kwargs={"store": store, "stop_when": stop.is_set, "poll_s": 0.01,
+                                                        "recover": False}, daemon=True)
+    thread.start()
+    deadline = time.time() + 30
+    while time.time() < deadline and (store.get(job_id)["step"] or 0) < 1:
+        time.sleep(0.02)
+    store.request_pause(job_id)
+    while time.time() < deadline and store.get(job_id)["status"] != "paused":
+        time.sleep(0.02)
+    stop.set()
+    thread.join(timeout=5)
+    job = store.get(job_id)
+    assert job["status"] == "paused"
+    assert job["pause_requested"] is False
+    assert job["last_checkpoint"]
+    assert job["step"] >= 1
+
+
 def test_seg_pause_waits_for_epoch_end(tmp_path, monkeypatch):
     store = Store(tmp_path / "q.sqlite")
     job_id = store.submit(

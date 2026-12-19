@@ -2,7 +2,7 @@ import { Switch } from "@headlessui/react";
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { createJob, fetchGpu, fetchJobs, postAction } from "./api";
+import { cancelLabel, createJob, fetchGpu, fetchJobs, pauseLabel, postAction, type JobAction } from "./api";
 import { HistoryView } from "./components/HistoryView";
 import { NewJobDialog } from "./components/NewJobDialog";
 import { QueueBoard } from "./components/QueueBoard";
@@ -44,6 +44,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dialog, setDialog] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [pending, setPending] = useState<{ id: string; action: JobAction } | null>(null);
 
   useEffect(() => {
     const source = new EventSource("/api/stream");
@@ -58,6 +59,11 @@ export function App() {
   const list = jobs.data ?? [];
   const selected = list.find((job) => job.id === selectedId) ?? list.find((job) => job.status === "running") ?? list[0] ?? null;
   const showSim = Boolean(selected?.simulated);
+  const pausePending = Boolean(selected && pending?.id === selected.id && pending.action === "pause");
+  const cancelPending = Boolean(selected && pending?.id === selected.id && pending.action === "cancel");
+  const retryPending = Boolean(selected && pending?.id === selected.id && pending.action === "retry");
+  const pausing = Boolean(selected && selected.status === "running" && (selected.pause_requested || pausePending));
+  const cancelling = Boolean(selected && selected.status === "running" && (selected.cancel_requested || cancelPending));
 
   async function onCreate(draft: JobDraft) {
     const job = await createJob(draft);
@@ -65,13 +71,16 @@ export function App() {
     setSelectedId(job.id);
   }
 
-  async function onAction(id: string, action: "pause" | "resume" | "cancel" | "priority" | "move", body?: object) {
+  async function onAction(id: string, action: JobAction, body?: object) {
     setActionError(null);
+    setPending({ id, action });
     try {
       await postAction(id, action, body);
       await client.invalidateQueries({ queryKey: ["jobs"] });
     } catch (err) {
       setActionError(err instanceof Error ? err.message : "The queue refused that action.");
+    } finally {
+      setPending(null);
     }
   }
 
@@ -118,8 +127,14 @@ export function App() {
                 <div className="panel-body">
                   {jobs.isError && <p className="error">The API is not reachable. Start it on port 8765.</p>}
                   {actionError && <p className="error">{actionError}</p>}
-                  <p className="note">Queued jobs start on their own, one at a time. Pause and resume keep the checkpoint.</p>
-                  <QueueBoard jobs={list} selectedId={selected?.id ?? null} onSelect={setSelectedId} onAction={onAction} />
+                  <p className="note">Queued jobs start on their own, one at a time. Pause and resume keep the checkpoint. A failed job can be retried.</p>
+                  <QueueBoard
+                    jobs={list}
+                    selectedId={selected?.id ?? null}
+                    pending={pending}
+                    onSelect={setSelectedId}
+                    onAction={onAction}
+                  />
                 </div>
               </section>
               <section className="panel">
@@ -135,15 +150,48 @@ export function App() {
                   {selected && (
                     <div className="btn-row spaced">
                       {selected.status === "running" && (
-                        <button className="btn" type="button" onClick={() => onAction(selected.id, "pause")}>Pause</button>
+                        <button
+                          className="btn"
+                          type="button"
+                          disabled={pausing || cancelling}
+                          onClick={() => onAction(selected.id, "pause")}
+                        >
+                          {pauseLabel(selected, pausePending)}
+                        </button>
                       )}
                       {selected.status === "paused" && (
                         <button className="btn primary" type="button" onClick={() => onAction(selected.id, "resume")}>Resume</button>
                       )}
+                      {selected.status === "failed" && (
+                        <button
+                          className="btn primary"
+                          type="button"
+                          disabled={retryPending}
+                          onClick={() => onAction(selected.id, "retry")}
+                        >
+                          {retryPending ? "Retrying…" : "Retry"}
+                        </button>
+                      )}
                       {selected.status !== "completed" && selected.status !== "cancelled" && selected.status !== "failed" && (
-                        <button className="btn quiet" type="button" onClick={() => onAction(selected.id, "cancel")}>Cancel</button>
+                        <button
+                          className="btn quiet"
+                          type="button"
+                          disabled={cancelling}
+                          onClick={() => onAction(selected.id, "cancel")}
+                        >
+                          {cancelLabel(selected, cancelPending)}
+                        </button>
                       )}
                     </div>
+                  )}
+                  {pausing && selected?.model === "seg" && !selected.simulated && (
+                    <p className="note">YOLO pauses at the end of the current epoch. The button stays disabled until that checkpoint is written.</p>
+                  )}
+                  {pausing && selected && (selected.model !== "seg" || selected.simulated) && (
+                    <p className="note">Pause is requested. The worker stops after the current optimizer step and keeps the checkpoint.</p>
+                  )}
+                  {cancelling && (
+                    <p className="note">Cancel is requested. The worker stops after the current step and this run will not stay resumable.</p>
                   )}
                   <RunView job={selected} />
                 </div>
@@ -151,7 +199,7 @@ export function App() {
             </div>
           </TabPanel>
           <TabPanel>
-            <HistoryView jobs={list} />
+            <HistoryView jobs={list} onSelect={setSelectedId} />
           </TabPanel>
         </TabPanels>
       </TabGroup>

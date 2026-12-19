@@ -1,4 +1,4 @@
-import type { GpuReading, Job, JobDraft, MetricPoint, Prediction } from "./types";
+import type { GpuReading, Job, JobDraft, JobEvent, MetricPoint, Prediction } from "./types";
 
 async function json<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
@@ -21,14 +21,29 @@ async function json<T>(path: string, init?: RequestInit): Promise<T> {
 export const fetchJobs = () => json<Job[]>("/api/jobs");
 export const fetchJob = (id: string) => json<Job>(`/api/jobs/${id}`);
 export const fetchMetrics = (id: string) => json<MetricPoint[]>(`/api/jobs/${id}/metrics`);
+export const fetchEvents = (id: string) => json<JobEvent[]>(`/api/jobs/${id}/events`);
 export const fetchPredictions = (id: string) => json<Prediction[]>(`/api/jobs/${id}/predictions`);
 export const fetchGpu = () => json<GpuReading>("/api/gpu");
 
 export const createJob = (draft: JobDraft) =>
   json<Job>("/api/jobs", { method: "POST", body: JSON.stringify(draft) });
 
-export const postAction = (id: string, action: "pause" | "resume" | "cancel" | "priority" | "move", body?: object) =>
+export type JobAction = "pause" | "resume" | "cancel" | "retry" | "priority" | "move";
+
+export const postAction = (id: string, action: JobAction, body?: object) =>
   json<Job>(`/api/jobs/${id}/${action}`, { method: "POST", body: JSON.stringify(body ?? {}) });
+
+export function pauseLabel(job: Job, pending = false): string {
+  const pausing = pending || (job.status === "running" && job.pause_requested);
+  if (!pausing) return "Pause";
+  if (job.model === "seg" && !job.simulated) return "Pausing after epoch…";
+  return "Pausing…";
+}
+
+export function cancelLabel(job: Job, pending = false): string {
+  if (pending || (job.status === "running" && job.cancel_requested)) return "Cancelling…";
+  return "Cancel";
+}
 
 export function formatEta(seconds: number | null): string {
   if (seconds == null || !Number.isFinite(seconds)) return "—";

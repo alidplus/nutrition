@@ -174,3 +174,11 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Checks:** `cd ml && .venv/bin/python -m pytest tests -q` → **27 passed in 5.70 s**. `enqueue-baseline` without `--confirm-real` exits with the safety message. `--dry-run --sanity-check` plans 1-epoch seg + volume jobs. **No training was started.** The SSD cache is not on this machine, so the exporter was tested on tiny synthetic masks only.
 - **Decisions:** D-015 resolved (keep YOLO11n-seg for v1 / academic / demo).
 - **Next:** on the laptop, rebuild the cache if needed, export YOLO labels, start the dashboard without `--demo`, enqueue a 1-epoch sanity job, then the full baseline.
+
+## J-022 - 2026-12-19 23:59 (Asia/Tehran) - queue retry, pause feedback, failed-job error display
+- **Objective:** make a failed queue job retryable, make Pause look like it took effect (especially Stage-1 YOLO, which pauses at epoch end), and show the failure reason on the dashboard.
+- **What was wrong:** Pause on a running job only set `pause_requested`. The dashboard never read that flag, so the button stayed labelled Pause and clickable until the worker actually stopped. YOLO can sit in that state until the current epoch ends. A failed job had no Retry control, and the error string was easy to miss.
+- **Change:** `Store.retry` / `POST /api/jobs/{id}/retry` / CLI `retry <job_id>` requeue a failed job. No checkpoint → progress counters reset. Checkpoint present → resume stays possible. Pause and cancel flags are JSON booleans; the UI disables Pause while the request is in flight or `pause_requested` is true, and labels it `Pausing after epoch…` for YOLO. The run view shows `error` and the latest `traceback` event. Queue and history list the error under a failed job name.
+- **Checks:** `cd ml && .venv/bin/python -m pytest tests -q` → **35 passed in 13.65 s**. `cd dashboard && npm run build` succeeded. Pause backend: existing YOLO epoch-end callback test, plus a synthetic volume job that paused after the current step and kept `resume.pt`. **No real-dataset training was started.**
+- **Decisions:** D-045.
+- **Next:** same as J-021.

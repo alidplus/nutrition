@@ -7,7 +7,7 @@ import { Chart, type Series } from "./Chart";
 
 const COLORS = ["var(--chart-loss)", "var(--chart-mae)", "var(--syn)", "var(--bad)"];
 
-export function HistoryView({ jobs }: { jobs: Job[] }) {
+export function HistoryView({ jobs, onSelect }: { jobs: Job[]; onSelect?: (id: string) => void }) {
   const done = jobs.filter((job) => job.status === "completed" || job.status === "failed" || job.status === "cancelled");
   const [picked, setPicked] = useState<string[]>([]);
   const queries = useQueries({
@@ -39,7 +39,32 @@ export function HistoryView({ jobs }: { jobs: Job[] }) {
           );
         },
       }),
-      helper.accessor("name", { header: "Run" }),
+      helper.accessor("name", {
+        header: "Run",
+        cell: (info) => {
+          const job = info.row.original;
+          return (
+            <div>
+              {onSelect ? (
+                <button className="link" type="button" onClick={() => onSelect(job.id)}>
+                  {info.getValue()}
+                </button>
+              ) : (
+                info.getValue()
+              )}
+              {job.status === "failed" && job.error && (
+                <p className="job-error" title={job.error}>{job.error}</p>
+              )}
+            </div>
+          );
+        },
+      }),
+      helper.accessor("status", {
+        header: "Status",
+        cell: (info) => (
+          <span className={`chip ${info.getValue() === "failed" ? "fail" : ""}`}>{info.getValue()}</span>
+        ),
+      }),
       helper.accessor("record", {
         header: "Record",
         cell: (info) => <span className={`chip ${info.getValue() === "simulated" ? "sim" : info.getValue() === "synthetic" ? "syn" : ""}`}>{info.getValue().toUpperCase()}</span>,
@@ -56,7 +81,7 @@ export function HistoryView({ jobs }: { jobs: Job[] }) {
       helper.accessor("seed", { header: "Seed" }),
       helper.accessor("created_at", { header: "Queued", cell: (info) => formatWhen(info.getValue()) }),
     ];
-  }, [picked]);
+  }, [onSelect, picked]);
 
   const table = useReactTable({ data: done, columns, getCoreRowModel: getCoreRowModel() });
   const series: Series[] = picked.map((id, index) => {
