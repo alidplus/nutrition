@@ -3,6 +3,7 @@
 Phase 2 (approved by Ali on 2026-12-15). Reads the delivered dataset READ-ONLY
 (`/run/media/ali/STORAGE/nutrition/labeled`, never written) and writes:
 
+    ml/data_manifest/containers.csv             6 physical containers and verified dimensions (mm)
     ml/data_manifest/dishes.csv                 one row per dish (Excel labels + overrides)
     ml/data_manifest/images.csv                 one row per photo in the dish raw / annotated folders
     ml/data_manifest/overrides.csv              every correction, with reason and decision id
@@ -15,6 +16,7 @@ Phase 2 (approved by Ali on 2026-12-15). Reads the delivered dataset READ-ONLY
 CLI (from ml/):
     .venv/bin/python -m nutrition_ml.data.build_v1 manifest
     .venv/bin/python -m nutrition_ml.data.build_v1 splits
+    .venv/bin/python -m nutrition_ml.data.build_v1 loco
     .venv/bin/python -m nutrition_ml.data.build_v1 cache --sizes 1024 640 [--include-raw]
     .venv/bin/python -m nutrition_ml.data.build_v1 validate
     .venv/bin/python -m nutrition_ml.data.build_v1 all
@@ -143,6 +145,84 @@ def parse_mask_name(name: str) -> dict:
 
 CONTAINER_TAGS = {"GRAY PLATE": ("plate", "gray"), "PINK PLATE": ("plate", "pink"),
                   "BLACK PLATE": ("plate", "black"), "BLACK BOWL": ("bowl", "black")}
+STEW_FOODS = {"GHORMEH", "GHEIMEH"}
+RICE_FOODS = {"POLO", "ESTAMBOLI"}
+# Canonical physical containers (Ali, 2026-12-19). Dimensions in millimetres.
+# plate_height_mm / bowl_height_mm keep the outer height for compatibility with the earlier TODO columns.
+CONTAINERS = [
+    {"container_id": "stew_gray_plate", "dish_group": "stew", "container_type": "plate", "color": "gray",
+     "diameter_mm": 180.0, "inner_depth_mm": 26.0, "outer_height_mm": 31.0, "hollow_arc_mm": 196.0,
+     "outer_bottom_diameter_mm": 88.0, "rim_thickness_mm": None},
+    {"container_id": "stew_pink_plate", "dish_group": "stew", "container_type": "plate", "color": "pink",
+     "diameter_mm": 228.0, "inner_depth_mm": 26.0, "outer_height_mm": 34.0, "hollow_arc_mm": 244.0,
+     "outer_bottom_diameter_mm": 110.0, "rim_thickness_mm": None},
+    {"container_id": "stew_black_bowl", "dish_group": "stew", "container_type": "bowl", "color": "black",
+     "diameter_mm": 149.0, "inner_depth_mm": 47.0, "outer_height_mm": 55.0, "hollow_arc_mm": 190.0,
+     "outer_bottom_diameter_mm": 65.0, "rim_thickness_mm": 2.0},
+    {"container_id": "rice_gray_plate", "dish_group": "rice", "container_type": "plate", "color": "gray",
+     "diameter_mm": 239.0, "inner_depth_mm": 13.0, "outer_height_mm": 20.0, "hollow_arc_mm": 245.0,
+     "outer_bottom_diameter_mm": 141.0, "rim_thickness_mm": None},
+    {"container_id": "rice_pink_plate", "dish_group": "rice", "container_type": "plate", "color": "pink",
+     "diameter_mm": 255.0, "inner_depth_mm": 15.0, "outer_height_mm": 21.5, "hollow_arc_mm": 263.0,
+     "outer_bottom_diameter_mm": 147.0, "rim_thickness_mm": None},
+    {"container_id": "rice_black_plate", "dish_group": "rice", "container_type": "plate", "color": "black",
+     "diameter_mm": 245.0, "inner_depth_mm": 19.0, "outer_height_mm": 26.0, "hollow_arc_mm": 257.0,
+     "outer_bottom_diameter_mm": 170.0, "rim_thickness_mm": 5.0},
+]
+CONTAINER_BY_ID = {c["container_id"]: c for c in CONTAINERS}
+CONTAINER_COLS = ["container_id", "dish_group", "container_type", "color", "diameter_mm", "inner_depth_mm",
+                  "outer_height_mm", "hollow_arc_mm", "outer_bottom_diameter_mm", "rim_thickness_mm"]
+
+
+def dish_group(food: str) -> str:
+    """Stew containers hold GHORMEH/GHEIMEH; rice containers hold POLO/ESTAMBOLI (D-044)."""
+    if food in STEW_FOODS:
+        return "stew"
+    if food in RICE_FOODS:
+        return "rice"
+    raise ValueError(f"unknown food class for container mapping: {food}")
+
+
+def physical_container_id(food: str, color: str, ctype: str) -> str:
+    """Map a mask colour/type plus the food group onto one of the 6 physical container ids."""
+    if not color or not ctype:
+        return ""
+    cid = f"{dish_group(food)}_{color}_{ctype}"
+    if cid not in CONTAINER_BY_ID:
+        raise ValueError(f"no physical container for food={food} color={color} type={ctype}")
+    return cid
+
+
+def container_dimension_fields(container_id: str) -> dict:
+    """Unified millimetre columns plus the older plate_*/bowl_* compatibility columns."""
+    empty = {"plate_diameter_mm": None, "plate_height_mm": None, "bowl_diameter_mm": None, "bowl_height_mm": None,
+             "container_diameter_mm": None, "container_inner_depth_mm": None, "container_outer_height_mm": None,
+             "container_hollow_arc_mm": None, "container_outer_bottom_diameter_mm": None,
+             "container_rim_thickness_mm": None, "container_dimensions_status": ""}
+    spec = CONTAINER_BY_ID.get(container_id)
+    if spec is None:
+        return empty
+    fields = {
+        "plate_diameter_mm": None, "plate_height_mm": None, "bowl_diameter_mm": None, "bowl_height_mm": None,
+        "container_diameter_mm": spec["diameter_mm"],
+        "container_inner_depth_mm": spec["inner_depth_mm"],
+        "container_outer_height_mm": spec["outer_height_mm"],
+        "container_hollow_arc_mm": spec["hollow_arc_mm"],
+        "container_outer_bottom_diameter_mm": spec["outer_bottom_diameter_mm"],
+        "container_rim_thickness_mm": spec["rim_thickness_mm"],
+        "container_dimensions_status": "verified",
+    }
+    if spec["container_type"] == "plate":
+        fields["plate_diameter_mm"] = spec["diameter_mm"]
+        fields["plate_height_mm"] = spec["outer_height_mm"]
+    else:
+        fields["bowl_diameter_mm"] = spec["diameter_mm"]
+        fields["bowl_height_mm"] = spec["outer_height_mm"]
+    return fields
+
+
+def write_containers() -> None:
+    write_csv(MANIFEST_DIR / "containers.csv", CONTAINERS, CONTAINER_COLS)
 
 
 def tag_role(tag: str | None, food: str) -> str:
@@ -464,7 +544,10 @@ DISH_COLS = ["dish_id", "food_class", "food_id", "batch_group", "replicate", "co
              "ratio_vol3_over_vol1", "source", "excel_labeled_pictures", "n_raw_photos", "n_annotated_photos",
              "n_annotated_both_masks", "n_broken_files", "excluded", "exclude_reason", "use_for_segmentation",
              "use_for_volume_visual", "use_for_volume_real",
-             "plate_diameter_mm", "plate_height_mm", "bowl_diameter_mm", "bowl_height_mm", "container_dimensions_status"]
+             "plate_diameter_mm", "plate_height_mm", "bowl_diameter_mm", "bowl_height_mm",
+             "container_diameter_mm", "container_inner_depth_mm", "container_outer_height_mm",
+             "container_hollow_arc_mm", "container_outer_bottom_diameter_mm", "container_rim_thickness_mm",
+             "container_dimensions_status"]
 IMAGE_COLS = ["image_id", "dish_id", "batch_group", "food_class", "rel_path", "folder_role", "raw_counterpart_rel_path",
               "photo_kind", "view", "height", "approx_elevation_deg", "shot_idx", "annotated", "has_food_mask",
               "has_container_mask", "food_mask_path", "container_mask_path", "food_mask_source", "container_mask_source",
@@ -561,7 +644,7 @@ def build_manifest(workers: int = 3) -> dict:
         x = xl[dish]
         if ccolor and ccolor != x["plate_color"]:
             mask_log.append({"dish": dish, "issue": "container_color_differs_from_excel", "detail": f"{ctag} vs {x['plate_color']}"})
-        container = f"{ccolor}_{ctype}" if ctype else ""
+        container = physical_container_id(food, ccolor, ctype)
 
         excl = dish in EXCLUDED_DISHES
         weight = x["weight_g"]
@@ -677,8 +760,7 @@ def build_manifest(workers: int = 3) -> dict:
             "excluded": int(excl), "exclude_reason": EXCLUDED_DISHES[dish][0] if excl else "",
             "use_for_segmentation": int(not excl),
             "use_for_volume_visual": int(not excl and v1 is not None), "use_for_volume_real": int(not excl and v3 is not None),
-            "plate_diameter_mm": None, "plate_height_mm": None, "bowl_diameter_mm": None, "bowl_height_mm": None,
-            "container_dimensions_status": "TODO: pending from Ali (D-029)"})
+            **container_dimension_fields(container)})
 
     image_rows.sort(key=lambda r: (FOODS.index(r["food_class"]), nat(r["dish_id"]), r["folder_role"] != "annotated", nat(r["rel_path"])))
     ids = Counter(r["image_id"] for r in image_rows)
@@ -687,6 +769,7 @@ def build_manifest(workers: int = 3) -> dict:
         raise SystemExit(f"duplicate image_id: {dup[:5]}")
 
     build_overrides(overrides, dish_rows, image_rows, xl, ignored, mask_log)
+    write_containers()
     write_csv(MANIFEST_DIR / "dishes.csv", dish_rows, DISH_COLS)
     write_csv(MANIFEST_DIR / "images.csv", image_rows, IMAGE_COLS, gzip_copy=True)
     write_csv(MANIFEST_DIR / "overrides.csv", overrides, OVERRIDE_COLS)
@@ -794,9 +877,10 @@ def build_overrides(out, dish_rows, image_rows, xl, ignored, mask_log):
     add("privacy", "", f"Excel column 'source' ({len(ns)} of {len(xl)} dishes held a value other than self_cooked/other_person)", "source",
         "raw Excel values (private; may name a person or place)", "self_cooked / other_person",
         "public outputs show only self_cooked or other_person; raw values are not written anywhere in git", "D-030", "Ali")
-    # plate dimensions
-    add("pending", "", "dishes.csv columns plate_diameter_mm, plate_height_mm, bowl_diameter_mm, bowl_height_mm", "container dimensions",
-        "", "empty (TODO)", "container dimensions pending from Ali; nullable placeholders", "D-029", "Ali (pending)")
+    # plate dimensions (D-029 resolved 2026-12-19; 6 physical containers, D-044)
+    add("label", "", "containers.csv and dishes.csv container dimension columns", "container dimensions",
+        "empty (TODO); 4 colour/type labels", "verified millimetre dimensions; 6 physical container ids",
+        "Ali provided confirmed measurements for the 6 distinct stew/rice containers", "D-029", "Ali")
 
 
 # ----------------------------------------------------------------------------- splits
@@ -881,27 +965,12 @@ def _optimise(groups: pd.DataFrame, parts: list[str], targets: dict, seed: int, 
     return {g: parts[p] for g, p in zip(gl, best)}
 
 
-def build_splits(seed: int = SEED) -> None:
+def build_loco(seed: int = SEED) -> None:
+    """Leave-one-container-out: test = dishes of the held-out container; rest split 85/15 by batch_group."""
     dishes = pd.read_csv(MANIFEST_DIR / "dishes.csv", dtype=str, keep_default_na=False)
     groups = _group_table(dishes)
     if not (groups["consistent"] == 1).all():
         raise SystemExit("a/b batch groups with different food/container/weight: " + str(groups[groups.consistent != 1]))
-    folds = [f"fold{k}" for k in range(N_FOLDS)]
-    cv = _optimise(groups, folds, {f: 1 / N_FOLDS for f in folds}, seed)
-    fixed = _optimise(groups, ["train", "val", "test"], FIXED_FRACTIONS, seed + 1)
-    rows = []
-    gmap = groups.set_index("batch_group")
-    for _, d in dishes.iterrows():
-        g = d["batch_group"]
-        excl = int(d["excluded"])
-        rows.append({"dish_id": d["dish_id"], "batch_group": g, "food_class": d["food_class"], "container": d["container"],
-                     "weight_g": d["weight_g"], "excluded": excl,
-                     "cv_fold": "" if excl else int(cv[g][4:]),
-                     "fixed_split": "excluded" if excl else fixed[g]})
-    rows.sort(key=lambda r: nat(r["dish_id"]))
-    write_csv(MANIFEST_DIR / "splits.csv", rows, ["dish_id", "batch_group", "food_class", "container", "weight_g", "excluded",
-                                                  "cv_fold", "fixed_split"])
-    # leave-one-container-out: test = dishes of the held-out container; the rest is split into train/val by batch_group
     loco = []
     for cont in sorted(groups["container"].unique()):
         rest = groups[groups["container"] != cont].reset_index(drop=True)
@@ -918,6 +987,28 @@ def build_splits(seed: int = SEED) -> None:
     loco.sort(key=lambda r: (r["held_out_container"], nat(r["dish_id"])))
     write_csv(MANIFEST_DIR / "leave_one_container_out.csv", loco,
               ["held_out_container", "dish_id", "batch_group", "food_class", "container", "weight_g", "role"])
+
+
+def build_splits(seed: int = SEED) -> None:
+    dishes = pd.read_csv(MANIFEST_DIR / "dishes.csv", dtype=str, keep_default_na=False)
+    groups = _group_table(dishes)
+    if not (groups["consistent"] == 1).all():
+        raise SystemExit("a/b batch groups with different food/container/weight: " + str(groups[groups.consistent != 1]))
+    folds = [f"fold{k}" for k in range(N_FOLDS)]
+    cv = _optimise(groups, folds, {f: 1 / N_FOLDS for f in folds}, seed)
+    fixed = _optimise(groups, ["train", "val", "test"], FIXED_FRACTIONS, seed + 1)
+    rows = []
+    for _, d in dishes.iterrows():
+        g = d["batch_group"]
+        excl = int(d["excluded"])
+        rows.append({"dish_id": d["dish_id"], "batch_group": g, "food_class": d["food_class"], "container": d["container"],
+                     "weight_g": d["weight_g"], "excluded": excl,
+                     "cv_fold": "" if excl else int(cv[g][4:]),
+                     "fixed_split": "excluded" if excl else fixed[g]})
+    rows.sort(key=lambda r: nat(r["dish_id"]))
+    write_csv(MANIFEST_DIR / "splits.csv", rows, ["dish_id", "batch_group", "food_class", "container", "weight_g", "excluded",
+                                                  "cv_fold", "fixed_split"])
+    build_loco(seed)
 
 
 # ----------------------------------------------------------------------------- cache
@@ -1088,7 +1179,7 @@ def validate(check_cache=True) -> list[dict]:
     # photos: split is defined per dish, so all photos of a dish share it; check every image's dish is in splits
     orphan = set(images.dish_id) - set(splits.dish_id)
     rec("T3 no batch_group (a/b pair) or dish crosses splits", not viol and not orphan,
-        f"{splits.batch_group.nunique()} batch groups checked in cv_fold, fixed_split and 4 LOCO protocols; violations {viol[:5]}; images with unknown dish {len(orphan)}")
+        f"{splits.batch_group.nunique()} batch groups checked in cv_fold, fixed_split and {loco.held_out_container.nunique()} LOCO protocols; violations {viol[:5]}; images with unknown dish {len(orphan)}")
 
     # T4 no excluded or broken file in the splits
     used_dishes = set(splits[splits.excluded == "0"].dish_id)
@@ -1158,7 +1249,7 @@ def validate(check_cache=True) -> list[dict]:
 # ----------------------------------------------------------------------------- CLI
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("step", choices=["manifest", "splits", "cache", "validate", "all"])
+    ap.add_argument("step", choices=["manifest", "splits", "loco", "cache", "validate", "all"])
     ap.add_argument("--sizes", nargs="+", type=int, default=[1024, 640])
     ap.add_argument("--include-raw", action="store_true", help="also cache raw unannotated photos (off by default)")
     ap.add_argument("--workers", type=int, default=3)
@@ -1169,6 +1260,8 @@ def main(argv=None):
         build_manifest(a.workers)
     if a.step in ("splits", "all"):
         build_splits(a.seed)
+    if a.step == "loco":
+        build_loco(a.seed)
     if a.step in ("cache", "all"):
         print(json.dumps(build_cache(a.sizes, a.include_raw, a.workers)))
     if a.step in ("validate", "all"):

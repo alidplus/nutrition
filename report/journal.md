@@ -138,3 +138,26 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - Validation: 9/9 PASS (files exist, mask sizes, no group crosses splits, no excluded/broken files in splits, class counts = Excel, mask completeness, source privacy, cache).
 - New findings: misfiled `GHORMEH-11b-annonated/ghormeh-225-back-A (3).jpg` (copy of a GHORMEH-12a photo, excluded, proposed D-039); GHEIMEH-12b `top (18)` has no container mask; POLO-5 `left-A (7)` food mask saved under a wrong name (recovered from the zip); manifest-only organisation and cache location recorded as proposed D-040 and D-041.
 - Record: `experiments/EXP-005_v1_dataset_build/`. Private overlays: `report/private/EXP-005_v1_dataset_build/`.
+
+## J-020 - 2026-12-19 22:59 (Asia/Tehran) - six physical containers and verified dimensions
+- **Objective:** record Ali's confirmed container set and millimetre measurements, and update the organised v1 manifest. **No training was run.** The HDD was not mounted on this machine, so the committed CSVs were updated in place; `build_v1.py` now emits the same 6-container schema on a future rebuild.
+- **Ali's confirmation:** stews (`GHORMEH`, `GHEIMEH`) and rice (`POLO`, `ESTAMBOLI`) do **not** share the gray or pink plates. There are 6 physical containers. D-029 is resolved; D-044 records the split into 6 ids.
+- **Canonical table** `ml/data_manifest/containers.csv` (mm):
+
+  | container_id | type | colour | diameter | inner depth | outer height | hollow arc | outer bottom diameter | rim thickness |
+  |---|---|---|---|---|---|---|---|---|
+  | stew_gray_plate | plate | gray | 180.0 | 26.0 | 31.0 | 196.0 | 88.0 | (none) |
+  | stew_pink_plate | plate | pink | 228.0 | 26.0 | 34.0 | 244.0 | 110.0 | (none) |
+  | stew_black_bowl | bowl | black | 149.0 | 47.0 | 55.0 | 190.0 | 65.0 | 2.0 |
+  | rice_gray_plate | plate | gray | 239.0 | 13.0 | 20.0 | 245.0 | 141.0 | (none) |
+  | rice_pink_plate | plate | pink | 255.0 | 15.0 | 21.5 | 263.0 | 147.0 | (none) |
+  | rice_black_plate | plate | black | 245.0 | 19.0 | 26.0 | 257.0 | 170.0 | 5.0 |
+
+  Rim thickness was noted by Ali as unimportant. Compatibility columns `plate_height_mm` / `bowl_height_mm` store the **outer** height.
+- **Dish mapping (96 dishes):** rice_black_plate 14, rice_gray_plate 15, rice_pink_plate 15, stew_black_bowl 18, stew_gray_plate 17, stew_pink_plate 17 (including excluded GHORMEH-17b). `images.csv.gz` has no `container` column, so it was left unchanged.
+- **Fixed split kept from EXP-005** (only the `container` labels changed). Used dishes per container, train/val/test: rice_black_plate 10/2/2, rice_gray_plate 11/2/2, rice_pink_plate 11/2/2, stew_black_bowl 13/2/3, stew_gray_plate 12/3/2, stew_pink_plate 12/2/2. Totals remain 69/13/13. Every fixed part still contains all 6 containers. 5-fold CV assignments were also kept.
+- **Leave-one-container-out regenerated** with seed 42 (`build_v1 loco`): 6 folds, 576 rows. GHORMEH-17b stays `excluded` in every fold. Test sizes equal the used-dish counts above (14/15/15/18/17/16). No `batch_group` is split across train/val/test.
+- **Checks:** `cd ml && .venv/bin/python -m pytest tests -q` → **16 passed in 11.96 s** (12 previous queue/dashboard tests + 4 container-manifest tests).
+- **Decisions:** D-029 resolved; D-044.
+- **Open:** a full `build_v1 splits` re-run would re-optimise CV/fixed assignments with the 6 container labels; the committed `splits.csv` keeps the EXP-005 assignments on purpose.
+- **Next:** training is still not started.

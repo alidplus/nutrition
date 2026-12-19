@@ -10,7 +10,7 @@ nutritionist; the final deliverable is an organised set of records plus a report
 
 **v1 scope (current)**
 - 4 Iranian foods: `polo` (پلو), `ghormeh` (قورمه), `gheymeh` (قیمه), `estamboli` (استانبولی).
-- 6 plate types = 3 colours x 2 plate shapes/types (placeholder ids `color1_type1` ... `color3_type2` until the real ones are known).
+- 6 physical containers: stew `stew_gray_plate`, `stew_pink_plate`, `stew_black_bowl` and rice `rice_gray_plate`, `rice_pink_plate`, `rice_black_plate` (verified dimensions in `ml/data_manifest/containers.csv`).
 - Input: **1 photo (K=1) or several photos (K>=2) of the same dish**; the model must work for both.
 - Output: detected food class + estimated **volume in mL**.
 - Data: Ali's own dataset (>3,000 photos with measured volume, food names, dish and food masks) - **not received yet**.
@@ -41,7 +41,7 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
     v1/                       (not used) the organised v1 manifest lives in the repo instead: ml/data_manifest/
 ```
 **Organised v1 dataset (built 2026-12-15, EXP-005; no training yet):**
-- Manifest (tracked in git): `ml/data_manifest/` - `dishes.csv` (one row per dish), `images.csv.gz` (one row per photo; the plain
+- Manifest (tracked in git): `ml/data_manifest/` - `containers.csv` (6 physical containers), `dishes.csv` (one row per dish), `images.csv.gz` (one row per photo; the plain
   `images.csv` is written too but gitignored because it is about 6 MB), `overrides.csv`, `splits.csv` (5-fold CV + fixed train/val/test,
   grouped by `batch_group`), `leave_one_container_out.csv`, `aux_photos.csv`, `ignored_files.csv`, `mask_pairing_log.csv`.
 - SSD cache (gitignored, rebuildable): `ml/cache/v1_1024/` and `ml/cache/v1_640/` (annotated images + masks, EXIF-rotated), plus
@@ -55,7 +55,7 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
   .venv/bin/python -m nutrition_ml.data.build_v1 validate
   zcat data_manifest/images.csv.gz > data_manifest/images.csv    # if only the .gz is present after a fresh clone
   ```
-- Container dimensions (`plate_diameter_mm` etc. in `dishes.csv`) are empty TODO fields until Ali provides them.
+- Container dimensions are verified (Ali, 2026-12-19): millimetre columns in `containers.csv` and `dishes.csv`; `container_dimensions_status=verified`.
 
 **Data location and limits:** the HDD partition is **vfat/FAT32**: max **4 GB per file**, **no symlinks**, no Unix permissions.
 Keep checkpoints and archives < 4 GB there (checkpoints normally live in `ml/runs/` on the SSD). It must be mounted
