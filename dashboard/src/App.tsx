@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { cancelLabel, createJob, fetchGpu, fetchJobs, pauseLabel, postAction, type JobAction } from "./api";
 import { HistoryView } from "./components/HistoryView";
 import { NewJobDialog } from "./components/NewJobDialog";
+import { PilotView } from "./components/PilotView";
 import { QueueBoard } from "./components/QueueBoard";
 import { RunView } from "./components/RunView";
 import type { GpuReading, Job, JobDraft } from "./types";
@@ -113,6 +114,7 @@ export function App() {
         <TabList className="tabs">
           <Tab className="tab">Queue</Tab>
           <Tab className="tab">History</Tab>
+          <Tab className="tab">Pilot</Tab>
         </TabList>
         <TabPanels>
           <TabPanel>
@@ -200,6 +202,9 @@ export function App() {
           </TabPanel>
           <TabPanel>
             <HistoryView jobs={list} onSelect={setSelectedId} />
+          </TabPanel>
+          <TabPanel>
+            <PilotView />
           </TabPanel>
         </TabPanels>
       </TabGroup>

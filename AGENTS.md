@@ -19,6 +19,7 @@ nutritionist; the final deliverable is an organised set of records plus a report
 - Later versions: add weight and nutrition (calories/macros). Nothing for these is built yet.
 - **Out of scope for now:** the product server, the product client, DevOps. Do not start them unless Ali asks.
   The local training dashboard (`dashboard/` + `python -m nutrition_ml.dashboard`) is a demo-day screen for the queue, not that product.
+  The local **pilot inference** tool (`python -m nutrition_ml.pilot`, `scripts/dev_pilot.sh`, UI at `http://127.0.0.1:8766`) is for testing the trained model on photos. It is not the product server.
 
 ## 2. Folder map
 ```
@@ -26,7 +27,7 @@ nutrition-ai/                 repo root (git, public: github.com/alidplus/nutrit
   AGENTS.md  CLAUDE.md        this guide
   ml/                         ALL machine-learning code (uv project) - see ml/AGENTS.md
     configs/v1.yaml           classes, paths, hyper-parameters
-    src/nutrition_ml/         geometry, dataset, models, training, export, queue, dashboard API
+    src/nutrition_ml/         geometry, dataset, models, training, export, queue, dashboard API, pilot inference
     scripts/                  smoke_test.py, bench_latency.py
     scripts/report/           scripts that generate every report CSV/figure
   dashboard/                  local React + Vite screen for the queue (no auth)
@@ -84,6 +85,15 @@ cd .. && scripts/dev_dashboard.sh                   # real queue: API :8765, Vit
 ```
 
 Open `http://127.0.0.1:5173`. Without `--demo` the dashboard uses `ml/runs/queue/queue.sqlite`. `--demo` seeds simulated jobs only when the demo database is empty. On the laptop, leave `train.amp` at `auto` (fp32 on the GTX 1050). The queue records the CPU governor and still trains if it is not `performance`; do not quote those timings as official benchmarks (rule 10). Submit a real manifest job only when training is supposed to start.
+
+**Pilot inference (testing only)** — design: `report/design/pilot_inference.md`
+
+```bash
+cd ml && ~/.local/bin/uv sync --all-groups     # once
+cd .. && scripts/dev_pilot.sh                  # API + UI on 127.0.0.1:8766, default device CPU
+```
+
+Open `http://127.0.0.1:8766`. This process does not start the training worker. Default Stage 2 checkpoint: `ml/runs/queue/jobs/job_bdea80829d/best.pt`. Stage 1 weights are configurable; after the `job_b6a84f99db` continuation finishes, point `--seg-weights` at `ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt`. The dashboard Pilot tab talks to port 8766.
 
 **GPU notes (important)**
 - GPU = NVIDIA **GTX 1050, 4 GB, Pascal sm_61**. Newer PyTorch CUDA 12.8+ wheels dropped Pascal -> **stay on torch 2.6.0 + cu124**

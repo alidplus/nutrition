@@ -12,6 +12,8 @@ Status on 2026-12-20: GTX 1050 speed measurements for the two baseline stages ar
 
 Status on 2026-12-20 (later): Stage 1 job `baseline-seg-v1` (`job_b6a84f99db`) paused at epoch 82 of 100 and then failed on resume (J-024). Ultralytics 8.4.225 had stripped the pause checkpoint, and resume called `train(resume=True)` without the project dataset, so YOLO fell back to `coco8-seg.yaml`. Pause now keeps a resumable checkpoint; resume uses `cache/yolo_seg_v1_640/data.yaml`; a stripped checkpoint is refused. The epoch 82 weights can continue the remaining 18 epochs from weights only (D-048). That continuation was not run.
 
+Status on 2026-12-20 (pilot): a local testing API and UI run Stage 1 + Stage 2 on uploaded photos (J-025, D-049, `design/pilot_inference.md`). Real volume (vol3) is not computed. Real laptop checkpoints were not present in the environment that built the tool.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -30,6 +32,7 @@ Status on 2026-12-20 (later): Stage 1 job `baseline-seg-v1` (`job_b6a84f99db`) p
 | EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
 | EXP-006 GTX 1050 baseline speed (Stage 1 AMP / Stage 2 fp32) | [experiments/EXP-006_gtx1050_baseline_speed/](experiments/EXP-006_gtx1050_baseline_speed/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
+| Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
 | Curated tables | [tables/](tables/) |
 | Key tables as Excel workbook | [workbook.xlsx](workbook.xlsx) (sheet `index` lists the source CSV of each sheet) |

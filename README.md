@@ -6,6 +6,7 @@ Status: research prototype. Infrastructure, a Nutrition5k audit and pipeline smo
 
 - `ml/` - training and export code (Python, uv), including the local job queue. See `ml/README.md`.
 - `dashboard/` - local React screen for that queue. `scripts/dev_dashboard.sh` starts the real queue; pass `--demo` for simulated jobs on a separate database.
+- Pilot testing: `scripts/dev_pilot.sh` starts a local API and UI on `http://127.0.0.1:8766` so photos can be run through Stage 1 + Stage 2. Testing only; not the product server. See `report/design/pilot_inference.md`.
 - `report/` - the academic research record: journal, design decisions, dataset cards, experiments with raw CSVs, figures and a workbook. Start at [`report/README.md`](report/README.md).
 - `AGENTS.md` - project rules and conventions (for humans and coding agents).
 

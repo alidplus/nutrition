@@ -8,6 +8,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": "http://127.0.0.1:8765",
+      "/pilot-api": {
+        target: "http://127.0.0.1:8766",
+        rewrite: (path) => path.replace(/^\/pilot-api/, "/api"),
+      },
     },
   },
   preview: {
@@ -15,6 +19,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": "http://127.0.0.1:8765",
+      "/pilot-api": {
+        target: "http://127.0.0.1:8766",
+        rewrite: (path) => path.replace(/^\/pilot-api/, "/api"),
+      },
     },
   },
 });

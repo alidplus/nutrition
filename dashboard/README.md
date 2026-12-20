@@ -11,4 +11,6 @@ scripts/dev_dashboard.sh --demo    # simulated jobs at ml/runs/queue/demo.sqlite
 
 Open `http://127.0.0.1:5173`. The default script starts one worker against the real queue and does not seed demo jobs. `--demo` uses a separate database and seeds simulated jobs when that database is empty. Simulated curves and plate drawings are labeled **SIMULATED**. They are not measurements.
 
-`npm run build` typechecks and writes `dist/` (gitignored). The dev server proxies `/api` to port 8765.
+`npm run build` typechecks and writes `dist/` (gitignored). The dev server proxies `/api` to port 8765 and `/pilot-api` to the pilot API on port 8766.
+
+The **Pilot** tab uploads photos to that local testing API. Start it separately with `scripts/dev_pilot.sh`. The standalone pilot UI is `http://127.0.0.1:8766` and does not need this dashboard.
