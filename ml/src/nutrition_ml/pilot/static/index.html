@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pilot inference</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #16130f;
+      --bg-elev: #221e18;
+      --bg-inset: #100e0b;
+      --ink: #f6f0e6;
+      --muted: #cbbda8;
+      --faint: #8d8070;
+      --line: #3c342b;
+      --accent: #e4a45c;
+      --accent-ink: #2a1a09;
+      --good: #c5ddb4;
+      --bad: #efb0a2;
+      --sans: "Segoe UI", sans-serif;
+      --serif: Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: 2.4rem; margin: 0 0 8px; }
+    .lede { color: var(--muted); margin: 0 0 18px; max-width: 42rem; }
+    .banner {
+      border: 1px solid #6a5428;
+      background: #2a2418;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .banner strong { letter-spacing: 0.08em; font-size: 0.78rem; }
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label { display: block; color: var(--muted); margin-bottom: 8px; }
+    input[type=file] { width: 100%; }
+    .btn {
+      margin-top: 12px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .error { color: var(--bad); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .facts dt { color: var(--faint); font-size: 0.78rem; }
+    .facts dd { margin: 2px 0 0; font-family: var(--mono); }
+    .views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    figure { margin: 0; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 8px 10px 10px; color: var(--muted); font-size: 0.88rem; }
+    .note { color: var(--muted); }
+    @media (max-width: 720px) {
+      .facts, .views { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pilot inference</h1>
+    <p class="lede">Upload one to four photos of the same dish. This local page is for testing the trained model. It is not the product app.</p>
+    <div class="banner">
+      <strong>TESTING ONLY</strong>
+      <p class="note">The volume shown is visual volume (vol1). Real volume (vol3) is not computed.</p>
+    </div>
+    <section class="panel">
+      <form id="form">
+        <label for="files">Photos of one dish (maximum 4)</label>
+        <input id="files" name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        <button class="btn" id="run" type="submit">Predict volume</button>
+      </form>
+      <p id="status" class="note"></p>
+      <p id="error" class="error" hidden></p>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Result</h2>
+      <dl class="facts" id="facts"></dl>
+      <p class="note" id="real-note"></p>
+      <div class="views" id="views"></div>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById("form");
+    const filesInput = document.getElementById("files");
+    const runBtn = document.getElementById("run");
+    const statusEl = document.getElementById("status");
+    const errorEl = document.getElementById("error");
+    const resultEl = document.getElementById("result");
+    const factsEl = document.getElementById("facts");
+    const viewsEl = document.getElementById("views");
+    const realNote = document.getElementById("real-note");
+
+    fetch("/api/health").then((r) => r.json()).then((h) => {
+      statusEl.textContent = "Device " + h.device + " · Stage 1 " + (h.seg_checkpoint_present ? "ready" : "checkpoint missing")
+        + " · Stage 2 " + (h.volume_checkpoint_present ? "ready" : "checkpoint missing");
+    }).catch(() => {
+      statusEl.textContent = "The pilot API is not reachable.";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      resultEl.hidden = true;
+      const files = Array.from(filesInput.files || []);
+      if (!files.length) {
+        errorEl.hidden = false;
+        errorEl.textContent = "Choose one or more photos.";
+        return;
+      }
+      if (files.length > 4) {
+        errorEl.hidden = false;
+        errorEl.textContent = "Too many views: maximum is 4.";
+        return;
+      }
+      const body = new FormData();
+      files.forEach((file) => body.append("files", file));
+      runBtn.disabled = true;
+      statusEl.textContent = "Running Stage 1 and Stage 2…";
+      try {
+        const response = await fetch("/api/predict", { method: "POST", body });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.detail || response.statusText);
+        }
+        factsEl.innerHTML = [
+          ["Food", payload.food_class + (payload.food_confidence != null ? " · " + payload.food_confidence.toFixed(2) : "")],
+          ["Plate", payload.plate_type + (payload.plate_confidence != null ? " · " + payload.plate_confidence.toFixed(2) : "")],
+          ["Visual volume (vol1)", payload.visual_volume_ml.toFixed(1) + " mL"],
+          ["Real volume (vol3)", "not computed"],
+          ["Views used", String(payload.n_views)],
+          ["Inference time", payload.inference_ms.toFixed(0) + " ms"],
+          ["Stage 1 checkpoint", payload.checkpoints.stage1],
+          ["Stage 2 checkpoint", payload.checkpoints.stage2],
+        ].map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>").join("");
+        realNote.textContent = payload.real_volume_note;
+        viewsEl.innerHTML = payload.views.map((view) =>
+          "<figure><img alt='Mask overlay for " + view.filename + "' src='data:image/png;base64," + view.overlay_png_base64 + "' />"
+          + "<figcaption>" + view.filename + " · " + view.food_class + " · " + view.plate_type + "</figcaption></figure>"
+        ).join("");
+        resultEl.hidden = false;
+        statusEl.textContent = "Done.";
+      } catch (err) {
+        errorEl.hidden = false;
+        errorEl.textContent = err instanceof Error ? err.message : "Prediction failed.";
+        statusEl.textContent = "";
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

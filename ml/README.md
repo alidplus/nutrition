@@ -1,7 +1,7 @@
 # nutrition-ml (v1) - the `ml/` part of the nutrition-ai repo
 
 Food detection + volume (mL) estimation for 4 Iranian dishes — پلو `polo`, قورمه `ghormeh`, قیمه `gheymeh`,
-استانبولی `estamboli` — on 6 plate types, from **one or more photos** of a dish. Training only (no serving code yet).
+استانبولی `estamboli` — on 6 plate types, from **one or more photos** of a dish. Training plus a local pilot inference API/UI for testing.
 
 ## Pipeline
 1. **Stage 1 – YOLO11n-seg** (`src/nutrition_ml/train_seg.py`): segments the food (4 classes) and the plate (6 classes).
@@ -33,7 +33,11 @@ uv run python -m nutrition_ml.train_seg export --weights runs/seg/v1/weights/bes
 uv run python -m nutrition_ml.queue worker             # one job at a time; recovers a dead run from the last checkpoint
 uv run python -m nutrition_ml.dashboard                # local API on 127.0.0.1:8765 (see ../scripts/dev_dashboard.sh)
 # ../scripts/dev_dashboard.sh --demo                   # simulated jobs on runs/queue/demo.sqlite
+uv run python -m nutrition_ml.pilot                    # local pilot API + UI on 127.0.0.1:8766 (testing only)
+# ../scripts/dev_pilot.sh                              # same, from the repo root; default device CPU
 ```
+
+Pilot inference defaults to Stage 2 `runs/queue/jobs/job_bdea80829d/best.pt`. Override with `--volume-weights` and `--seg-weights`. Real volume (vol3) is not computed.
 Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
 
 Note: on the GTX 1050 (Pascal) Stage 2 fp16 AMP is slower than fp32 (EXP-002, EXP-006), so the volume baseline keeps `amp: false`.
