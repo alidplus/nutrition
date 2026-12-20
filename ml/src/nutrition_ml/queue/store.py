@@ -264,6 +264,9 @@ class Store:
         job = self._require(job_id)
         if job["status"] != "failed":
             raise RuntimeError(f"cannot retry a {job['status']} job")
+        if job["model"] == "seg" and not job["simulated"] and job.get("last_checkpoint"):
+            from .seg_job import retry_seg_checkpoint_or_raise
+            retry_seg_checkpoint_or_raise(job)
         checkpoint = job.get("last_checkpoint")
         fields = {
             "status": "queued",
@@ -297,6 +300,33 @@ class Store:
             note = "Returned to the queue from the start (no checkpoint)"
         self._update(job_id, **fields)
         self.add_event(job_id, "retried", note, payload={"last_checkpoint": checkpoint})
+        return self._require(job_id)
+
+    def requeue_continue_from_weights(self, job_id: str, config: dict, *, checkpoint: str,
+                                      remaining: int, completed: int) -> dict:
+        """Queue a failed or paused Stage-1 job to continue from weights only. Does not train."""
+        job = self._require(job_id)
+        if job["status"] not in ("failed", "paused"):
+            raise RuntimeError(f"cannot continue a {job['status']} job from weights")
+        self._update(
+            job_id,
+            status="queued",
+            error=None,
+            finished_at=None,
+            pause_requested=0,
+            cancel_requested=0,
+            worker_pid=None,
+            started_at=None,
+            last_checkpoint=checkpoint,
+            config_json=json.dumps(config),
+        )
+        self.add_event(
+            job_id, "queued_continue_from_weights",
+            f"Queued continuation from weights only after {completed} epochs; {remaining} epochs remain. "
+            "This is not an exact resume.",
+            payload={"last_checkpoint": checkpoint, "remaining_epochs": remaining,
+                     "completed_epochs": completed, "exact_resume": False},
+        )
         return self._require(job_id)
 
     def request_cancel(self, job_id: str) -> dict:

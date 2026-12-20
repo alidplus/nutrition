@@ -268,6 +268,7 @@ def test_seg_pause_waits_for_epoch_end(tmp_path, monkeypatch):
         name="seg", model="seg", job_type="from_scratch", seed=1, dataset_label="manifest",
         config={"epochs": 2, "batch_size": 2, "confirm_real": True, "yolo_data": str(tmp_path / "data.yaml")},
     )
+    (tmp_path / "data.yaml").write_text("path: .\n", encoding="utf-8")
     store._update(job_id, pause_requested=1)
     calls = {}
 
@@ -310,7 +311,14 @@ def test_train_seg_registers_callbacks(monkeypatch):
     from nutrition_ml.train_seg import train
 
     cfg = load_config(overrides=["train.device=cpu", "seg.epochs=1", "seg.batch=1", "seg.workers=0"])
-    train(cfg, "data.yaml", name="t", callbacks={"on_train_epoch_end": lambda trainer: None}, resume_from=None)
+    from pathlib import Path
+    data_yaml = Path(__file__).resolve().parent / "_unused_data.yaml"
+    data_yaml.write_text("path: .\n", encoding="utf-8")
+    try:
+        train(cfg, str(data_yaml), name="t", callbacks={"on_train_epoch_end": lambda trainer: None}, resume_from=None)
+    finally:
+        data_yaml.unlink(missing_ok=True)
     assert registered == ["on_train_epoch_end"]
     assert trained["name"] == "t"
     assert "resume" not in trained
+    assert trained["data"] == str(data_yaml)

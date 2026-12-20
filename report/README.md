@@ -10,6 +10,8 @@ Status on 2026-12-19: Ali confirmed 6 physical containers and their millimetre d
 
 Status on 2026-12-20: GTX 1050 speed measurements for the two baseline stages are recorded in EXP-006 (J-023). Stage 1 YOLO11n-seg now uses AMP, batch 8, workers 4 and `deterministic: false` (D-046). Stage 2 keeps fp32, batch 4 and workers 2 (D-047). Full baseline training has not been started.
 
+Status on 2026-12-20 (later): Stage 1 job `baseline-seg-v1` (`job_b6a84f99db`) paused at epoch 82 of 100 and then failed on resume (J-024). Ultralytics 8.4.225 had stripped the pause checkpoint, and resume called `train(resume=True)` without the project dataset, so YOLO fell back to `coco8-seg.yaml`. Pause now keeps a resumable checkpoint; resume uses `cache/yolo_seg_v1_640/data.yaml`; a stripped checkpoint is refused. The epoch 82 weights can continue the remaining 18 epochs from weights only (D-048). That continuation was not run.
+
 ## Index
 | Record | File / folder |
 |---|---|

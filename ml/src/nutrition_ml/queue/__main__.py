@@ -1,4 +1,4 @@
-"""Queue control: submit, list, pause, resume, cancel, retry, reorder, run the worker.
+"""Queue control: submit, list, pause, resume, cancel, retry, continue-from-weights, reorder, run the worker.
 
     uv run python -m nutrition_ml.queue worker
     uv run python -m nutrition_ml.queue submit --model volume --type simulated --name demo
@@ -43,6 +43,13 @@ def main(argv=None) -> None:
     for name in ("pause", "resume", "cancel", "retry"):
         cmd = sub.add_parser(name)
         cmd.add_argument("job_id")
+    cont = sub.add_parser(
+        "continue-from-weights",
+        help="queue remaining Stage-1 epochs from a stripped checkpoint; not an exact resume",
+    )
+    cont.add_argument("job_id")
+    cont.add_argument("--confirm-real", action="store_true",
+                      help="required. Same safety guard as other real manifest jobs.")
     pr = sub.add_parser("priority")
     pr.add_argument("job_id")
     pr.add_argument("value", type=int)
@@ -128,7 +135,18 @@ def main(argv=None) -> None:
     elif args.cmd == "cancel":
         print(store.request_cancel(args.job_id)["status"])
     elif args.cmd == "retry":
-        print(store.retry(args.job_id)["status"])
+        try:
+            print(store.retry(args.job_id)["status"])
+        except RuntimeError as exc:
+            raise SystemExit(str(exc)) from exc
+    elif args.cmd == "continue-from-weights":
+        from .seg_job import queue_continue_from_weights
+        try:
+            job = queue_continue_from_weights(store, args.job_id, confirm_real=args.confirm_real)
+        except (RuntimeError, KeyError) as exc:
+            raise SystemExit(str(exc)) from exc
+        print(job["status"])
+        print("continuation from weights only; not an exact resume")
     elif args.cmd == "priority":
         print(store.set_priority(args.job_id, args.value)["priority"])
     elif args.cmd == "move":
