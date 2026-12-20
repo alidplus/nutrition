@@ -16,6 +16,7 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
   Validate with `data.dataset.load_manifest`; split with `split_by_dish` (never by photo).
   Real v1 training loads `data_manifest/` + `cache/v1_640/` through `data.v1_manifest.load_training_manifest`. YOLO labels: `python -m nutrition_ml.data.export_yolo_seg`.
   Baseline jobs: `python -m nutrition_ml.queue enqueue-baseline --confirm-real` (`--sanity-check` for 1 epoch). Configs: `configs/baseline_seg_v1.yaml`, `configs/baseline_volume_v1.yaml`.
+  Stage 1 resume needs a checkpoint with epoch and optimizer state, and always trains on `yolo_data` (`cache/yolo_seg_v1_640/data.yaml`). If pause/`final_eval` stripped the optimizer, do not retry as resume; use `continue-from-weights` for the remaining epochs and record that it is weights-only.
 - **Masks** are JPEG-compressed: always threshold `> 127` (`geometry.binarize`). Geometry features are scale-free ratios.
 - **Model I/O contract** (also the ONNX contract): inputs `images[B,V,5,224,224]` (0..255; R,G,B,food,dish), `geo[B,V,14]`,
   `food_idx[B,V]`, `plate_idx[B,V]` (index n = unknown), `view_mask[B,V]`; outputs `volume_ml, view_attn, food_logits, plate_logits`.

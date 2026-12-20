@@ -124,6 +124,16 @@ def create_app(store: Store, *, start_worker: bool = False) -> FastAPI:
     def retry(job_id: str):
         return _act(store, job_id, store.retry)
 
+    @app.post("/api/jobs/{job_id}/continue-from-weights")
+    def continue_from_weights(job_id: str):
+        from ..queue.seg_job import queue_continue_from_weights
+        try:
+            return queue_continue_from_weights(store, job_id, confirm_real=True)
+        except KeyError as exc:
+            raise HTTPException(404, "unknown job") from exc
+        except RuntimeError as exc:
+            raise HTTPException(409, str(exc)) from exc
+
     @app.post("/api/jobs/{job_id}/priority")
     def priority(job_id: str, body: PriorityIn):
         return _act(store, job_id, lambda jid: store.set_priority(jid, body.priority))

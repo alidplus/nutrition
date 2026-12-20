@@ -74,7 +74,7 @@ Use only `uv` and the project `.venv`; do not `pip install` into the system.
 
 **Training queue and dashboard** (design: `report/design/training_engine_and_dashboard.md`)
 
-The queue is SQLite (`ml/runs/queue/queue.sqlite`, or `NUTRITION_QUEUE_DB`). One worker claims one job. Pause writes a checkpoint and resume continues that job; fine-tune is a different job type (weights only, new optimizer). A manifest job is refused unless `confirm_real` is set. Simulated jobs draw labeled curves and do not train.
+The queue is SQLite (`ml/runs/queue/queue.sqlite`, or `NUTRITION_QUEUE_DB`). One worker claims one job. Pause writes a checkpoint and resume continues that job; fine-tune is a different job type (weights only, new optimizer). Stage 1 pause must keep an Ultralytics-resumable `last.pt` (epoch and optimizer). Resume uses `cache/yolo_seg_v1_640/data.yaml` and refuses a stripped checkpoint instead of starting over. A stripped Stage 1 checkpoint can continue remaining epochs from weights only (`python -m nutrition_ml.queue continue-from-weights <job_id> --confirm-real`); that is not an exact resume. A manifest job is refused unless `confirm_real` is set. Simulated jobs draw labeled curves and do not train.
 
 ```bash
 cd ml && ~/.local/bin/uv sync --all-groups          # once; adds the API packages

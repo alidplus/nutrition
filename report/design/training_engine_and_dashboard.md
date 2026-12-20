@@ -100,9 +100,11 @@ YOLO is not put through this checkpoint. Ultralytics owns its loop.
 
 - `on_train_batch_end` logs the batch loss and step progress. It does **not** stop the trainer. Stopping mid-epoch is the wrong granularity for Ultralytics: `resume=True` continues at `ckpt["epoch"] + 1`, i.e. the next epoch, not the next batch.
 - `on_train_epoch_end` logs epoch metrics. If pause or cancel was requested, it sets `trainer.stop = True`.
-- `on_model_save` records `weights/last.pt` as `last_checkpoint`.
+- `on_model_save` records `weights/last.pt` as `last_checkpoint` and, while that file still has epoch and optimizer state, copies it to `weights/last.resume.pt`.
 
-So a seg pause waits until the end of the current epoch. The dashboard says that while `pause_requested` is set. Crash recovery resumes with `YOLO(last.pt).train(resume=True)` when that file exists. Batches inside an unfinished epoch are repeated. That is an Ultralytics limitation, not something the queue hides.
+So a seg pause waits until the end of the current epoch. The dashboard says that while `pause_requested` is set. After the trainer returns from a pause, the sidecar is copied back over `last.pt`, because Ultralytics `final_eval()` calls `strip_optimizer` (epoch `-1`, optimizer `None`). Resume then calls `YOLO(last.pt).train(resume=True, data=<project data.yaml>)`. If the checkpoint is not resumable, the job fails with that reason and does not start new training or download `coco8-seg.yaml`. Batches inside an unfinished epoch are repeated. That is an Ultralytics limitation, not something the queue hides.
+
+Retry of a failed Stage 1 job is refused when `last_checkpoint` is not resumable. Remaining epochs can be queued with `continue-from-weights`: that loads the saved weights, builds a new optimizer, and trains only the leftover epoch count on the project dataset. Logs and the job event say this is not an exact resume.
 
 Fine-tune of a seg job is `YOLO(init_weights).train(resume=False, …)` with the new epoch count. It is a new run from those weights.
 
