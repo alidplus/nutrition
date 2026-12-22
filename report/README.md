@@ -20,6 +20,8 @@ Status on 2026-12-22 (EXP-008): the container-food shortcut test finished on the
 
 Status on 2026-12-22 (EXP-009): the plate-as-metric-ruler ablation finished on the laptop at 21:36 Asia/Tehran (J-029, D-052, [experiments/EXP-009_plate_metric_ruler/README.md](experiments/EXP-009_plate_metric_ruler/README.md)). Zero-pixel `geo14_plus_ruler_ridge` primary MAE is `28.02` mL, ahead of the EXP-009 neural net (`29.65` mL) and the EXP-007 v1 baseline (`30.17` mL). Real millimetre sizes replace the `plate_id` shortcut. The single-seed plate-ruler Stage 2 checkpoint is not adopted as the new baseline. Next measurement work is depth pre-processing (Depth Anything V2 vs AnyDepth), especially for `ghormeh`.
 
+Status on 2026-12-22 (EXP-010): the Depth Anything V2 Small height-feature ablation finished on the laptop at 22:49 Asia/Tehran (J-030, D-053, [experiments/EXP-010_depth_height_features/README.md](experiments/EXP-010_depth_height_features/README.md)). Extraction wrote `2990/2990` depth maps. Zero-pixel `geo14_plus_ruler_plus_depth_ridge` is the current best held-out visual-volume score: primary MAE `25.40` mL, R² `0.911`. Food/plate ids still hurt (`+2.63` mL). `ghormeh` remains overpredicted on the 140–160 mL test bowls. Real volume (`vol3`) is still not computed. Next measurement work is a neural Stage 2 model with ruler + depth features, the `ghormeh` bias, and the D-024 `vol3` conversion.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -40,6 +42,7 @@ Status on 2026-12-22 (EXP-009): the plate-as-metric-ruler ablation finished on t
 | EXP-007 v1 baseline test-set evaluation and inference-speed benchmark | [experiments/EXP-007_baseline_test_eval/](experiments/EXP-007_baseline_test_eval/README.md) |
 | EXP-008 container-food shortcut test (tabular, Stage 1 and Stage 2 probes) | [experiments/EXP-008_container_food_shortcut/README.md](experiments/EXP-008_container_food_shortcut/README.md) |
 | EXP-009 plate-as-metric-ruler ablation (container mm, rim ellipse, Ridge, opt-in Stage 2) | [experiments/EXP-009_plate_metric_ruler/README.md](experiments/EXP-009_plate_metric_ruler/README.md) |
+| EXP-010 depth height-feature ablation (Depth Anything V2 Small, plate-rim plane, Ridge) | [experiments/EXP-010_depth_height_features/README.md](experiments/EXP-010_depth_height_features/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -93,6 +96,9 @@ python exp008_figures.py           # redraw EXP-008 charts from the CSVs (does n
 # EXP-009: on the laptop, with the training manifest and cache present:
 #   cd ml && .venv/bin/python -m nutrition_ml.exp009_plate_ruler --mode tabular --charts --device auto --seed 42
 python exp009_figures.py           # redraw EXP-009 charts from the CSVs (does not re-run models)
+# EXP-010: on the laptop, with the training manifest, v1_640 cache and depth extra present:
+#   cd ml && .venv/bin/python -m nutrition_ml.exp010_depth --mode tabular --charts --backend dav2_small --device auto --seed 42
+python exp010_figures.py           # redraw EXP-010 charts from the CSVs (does not re-run models)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.
