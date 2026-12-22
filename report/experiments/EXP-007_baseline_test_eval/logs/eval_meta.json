@@ -1,0 +1,167 @@
+{
+  "generated_at_utc": "2026-12-22 10:56:22 UTC",
+  "generated_at_asia_tehran": "2026-12-22 14:26:22 (Asia/Tehran, UTC+3:30)",
+  "git_commit": "b49ca84193bd8709254b1de44c581d4c54a44341",
+  "hostname": "VivoBook",
+  "cpu_governor": "performance",
+  "power_mode": "performance",
+  "loadavg": "4.26 9.39 18.25 1/1505 90396",
+  "official_benchmark": true,
+  "official_benchmark_note": "Latency numbers are official only when every CPU governor is performance (AGENTS.md rule 10 / D-017). This run records the governor either way.",
+  "device": "cuda",
+  "gpu": {
+    "name": "NVIDIA GeForce GTX 1050",
+    "capability": [
+      6,
+      1
+    ]
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.6.0+cu124",
+    "ultralytics": "8.4.225",
+    "onnxruntime": "1.32.0"
+  },
+  "paths": {
+    "seg_weights": "/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt",
+    "seg_onnx": "/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.onnx",
+    "volume_weights": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/best.pt",
+    "volume_onnx": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/volume_net.onnx",
+    "manifest": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+    "yolo_data": "/home/ali/www/nutrition-ai/ml/cache/yolo_seg_v1_640/data.yaml",
+    "config": "/home/ali/www/nutrition-ai/ml/configs/baseline_volume_v1.yaml"
+  },
+  "sha256": {
+    "seg_weights": "5dd8d610d702d51560b300abde5b7a9787ccaac31a5f673bd60c73c64648a30b",
+    "seg_onnx": "f0026c4eff42a0cfa5dcfb039edc8621c8e2289f31c4dd5176640b42b7cf8ca3",
+    "volume_weights": "6e9e24c08b555f9dddd7284bbe45c5679d3e5d3c237dd6dfd65a9310e9d0767d",
+    "volume_onnx": "0bae3114489bb3aa06e282795c37f6595b397c067c4ad85f01001de0df1c0693",
+    "manifest": "79d3831cffeb6e8a3c046b66523c84c384bfa130ec550ceaa95e2364ce070fdd",
+    "yolo_data": "9d990f6b5a1524958c8b1fd1bfcb169356322f884f7c38e29281cadfc386dfea",
+    "config": "9b685608a840b46324467e213a1c8e8d20a71bed3b186261c196af36b41f3445"
+  },
+  "seed": 42,
+  "split": "test",
+  "volume_kind": "vol1_visual_ml",
+  "volume_note": "Volume is visual volume (vol1_visual_ml). Real volume (vol3) is not computed: the repository does not implement the class-dependent vol3/vol1 conversion.",
+  "config_snapshot": {
+    "version": "v1-baseline-volume",
+    "seed": 42,
+    "classes": {
+      "foods": [
+        "polo",
+        "ghormeh",
+        "gheymeh",
+        "estamboli"
+      ],
+      "food_names_fa": {
+        "polo": "پلو",
+        "ghormeh": "قورمه",
+        "gheymeh": "قیمه",
+        "estamboli": "استانبولی"
+      },
+      "plates": [
+        "stew_gray_plate",
+        "stew_pink_plate",
+        "stew_black_bowl",
+        "rice_gray_plate",
+        "rice_pink_plate",
+        "rice_black_plate"
+      ]
+    },
+    "paths": {
+      "data_root": "/run/media/ali/STORAGE/nutrition",
+      "samples_dir": "/run/media/ali/STORAGE/nutrition/samples",
+      "dataset_dir": "data_manifest",
+      "manifest": "data_manifest",
+      "cache_dir": "cache/v1_640",
+      "yolo_dir": "cache/yolo_seg_v1_640",
+      "runs_dir": "runs"
+    },
+    "split": {
+      "val_frac": 0.15,
+      "test_frac": 0.15,
+      "stratify_by": [
+        "food_class",
+        "plate_type"
+      ]
+    },
+    "preprocess": {
+      "mask_threshold": 127,
+      "crop_pad": 0.08,
+      "img_size": 224
+    },
+    "seg": {
+      "model": "yolo11n-seg.pt",
+      "imgsz": 640,
+      "epochs": 100,
+      "batch": 4,
+      "amp": false,
+      "workers": 2,
+      "cache": false,
+      "overlap_mask": false,
+      "patience": 30,
+      "polygon_epsilon": 0.002,
+      "min_polygon_area": 0.0005
+    },
+    "volume": {
+      "backbone": "mobilenetv3_large_100",
+      "pretrained": true,
+      "embed_dim": 256,
+      "geo_hidden": 64,
+      "class_embed_dim": 16,
+      "attn_hidden": 128,
+      "dropout": 0.2,
+      "class_dropout": 0.15,
+      "volume_scale_ml": 250.0,
+      "max_views": 4,
+      "p_single_view": 0.5,
+      "target": "vol1_visual_ml"
+    },
+    "train": {
+      "device": "cuda",
+      "amp": false,
+      "epochs": 60,
+      "batch_size": 4,
+      "lr": 0.0003,
+      "backbone_lr_mult": 0.5,
+      "min_lr_frac": 0.02,
+      "weight_decay": 0.05,
+      "warmup_epochs": 2,
+      "num_workers": 2,
+      "cache_in_ram": true,
+      "loss": "smooth_l1",
+      "smooth_l1_beta": 0.05,
+      "aux_cls_weight": 0.1,
+      "grad_clip": 2.0,
+      "checkpoint_every": 5
+    },
+    "export": {
+      "opset": 17
+    },
+    "config_path": "/home/ali/www/nutrition-ai/ml/configs/baseline_volume_v1.yaml"
+  },
+  "wall_clock_s": 2323.410772153,
+  "cli": {
+    "out_dir": "/home/ali/www/nutrition-ai/report/experiments/EXP-007_baseline_test_eval",
+    "device": "auto",
+    "seg_weights": "/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt",
+    "seg_onnx": "/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.onnx",
+    "volume_weights": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/best.pt",
+    "volume_onnx": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/volume_net.onnx",
+    "manifest": "/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+    "yolo_data": "/home/ali/www/nutrition-ai/ml/cache/yolo_seg_v1_640/data.yaml",
+    "config": "/home/ali/www/nutrition-ai/ml/configs/baseline_volume_v1.yaml",
+    "split": "test",
+    "skip_stage1": false,
+    "skip_stage2": false,
+    "skip_e2e": false,
+    "skip_bench": false,
+    "charts": true,
+    "bench_warmup": 5,
+    "bench_iters": 20,
+    "seed": 42,
+    "n_random_subsets": 5,
+    "n_bootstrap": 1000
+  }
+}

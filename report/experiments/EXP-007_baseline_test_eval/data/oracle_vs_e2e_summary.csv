@@ -1,0 +1,5 @@
+view_mode,oracle_mae_ml,e2e_mae_ml,delta_mae_ml_e2e_minus_oracle,oracle_pct_mae,e2e_pct_mae,e2e_failure_rate,e2e_food_acc,e2e_plate_acc,stage2_error_source,stage1_error_source,volume_kind
+k1,32.54558287578307,33.00446947360094,0.4588865978178731,11.18754411355043,11.345286381550324,0.0,1.0,1.0,oracle uses ground-truth masks and classes,delta MAE is end-to-end minus oracle (Stage 1 masks and classes),vol1_visual_ml
+primary_evenly_spaced,30.165835293856535,32.87217989834872,2.706344604492184,10.369505882263184,11.299811840057371,0.0,1.0,1.0,oracle uses ground-truth masks and classes,delta MAE is end-to-end minus oracle (Stage 1 masks and classes),vol1_visual_ml
+chunked_k4,30.836498607288707,31.612012689763848,0.7755140824751408,10.600046396255493,10.866629362106321,0.0,1.0,1.0,oracle uses ground-truth masks and classes,delta MAE is end-to-end minus oracle (Stage 1 masks and classes),vol1_visual_ml
+seeded_random_k4,32.23501614657315,32.85438065962358,0.619364513050428,11.08078680038452,11.293693351745604,0.0,1.0,1.0,oracle uses ground-truth masks and classes,delta MAE is end-to-end minus oracle (Stage 1 masks and classes),vol1_visual_ml

@@ -1,0 +1,3 @@
+weights,runtime,device,split,precision_box,recall_box,map50_box,map50_95_box,precision_mask,recall_mask,map50_mask,map50_95_mask,fitness
+/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt,pytorch,cuda,test,0.9988570028446879,0.9990972032356998,1.0,0.9944495982458555,0.9988570028446879,0.9990972032356998,1.0,0.99540502921388,1.9898546274597355
+/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.onnx,onnx,cpu,test,0.9988570005441424,0.9990972043952553,1.0,0.9944495982458555,0.9988570005441424,0.9990972043952553,1.0,0.99540502921388,1.9898546274597355

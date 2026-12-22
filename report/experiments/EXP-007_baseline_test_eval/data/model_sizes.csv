@@ -1,0 +1,5 @@
+stage,format,path,present,size_mb
+stage1,pt,/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt,1,5.748318672180176
+stage1,onnx,/home/ali/www/nutrition-ai/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.onnx,1,10.977526664733887
+stage2,pt,/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/best.pt,1,18.021556854248047
+stage2,onnx,/home/ali/www/nutrition-ai/ml/runs/queue/jobs/job_bdea80829d/volume_net.onnx,1,17.83079433441162

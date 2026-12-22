@@ -1,0 +1,21 @@
+{
+  "yolo_test_images": 507,
+  "volume_test_dishes": [
+    "ESTAMBOLI-14",
+    "ESTAMBOLI-21",
+    "ESTAMBOLI-4",
+    "GHEIMEH-11",
+    "GHEIMEH-16",
+    "GHEIMEH-21",
+    "GHORMEH-3",
+    "GHORMEH-5",
+    "POLO-13",
+    "POLO-17",
+    "POLO-3"
+  ],
+  "extra_test_dishes_without_vol1": [
+    "GHORMEH-10",
+    "GHORMEH-9"
+  ],
+  "note": "YOLO test split has 13 dishes. Volume evaluation uses the 11 dishes with a vol1 label. GHORMEH-9 and GHORMEH-10 are in the segmentation test split and have empty vol1 (use_for_volume_visual=0), so they are scored for Stage 1 class accuracy only."
+}
