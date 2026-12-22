@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "n_images": 507,
+  "n_dishes": 13,
+  "interventions": [
+    "baseline",
+    "food_only_gray",
+    "food_only_black",
+    "food_crop_tight_gray",
+    "plate_only_no_food_gray"
+  ],
+  "split": "test"
+}

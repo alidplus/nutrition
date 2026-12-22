@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "n_images": 429,
+  "n_dishes": 11,
+  "unknown_food_idx": 4,
+  "unknown_plate_idx": 6,
+  "exp007_repro": {
+    "status": "ok",
+    "path": "/home/ali/www/nutrition-ai/report/experiments/EXP-007_baseline_test_eval/data/stage2_oracle_per_image.csv",
+    "n_compared": 429,
+    "max_abs_diff_ml": 0.0,
+    "mean_abs_diff_ml": 0.0,
+    "note": "baseline k1 predictions vs EXP-007 stage2_oracle_per_image.csv pred_single_ml"
+  },
+  "volume_kind": "vol1_visual_ml",
+  "vol3_computed": false
+}
