@@ -1,0 +1,3 @@
+model,eval_unit,view_mode,n,n_dishes,mae_ml,rmse_ml,pct_mae,bias_ml,r2,fit_split,eval_split,volume_kind,status,n_geo
+exp011_neural_ruler_depth,image,k1,429,11,28.211139207675462,33.558374195919924,9.69757910263844,-1.254633372202342,0.8798360653267376,train,test,vol1_visual_ml,ok,48
+exp011_neural_ruler_depth,dish,primary_evenly_spaced,11,11,24.819595336914062,27.936071227267018,8.531735897064209,-1.913517345081676,0.9167272370816515,train,test,vol1_visual_ml,ok,48

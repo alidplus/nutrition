@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "manifest": "data_manifest/dishes.csv",
+  "vol3": {
+    "vol3_present": true,
+    "n_vol3": 95,
+    "n_dishes": 96
+  },
+  "n_ghormeh_rows": 25,
+  "n_outliers_audited": 4,
+  "exp009_rows": 11,
+  "exp009_neural_rows": 11,
+  "exp010_rows": 11,
+  "volume_kind_train_target": "vol1_visual_ml",
+  "vol3_conversion_evaluated": true,
+  "privacy": "source/note/paths dropped; cooker mapped or omitted"
+}

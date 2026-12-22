@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "run_dir": "/home/ali/www/nutrition-ai/ml/runs/volume/exp011_ruler_depth",
+  "n_geo": 48,
+  "volume_kind": "vol1_visual_ml",
+  "wall_clock_s": 707.8665057210001,
+  "note": "Headline test metrics come from --mode eval (primary_evenly_spaced / k1), not the trainer packing."
+}

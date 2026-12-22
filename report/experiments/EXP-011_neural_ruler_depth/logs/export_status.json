@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "checkpoint": "runs/volume/exp011_ruler_depth/best.pt",
+  "onnx": "runs/volume/exp011_ruler_depth/volume_net.onnx",
+  "n_geo": 48,
+  "onnx_geo_dim": 48,
+  "max_abs_diff": 1.52587890625e-05,
+  "volume_kind": "vol1_visual_ml"
+}

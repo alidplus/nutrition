@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "n_geo": 48,
+  "n_test_images": 429,
+  "n_test_dishes": 11,
+  "k1_mae_ml": 28.211139207675462,
+  "primary_mae_ml": 24.819595336914062,
+  "volume_kind": "vol1_visual_ml",
+  "vol3_computed": false,
+  "checkpoint": "/home/ali/www/nutrition-ai/ml/runs/volume/exp011_ruler_depth/best.pt"
+}

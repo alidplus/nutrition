@@ -1,0 +1,12 @@
+model,dish_id,food_class,plate_type,n_images,true_vol1_ml,pred_ml,err_ml,abs_err_ml,eval_unit,view_mode,volume_kind,n_geo
+exp011_neural_ruler_depth,ESTAMBOLI-14,estamboli,rice_pink_plate,39,340.0,365.54486083984375,25.54486083984375,25.54486083984375,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,ESTAMBOLI-21,estamboli,rice_black_plate,39,440.0,390.5928955078125,-49.4071044921875,49.4071044921875,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,ESTAMBOLI-4,estamboli,rice_gray_plate,39,250.0,250.78182983398438,0.781829833984375,0.781829833984375,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,GHEIMEH-11,gheymeh,stew_pink_plate,39,220.0,190.1464080810547,-29.853591918945312,29.853591918945312,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,GHEIMEH-16,gheymeh,stew_gray_plate,39,270.0,252.00021362304688,-17.999786376953125,17.999786376953125,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,GHEIMEH-21,gheymeh,stew_black_bowl,39,280.0,240.64743041992188,-39.352569580078125,39.352569580078125,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,GHORMEH-3,ghormeh,stew_black_bowl,39,140.0,163.539794921875,23.539794921875,23.539794921875,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,GHORMEH-5,ghormeh,stew_pink_plate,39,160.0,183.59628295898438,23.596282958984375,23.596282958984375,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,POLO-13,polo,rice_gray_plate,39,410.0,428.2626953125,18.2626953125,18.2626953125,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,POLO-17,polo,rice_pink_plate,39,420.0,409.5809326171875,-10.4190673828125,10.4190673828125,dish,primary_evenly_spaced,vol1_visual_ml,48
+exp011_neural_ruler_depth,POLO-3,polo,rice_black_plate,39,270.0,304.2579650878906,34.257965087890625,34.257965087890625,dish,primary_evenly_spaced,vol1_visual_ml,48

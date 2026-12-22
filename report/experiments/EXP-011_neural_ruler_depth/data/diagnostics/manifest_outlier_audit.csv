@@ -1,0 +1,5 @@
+dish_id,food_class,plate_type,split,weight_g,vol1_visual_ml,vol3_real_ml,vol_over_weight,z_vol1,z_weight_g,z_vol_over_weight,z_vol1_over_weight,removed,status,volume_kind
+GHEIMEH-4a,gheymeh,stew_gray_plate,train,175,110.0,115.0,0.6285714285714286,-2.1225737087168897,-1.0640069447344382,-4.157389750764018,-4.157389750764018,0,audited_kept,vol1_visual_ml
+GHORMEH-4,ghormeh,stew_gray_plate,train,175,170.0,115.0,0.9714285714285714,-0.90771306585588,-1.1258771149545315,0.6358502841087906,0.6358502841087906,0,audited_kept,vol1_visual_ml
+ESTAMBOLI-19,estamboli,rice_gray_plate,train,300,420.0,220.0,1.4,1.050271282784529,1.5,-0.6848453690676973,-0.6848453690676973,0,audited_kept,vol1_visual_ml
+POLO-3,polo,rice_black_plate,test,150,270.0,110.0,1.8,-2.039896690896885,-1.3107943462579543,2.380400967775181,2.380400967775181,0,audited_kept,vol1_visual_ml

@@ -1,0 +1,6 @@
+model,n_geo,eval_unit,view_mode,mae_ml,volume_kind
+EXP-007 v1 Stage 2,14,dish,primary_evenly_spaced,30.165835293856535,vol1_visual_ml
+EXP-009 plate-ruler Stage 2,35,dish,primary_evenly_spaced,29.654556274414062,vol1_visual_ml
+EXP-009 geo14_plus_ruler_ridge,35,dish,primary_evenly_spaced,28.024979331276633,vol1_visual_ml
+EXP-010 geo14_plus_ruler_plus_depth_ridge,48,dish,primary_evenly_spaced,25.397233096036043,vol1_visual_ml
+exp011_neural_ruler_depth,48,dish,primary_evenly_spaced,24.819595336914062,vol1_visual_ml
