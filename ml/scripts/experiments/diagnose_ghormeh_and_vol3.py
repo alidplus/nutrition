@@ -9,6 +9,13 @@ Cooker labels, if present, are mapped to `self-cooked` / `other person` or omitt
 
 Volume training still targets `vol1_visual_ml`. This script evaluates the class-dependent
 `vol3 / vol1` conversion separately. Ratios are fit on the train split only.
+When `use_for_volume_real` is present, both fitting and evaluation keep only rows
+with `use_for_volume_real == 1`. `GHORMEH-4` stays in segmentation and vol1
+(`excluded=0`, `use_for_segmentation=1`, `use_for_volume_visual=1`) with raw
+`vol3_real_ml=115` intact; `use_for_volume_real=0` because vol3/vol1 is 0.6765
+versus 0.93-1.03 for all other ghormeh dishes (Ali, 2026-12-22). `exclude_reason`
+stays empty: loaders in `ml/src/` and `ml/scripts/` do not drop dishes from a
+non-empty `exclude_reason`.
 """
 from __future__ import annotations
 
@@ -129,6 +136,14 @@ def attach_splits(dishes: pd.DataFrame, splits: pd.DataFrame | None) -> pd.DataF
     return out
 
 
+def filter_use_for_volume_real(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep rows allowed for vol3. If the flag column is absent, keep every row."""
+    if "use_for_volume_real" not in df.columns:
+        return df
+    flag = pd.to_numeric(df["use_for_volume_real"], errors="coerce").fillna(0)
+    return df.loc[flag.astype(int) == 1].copy()
+
+
 def vol3_availability(df: pd.DataFrame) -> dict:
     present = "vol3_real_ml" in df.columns and pd.to_numeric(df["vol3_real_ml"], errors="coerce").notna().any()
     return {
@@ -233,6 +248,7 @@ def fit_vol3_ratios_train_only(dishes: pd.DataFrame, split_col: str = "split") -
     if split_col not in df.columns:
         raise ValueError(f"missing split column {split_col}")
     train = df[df[split_col].astype(str).str.lower() == "train"].copy()
+    train = filter_use_for_volume_real(train)
     train = train[train["vol1_visual_ml"] > 0]
     train = train[train["vol3_real_ml"].notna()]
     rows = []
@@ -273,6 +289,7 @@ def evaluate_vol3_conversion(
 ) -> pd.DataFrame:
     df = dishes.copy()
     df["food_class"] = df["food_class"].map(_food_id)
+    df = filter_use_for_volume_real(df)
     rows = []
     pred_map = {}
     if predictions is not None and not predictions.empty:
