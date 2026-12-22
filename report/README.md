@@ -16,6 +16,8 @@ Status on 2026-12-20 (pilot): a local testing API and UI run Stage 1 + Stage 2 o
 
 Status on 2026-12-22: laptop records say Stage 1 continuation and Stage 2 baseline training finished, and both models were exported to ONNX (J-026). EXP-007 test-set evaluation and the official `performance`-governor latency benchmark are complete and committed (J-027, [experiments/EXP-007_baseline_test_eval/README.md](experiments/EXP-007_baseline_test_eval/README.md)). Validation numbers from training are not test results.
 
+Status on 2026-12-22 (EXP-008): the container-food shortcut test finished on the laptop at 15:15 Asia/Tehran (J-028, D-051, [experiments/EXP-008_container_food_shortcut/README.md](experiments/EXP-008_container_food_shortcut/README.md)). Stage 1 still names the food when only food pixels remain; Stage 2 primary MAE is close to a zero-pixel Ridge model that sees geometry plus food/plate ids. Next measurement work is plate-as-metric-ruler scaling (EXP-009) and depth maps, not leave-one-container-out retraining first.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -34,6 +36,7 @@ Status on 2026-12-22: laptop records say Stage 1 continuation and Stage 2 baseli
 | EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
 | EXP-006 GTX 1050 baseline speed (Stage 1 AMP / Stage 2 fp32) | [experiments/EXP-006_gtx1050_baseline_speed/](experiments/EXP-006_gtx1050_baseline_speed/README.md) |
 | EXP-007 v1 baseline test-set evaluation and inference-speed benchmark | [experiments/EXP-007_baseline_test_eval/](experiments/EXP-007_baseline_test_eval/README.md) |
+| EXP-008 container-food shortcut test (tabular, Stage 1 and Stage 2 probes) | [experiments/EXP-008_container_food_shortcut/README.md](experiments/EXP-008_container_food_shortcut/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -81,6 +84,9 @@ python exp006_figures.py           # EXP-006 figures from the recorded CSVs (doe
 # EXP-007: on the laptop, with checkpoints and the YOLO cache present:
 #   cd ml && .venv/bin/python -m nutrition_ml.eval_baselines --charts --device auto
 python exp007_figures.py           # redraw EXP-007 charts from the CSVs (does not re-run models)
+# EXP-008: on the laptop, with checkpoints and the YOLO cache present:
+#   cd ml && .venv/bin/python -m nutrition_ml.shortcut_test --mode all --charts --device auto --seed 42
+python exp008_figures.py           # redraw EXP-008 charts from the CSVs (does not re-run models)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.
