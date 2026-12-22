@@ -1,7 +1,7 @@
 """EXP-010 figures, generated only from CSVs under report/experiments/EXP-010_depth_height_features/data/.
 
-Laptop ablation figures are skipped until those CSVs exist. Legends sit above the axes
-so they do not cover the bars.
+Laptop ablation figures are skipped until those CSVs exist. Ablation legends sit
+between the title and the axes so they cover neither the title nor the bars.
 """
 from __future__ import annotations
 
@@ -48,13 +48,15 @@ def _csv_ready(path: Path) -> pd.DataFrame | None:
     return df
 
 
-def _legend_above(ax, ncol: int = 3) -> None:
+def _legend_below_title(ax, title: str, ncol: int, pad: float) -> None:
+    """Place the title above a legend that sits just over the axes (EXP-009 style)."""
+    ax.set_title(title, pad=pad)
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 1.02),
         ncol=ncol,
         frameon=False,
-        borderaxespad=0.2,
+        borderaxespad=0.0,
     )
 
 
@@ -88,7 +90,7 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
         if not part.empty:
             order = [m for m in MODEL_ORDER if m in set(part["model"].astype(str))]
             part = part.set_index("model").loc[order].reset_index()
-            fig, ax = plt.subplots(figsize=(9.4, 5.0))
+            fig, ax = plt.subplots(figsize=(9.4, 5.4))
             vals = pd.to_numeric(part["mae_ml"], errors="coerce")
             ax.bar(range(len(part)), vals, color="#1f77b4")
             ax.axhline(EXP009_DISH_MAE_ML, color="#d62728", linestyle="--", linewidth=1.2,
@@ -98,9 +100,9 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
             ax.set_xticks(range(len(part)))
             ax.set_xticklabels(part["model"].astype(str), rotation=25, ha="right")
             ax.set_ylabel("MAE vs true vol1 (mL)")
-            ax.set_title("EXP-010 depth ablation, primary multi-view dish MAE")
-            _legend_above(ax, ncol=2)
+            _legend_below_title(ax, "EXP-010 depth ablation, primary multi-view dish MAE", ncol=2, pad=36)
             fig.tight_layout()
+            fig.subplots_adjust(top=0.82)
             save(fig, "depth_ablation_mae")
 
     per_food = _csv_ready(data / "depth_ablation_per_food.csv")
@@ -110,7 +112,7 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
             dish = part[part["eval_unit"] == "dish"]
             if not dish.empty:
                 part = dish
-        fig, ax = plt.subplots(figsize=(9.4, 5.2))
+        fig, ax = plt.subplots(figsize=(9.4, 5.6))
         models = [m for m in MODEL_ORDER if m in set(part["model"].astype(str))]
         x = np.arange(len(models))
         width = 0.18
@@ -123,14 +125,16 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
         ax.set_xticks(x)
         ax.set_xticklabels(models, rotation=25, ha="right")
         ax.set_ylabel("dish MAE vs true vol1 (mL)")
-        ax.set_title("EXP-010 tabular ablation per food (ghormeh highlighted by colour)")
-        _legend_above(ax, ncol=4)
+        _legend_below_title(
+            ax, "EXP-010 tabular ablation per food (ghormeh highlighted by colour)", ncol=4, pad=36,
+        )
         fig.tight_layout()
+        fig.subplots_adjust(top=0.82)
         save(fig, "depth_per_food_mae")
 
     by_angle = _csv_ready(data / "depth_ablation_by_angle.csv")
     if by_angle is not None and {"model", "camera_angle", "mae_ml"} <= set(by_angle.columns):
-        fig, ax = plt.subplots(figsize=(9.2, 5.2))
+        fig, ax = plt.subplots(figsize=(9.4, 6.0))
         models = [m for m in MODEL_ORDER if m in set(by_angle["model"].astype(str))]
         angles = [a for a in ANGLE_ORDER if a in set(by_angle["camera_angle"].astype(str))]
         x = np.arange(len(angles))
@@ -145,9 +149,9 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
         ax.set_xticklabels(angles)
         ax.set_xlabel("camera angle label from image_id")
         ax.set_ylabel("K=1 MAE vs true vol1 (mL)")
-        ax.set_title("EXP-010 tabular error by camera angle")
-        _legend_above(ax, ncol=2)
+        _legend_below_title(ax, "EXP-010 tabular error by camera angle", ncol=2, pad=58)
         fig.tight_layout()
+        fig.subplots_adjust(top=0.74)
         save(fig, "depth_error_by_angle")
 
     stats = _csv_ready(data / "depth_feature_stats.csv")
