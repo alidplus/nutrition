@@ -35,9 +35,11 @@ uv run python -m nutrition_ml.dashboard                # local API on 127.0.0.1:
 # ../scripts/dev_dashboard.sh --demo                   # simulated jobs on runs/queue/demo.sqlite
 uv run python -m nutrition_ml.pilot                    # local pilot API + UI on 127.0.0.1:8766 (testing only)
 # ../scripts/dev_pilot.sh                              # same, from the repo root; default device CPU
+uv run python -m nutrition_ml.eval_baselines --charts --device auto   # EXP-007 test eval + latency (laptop checkpoints)
 ```
 
 Pilot inference defaults to Stage 2 `runs/queue/jobs/job_bdea80829d/best.pt`. Override with `--volume-weights` and `--seg-weights`. Real volume (vol3) is not computed.
+`eval_baselines` scores the held-out test split (oracle masks and end-to-end) and writes CSVs under `../report/experiments/EXP-007_baseline_test_eval/`. Test metrics are produced only when that command runs on the laptop.
 Override any config value with `--set key.sub=value` (e.g. `--set volume.backbone=efficientnet_b0`).
 
 Note: on the GTX 1050 (Pascal) Stage 2 fp16 AMP is slower than fp32 (EXP-002, EXP-006), so the volume baseline keeps `amp: false`.
