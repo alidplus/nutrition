@@ -1,0 +1,150 @@
+{
+  "run_name": "exp009_plate_ruler",
+  "config": "ml/configs/volume_v2_plate_ruler.yaml",
+  "git_commit": "f020fa29061256e4da43c175fb12cbab2cf2aaa0",
+  "device": "NVIDIA GeForce GTX 1050 (4 GB)",
+  "seed": 42,
+  "epochs": 60,
+  "start_utc": "2026-12-22T18:00:26+00:00",
+  "end_utc": "2026-12-22T18:06:26+00:00",
+  "start_asia_tehran": "2026-12-22T21:30:26+03:30",
+  "end_asia_tehran": "2026-12-22T21:36:26+03:30",
+  "wall_clock_seconds": 360,
+  "wall_clock_note": "includes ~54 s view caching",
+  "best_epoch": 30,
+  "val_at_best_epoch": {
+    "single_view": {
+      "n": 465,
+      "mae_ml": 30.62685203552246,
+      "pct_mae": 10.762832641601562,
+      "median_ape": 9.70872974395752,
+      "rmse_ml": 38.07353210449219,
+      "food_acc": 0.967741935483871,
+      "plate_acc": 0.9225806451612903,
+      "per_food": {
+        "polo": {
+          "n": 117,
+          "mae_ml": 44.518795013427734,
+          "pct_mae": 11.613597869873047
+        },
+        "ghormeh": {
+          "n": 117,
+          "mae_ml": 27.34022331237793,
+          "pct_mae": 10.528968811035156
+        },
+        "gheymeh": {
+          "n": 117,
+          "mae_ml": 17.49747657775879,
+          "pct_mae": 9.544078826904297
+        },
+        "estamboli": {
+          "n": 114,
+          "mae_ml": 33.21733474731445,
+          "pct_mae": 10.625072479248047
+        }
+      }
+    },
+    "multi_view": {
+      "n": 12,
+      "mae_ml": 30.837186813354492,
+      "pct_mae": 10.823230743408203,
+      "median_ape": 10.425756454467773,
+      "rmse_ml": 39.25103759765625,
+      "food_acc": 0.9166666666666666,
+      "plate_acc": 1.0,
+      "per_food": {
+        "polo": {
+          "n": 3,
+          "mae_ml": 59.05073165893555,
+          "pct_mae": 15.40453815460205
+        },
+        "ghormeh": {
+          "n": 3,
+          "mae_ml": 28.47711753845215,
+          "pct_mae": 10.966797828674316
+        },
+        "gheymeh": {
+          "n": 3,
+          "mae_ml": 15.41633129119873,
+          "pct_mae": 8.40890884399414
+        },
+        "estamboli": {
+          "n": 3,
+          "mae_ml": 20.40456199645996,
+          "pct_mae": 6.512094020843506
+        }
+      }
+    }
+  },
+  "train_script_test": {
+    "single_view": {
+      "n": 429,
+      "mae_ml": 33.68488693237305,
+      "pct_mae": 11.579180717468262,
+      "median_ape": 12.018046379089355,
+      "rmse_ml": 40.72941970825195,
+      "food_acc": 0.9766899766899767,
+      "plate_acc": 0.8951048951048951,
+      "per_food": {
+        "polo": {
+          "n": 117,
+          "mae_ml": 22.54322052001953,
+          "pct_mae": 6.14815092086792
+        },
+        "ghormeh": {
+          "n": 78,
+          "mae_ml": 33.722618103027344,
+          "pct_mae": 22.48174476623535
+        },
+        "gheymeh": {
+          "n": 117,
+          "mae_ml": 25.804834365844727,
+          "pct_mae": 10.053832054138184
+        },
+        "estamboli": {
+          "n": 117,
+          "mae_ml": 52.68145751953125,
+          "pct_mae": 15.344112396240234
+        }
+      }
+    },
+    "multi_view": {
+      "n": 11,
+      "mae_ml": 34.338069915771484,
+      "pct_mae": 11.8037109375,
+      "median_ape": 14.360547065734863,
+      "rmse_ml": 38.800132751464844,
+      "food_acc": 1.0,
+      "plate_acc": 0.9090909090909091,
+      "per_food": {
+        "polo": {
+          "n": 3,
+          "mae_ml": 16.995431900024414,
+          "pct_mae": 4.635118007659912
+        },
+        "ghormeh": {
+          "n": 2,
+          "mae_ml": 31.492713928222656,
+          "pct_mae": 20.99514389038086
+        },
+        "gheymeh": {
+          "n": 3,
+          "mae_ml": 31.870803833007812,
+          "pct_mae": 12.417196273803711
+        },
+        "estamboli": {
+          "n": 3,
+          "mae_ml": 56.04487991333008,
+          "pct_mae": 16.323749542236328
+        }
+      }
+    }
+  },
+  "checkpoint": "ml/runs/volume/exp009_plate_ruler/best.pt (not committed)",
+  "checkpoint_bytes": 18903884,
+  "checkpoint_mb": 18.9,
+  "eval_command": "python -m nutrition_ml.eval_baselines --out-dir /tmp/exp009_eval --device auto --volume-weights runs/volume/exp009_plate_ruler/best.pt --volume-onnx /tmp/exp009/none.onnx --config configs/volume_v2_plate_ruler.yaml --manifest runs/volume/exp009_plate_ruler/manifest_with_splits.csv --skip-stage1 --skip-e2e --skip-bench --seed 42",
+  "eval_note": "--volume-onnx points to a non-existent file to skip ONNX parity: default v1 ONNX expects geo dim 14, plate-ruler model uses 35 (ONNXRuntimeError otherwise). CSVs renamed stage2_oracle_* -> neural_stage2_oracle_*; columns identical to EXP-007.",
+  "volume_kind": "vol1_visual_ml",
+  "vol3_computed": false
+}
