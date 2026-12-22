@@ -7,6 +7,7 @@ Project-wide rules are in [../AGENTS.md](../AGENTS.md). This file only covers th
   report-generating scripts in `scripts/report/` (they import `_common.py`). The queue and the dashboard API are documented in
   `report/design/training_engine_and_dashboard.md`. Start both from the repo root with `scripts/dev_dashboard.sh`.
   Local pilot inference (testing only) is `python -m nutrition_ml.pilot` / `scripts/dev_pilot.sh`; design: `report/design/pilot_inference.md`.
+  Held-out baseline evaluation and latency: `python -m nutrition_ml.eval_baselines` (EXP-007). Test metrics come from the laptop run; do not invent them.
 - **Config:** everything tunable is in `configs/v1.yaml`; override from the CLI with `--set a.b=value`. Do not hard-code paths
   (use `paths.*`; relative paths resolve against `ml/`). No absolute `~/www/...` paths in code or docs.
 - **Organised v1 data:** built by `src/nutrition_ml/data/build_v1.py` (CLI `python -m nutrition_ml.data.build_v1 manifest|splits|loco|cache|validate|all`,

@@ -14,6 +14,8 @@ Status on 2026-12-20 (later): Stage 1 job `baseline-seg-v1` (`job_b6a84f99db`) p
 
 Status on 2026-12-20 (pilot): a local testing API and UI run Stage 1 + Stage 2 on uploaded photos (J-025, D-049, `design/pilot_inference.md`). Real volume (vol3) is not computed. Real laptop checkpoints were not present in the environment that built the tool.
 
+Status on 2026-12-22: laptop records say Stage 1 continuation and Stage 2 baseline training finished, and both models were exported to ONNX (J-026). EXP-007 adds the test-set evaluation and latency CLI. **Test-set metrics are pending the laptop run**; validation numbers from training are not test results.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -31,6 +33,7 @@ Status on 2026-12-20 (pilot): a local testing API and UI run Stage 1 + Stage 2 o
 | EXP-004 dataset QA follow-up (Ali's answers, Q5/Q6/Q8, vol3/vol1 ratio) | [experiments/EXP-004_dataset_qa_followup/](experiments/EXP-004_dataset_qa_followup/README.md) |
 | EXP-005 organised v1 dataset build (manifest, overrides, splits, SSD cache, validation) | [experiments/EXP-005_v1_dataset_build/](experiments/EXP-005_v1_dataset_build/README.md); manifest in `ml/data_manifest/` |
 | EXP-006 GTX 1050 baseline speed (Stage 1 AMP / Stage 2 fp32) | [experiments/EXP-006_gtx1050_baseline_speed/](experiments/EXP-006_gtx1050_baseline_speed/README.md) |
+| EXP-007 v1 baseline test-set evaluation and inference-speed benchmark (metrics pending laptop run) | [experiments/EXP-007_baseline_test_eval/](experiments/EXP-007_baseline_test_eval/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -75,6 +78,9 @@ nice -n 19 ionice -c3 python exp004_qa_followup.py q5
 python exp004_qa_followup.py ratio && python exp004_qa_followup.py figures
 nice -n 19 python exp004_qa_followup.py previews           # PRIVATE outputs
 python exp006_figures.py           # EXP-006 figures from the recorded CSVs (does not re-time the GPU)
+# EXP-007: on the laptop, with checkpoints and the YOLO cache present:
+#   cd ml && .venv/bin/python -m nutrition_ml.eval_baselines --charts --device auto
+python exp007_figures.py           # redraw EXP-007 charts from the CSVs (does not re-run models)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.
