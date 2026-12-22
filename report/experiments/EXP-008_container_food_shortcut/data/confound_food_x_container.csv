@@ -1,0 +1,13 @@
+food_class,food_group,container,container_group,n_dishes,n_annotated_photos
+estamboli,rice,rice_black_plate,rice,7,273
+estamboli,rice,rice_gray_plate,rice,7,270
+estamboli,rice,rice_pink_plate,rice,7,273
+gheymeh,stew,stew_black_bowl,stew,9,351
+gheymeh,stew,stew_gray_plate,stew,10,390
+gheymeh,stew,stew_pink_plate,stew,8,303
+ghormeh,stew,stew_black_bowl,stew,9,351
+ghormeh,stew,stew_gray_plate,stew,7,273
+ghormeh,stew,stew_pink_plate,stew,8,312
+polo,rice,rice_black_plate,rice,7,273
+polo,rice,rice_gray_plate,rice,8,312
+polo,rice,rice_pink_plate,rice,8,312
