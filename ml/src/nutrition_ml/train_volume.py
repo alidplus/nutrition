@@ -28,6 +28,7 @@ from torch.utils.data import DataLoader, default_collate
 from .config import PROJECT_ROOT, ClassSpace, class_space, load_config, resolve_amp, resolve_path
 from .data.dataset import MultiViewVolumeDataset, assert_no_leakage, split_by_dish
 from .data.v1_manifest import load_training_manifest
+from .depth_features import DEPTH_FEATURE_NAMES
 from .geometry import FEATURE_NAMES, N_GEO
 from .models.volume_net import FastMultiViewVolumeNet, build_model
 from .plate_ruler import METRIC_FEATURE_NAMES
@@ -141,26 +142,44 @@ def param_groups(model: FastMultiViewVolumeNet, lr: float, wd: float, backbone_m
             for (bb, nd), ps in groups.items()]
 
 
-def use_plate_ruler(cfg) -> bool:
+def _volume_flag(cfg, name: str, default: bool = False) -> bool:
     volume = cfg.volume if hasattr(cfg, "volume") else cfg.get("volume", {})
-    return bool(volume.get("use_plate_ruler", False)) if hasattr(volume, "get") else bool(getattr(volume, "use_plate_ruler", False))
+    if hasattr(volume, "get"):
+        return bool(volume.get(name, default))
+    return bool(getattr(volume, name, default))
+
+
+def use_plate_ruler(cfg) -> bool:
+    return _volume_flag(cfg, "use_plate_ruler", False) or use_depth_features(cfg)
+
+
+def use_depth_features(cfg) -> bool:
+    return _volume_flag(cfg, "use_depth_features", False)
 
 
 def geo_feature_names(cfg) -> list[str]:
     names = list(FEATURE_NAMES)
     if use_plate_ruler(cfg):
         names.extend(METRIC_FEATURE_NAMES)
+    if use_depth_features(cfg):
+        names.extend(DEPTH_FEATURE_NAMES)
     return names
 
 
 def n_geo_for(cfg) -> int:
-    return N_GEO + (len(METRIC_FEATURE_NAMES) if use_plate_ruler(cfg) else 0)
+    n_geo = N_GEO
+    if use_plate_ruler(cfg):
+        n_geo += len(METRIC_FEATURE_NAMES)
+    if use_depth_features(cfg):
+        n_geo += len(DEPTH_FEATURE_NAMES)
+    return n_geo
 
 
 def save_ckpt(path: Path, model, cfg, classes, epoch: int, metrics: dict) -> None:
     torch.save({"model": model.state_dict(), "model_kwargs": {k: v for k, v in model.hparams.items()},
                 "classes": classes.to_dict(), "feature_names": geo_feature_names(cfg),
                 "use_plate_ruler": use_plate_ruler(cfg),
+                "use_depth_features": use_depth_features(cfg),
                 "geo_mean": model.geo_mean.detach().cpu().tolist(),
                 "geo_std": model.geo_std.detach().cpu().tolist(),
                 "img_size": int(cfg.preprocess.img_size), "crop_pad": float(cfg.preprocess.crop_pad),
@@ -572,6 +591,7 @@ def prepare_run(cfg, manifest: str | Path | None, run_dir: Path, *, no_pretraine
     df.to_csv(run_dir / "manifest_with_splits.csv", index=False)
     with open(run_dir / "config.yaml", "w", encoding="utf-8") as fh:
         yaml.safe_dump(json.loads(json.dumps(cfg)), fh, allow_unicode=True, sort_keys=False)
+    depth = use_depth_features(cfg)
     ruler = use_plate_ruler(cfg)
     dishes_csv = None
     dataset_dir = cfg.paths.get("dataset_dir") if hasattr(cfg.paths, "get") else None
@@ -581,9 +601,19 @@ def prepare_run(cfg, manifest: str | Path | None, run_dir: Path, *, no_pretraine
         candidates.append(cand / "dishes.csv" if cand.is_dir() else cand)
     candidates.append(PROJECT_ROOT / "data_manifest" / "dishes.csv")
     dishes_csv = next((path for path in candidates if path is not None and Path(path).is_file()), None)
+    depth_cache = None
+    depth_backend = "dav2_small"
+    if hasattr(cfg.paths, "get"):
+        depth_cache = cfg.paths.get("depth_cache")
+    if hasattr(cfg.volume, "get"):
+        depth_backend = str(cfg.volume.get("depth_backend", depth_backend) or depth_backend)
+    if hasattr(cfg.paths, "get") and cfg.paths.get("depth_backend"):
+        depth_backend = str(cfg.paths.get("depth_backend"))
+    depth_cache = resolve_path(depth_cache) if depth_cache else (PROJECT_ROOT / "cache" / "depth")
     common = dict(img_size=pcfg.img_size, max_views=vcfg.max_views, crop_pad=pcfg.crop_pad,
                   mask_threshold=pcfg.mask_threshold, use_cache=tcfg.cache_in_ram,
-                  use_plate_ruler=ruler, dishes_csv=dishes_csv)
+                  use_plate_ruler=ruler, dishes_csv=dishes_csv,
+                  use_depth_features=depth, depth_cache=depth_cache, depth_backend=depth_backend)
     parts = {s: df[df["split"] == s] for s in ("train", "val", "test")}
     train_ds = MultiViewVolumeDataset(parts["train"], mode="random", p_single=vcfg.p_single_view, augment=True, **common)
     if tcfg.cache_in_ram:

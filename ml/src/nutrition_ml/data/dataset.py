@@ -19,7 +19,13 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 from tqdm import tqdm
 
-from ..config import ClassSpace
+from ..config import PROJECT_ROOT, ClassSpace
+from ..depth_features import (
+    DEPTH_FEATURE_NAMES,
+    cache_path_for,
+    extract_depth_features,
+    load_depth_map,
+)
 from ..geometry import CX_OFFSET_INDEX, N_GEO, load_view
 from ..plate_ruler import METRIC_FEATURE_NAMES, extract_metric_features, load_container_tables
 
@@ -185,17 +191,27 @@ class MultiViewVolumeDataset(Dataset):
     def __init__(self, df: pd.DataFrame, img_size: int = 224, max_views: int = 4, mode: str = "random",
                  p_single: float = 0.5, augment: bool = False, crop_pad: float = 0.08,
                  mask_threshold: int = 127, min_views: int = 1, use_cache: bool = True,
-                 use_plate_ruler: bool = False, dishes_csv: str | Path | None = None):
+                 use_plate_ruler: bool = False, dishes_csv: str | Path | None = None,
+                 use_depth_features: bool = False, depth_cache: str | Path | None = None,
+                 depth_backend: str = "dav2_small"):
         if mode not in ("random", "all", "single"):
             raise ValueError(mode)
         self.df = df.reset_index(drop=True)
         self.img_size, self.max_views, self.mode = img_size, max_views, mode
         self.p_single, self.augment = p_single, augment
         self.crop_pad, self.mask_threshold, self.use_cache = crop_pad, mask_threshold, use_cache
-        self.use_plate_ruler = bool(use_plate_ruler)
+        self.use_depth_features = bool(use_depth_features)
+        # Depth height features reuse the metric-ruler millimetre cues, so n_geo=48 implies the ruler.
+        self.use_plate_ruler = bool(use_plate_ruler) or self.use_depth_features
         self.n_geo = N_GEO + (len(METRIC_FEATURE_NAMES) if self.use_plate_ruler else 0)
+        if self.use_depth_features:
+            self.n_geo += len(DEPTH_FEATURE_NAMES)
         self._container_tables = load_container_tables(dishes_csv) if self.use_plate_ruler else None
         self._ruler_cache: dict[tuple, np.ndarray] = {}
+        self._ruler_debug_cache: dict[tuple, dict] = {}
+        self._depth_feat_cache: dict[tuple, np.ndarray] = {}
+        self.depth_backend = str(depth_backend or "dav2_small")
+        self.depth_cache = Path(depth_cache) if depth_cache is not None else (PROJECT_ROOT / "cache" / "depth")
         groups = {str(d): sorted(int(i) for i in idx) for d, idx in self.df.groupby("dish_id", sort=True).indices.items()}
         self.groups = {d: v for d, v in groups.items() if len(v) >= min_views}
         self.dish_ids = sorted(self.groups)
@@ -218,31 +234,83 @@ class MultiViewVolumeDataset(Dataset):
     def __len__(self) -> int:
         return len(self.items)
 
+    def _ruler_key(self, row: pd.Series) -> tuple:
+        return (str(row.get("dish_mask_path", "")), str(row.get("food_mask_path", "")),
+                str(row.get("dish_id", "")), str(row.get("plate_type", "")))
+
     def _ruler_features(self, row: pd.Series) -> np.ndarray:
-        key = (str(row.get("dish_mask_path", "")), str(row.get("food_mask_path", "")),
-               str(row.get("dish_id", "")), str(row.get("plate_type", "")))
+        feats, _ = self._ruler_features_and_debug(row)
+        return feats
+
+    def _ruler_features_and_debug(self, row: pd.Series) -> tuple[np.ndarray, dict]:
+        key = self._ruler_key(row)
         hit = self._ruler_cache.get(key)
         if hit is not None:
-            return hit
+            return hit, self._ruler_debug_cache.get(key, {})
         dish = cv2.imread(str(row["dish_mask_path"]), cv2.IMREAD_GRAYSCALE)
         food = cv2.imread(str(row["food_mask_path"]), cv2.IMREAD_GRAYSCALE)
+        debug: dict = {}
         if dish is None or food is None:
             feats = np.zeros(len(METRIC_FEATURE_NAMES), np.float32)
         else:
-            feats, _, _ = extract_metric_features(
+            feats, _, debug = extract_metric_features(
                 dish, food, str(row["plate_type"]), dish_id=str(row["dish_id"]),
                 threshold=self.mask_threshold, tables=self._container_tables,
             )
         if self.use_cache:
             self._ruler_cache[key] = feats
+            self._ruler_debug_cache[key] = debug
+        return feats, debug
+
+    def _image_id(self, row: pd.Series) -> str:
+        raw = row.get("image_id")
+        if raw is not None and str(raw).strip() and str(raw).strip().lower() != "nan":
+            return str(raw).strip()
+        return Path(str(row.get("image_path", ""))).stem
+
+    def _depth_features(self, row: pd.Series, metric_debug: dict) -> np.ndarray:
+        image_id = self._image_id(row)
+        key = (image_id, self.depth_backend, str(self.depth_cache))
+        hit = self._depth_feat_cache.get(key)
+        if hit is not None:
+            return hit
+        path = cache_path_for(self.depth_backend, image_id, cache_root=self.depth_cache)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"depth cache missing for {image_id}: {path}. "
+                "Run EXP-010 extract into ml/cache/depth/dav2_small/ before EXP-011 training."
+            )
+        depth_map, meta = load_depth_map(path)
+        dish = cv2.imread(str(row["dish_mask_path"]), cv2.IMREAD_GRAYSCALE)
+        food = cv2.imread(str(row["food_mask_path"]), cv2.IMREAD_GRAYSCALE)
+        if dish is None or food is None:
+            feats = np.zeros(len(DEPTH_FEATURE_NAMES), np.float32)
+        else:
+            kind = str(meta.get("output_kind") or "disparity")
+            feats, _, _ = extract_depth_features(
+                depth_map, dish, food,
+                output_kind=kind,
+                threshold=self.mask_threshold,
+                px_per_mm=metric_debug.get("px_per_mm"),
+                food_area_cm2_deproj=metric_debug.get("food_area_cm2_deproj"),
+                container_inner_depth_mm=metric_debug.get("container_inner_depth_mm"),
+                camera_elevation_sin=metric_debug.get("camera_elevation_sin"),
+                camera_elevation_cos=metric_debug.get("camera_elevation_cos"),
+            )
+        if self.use_cache:
+            self._depth_feat_cache[key] = feats
         return feats
 
     def view(self, i: int) -> tuple[np.ndarray, np.ndarray]:
         crop, feats = get_view(self.df.iloc[i], self.img_size, self.crop_pad, self.mask_threshold, self.use_cache)
         if not self.use_plate_ruler:
             return crop, feats
-        ruler = self._ruler_features(self.df.iloc[i])
-        return crop, np.concatenate([feats, ruler]).astype(np.float32)
+        row = self.df.iloc[i]
+        ruler, debug = self._ruler_features_and_debug(row)
+        parts = [feats, ruler]
+        if self.use_depth_features:
+            parts.append(self._depth_features(row, debug))
+        return crop, np.concatenate(parts).astype(np.float32)
 
     def precompute(self, desc: str = "caching views") -> None:
         """Decode + crop every photo once in the main process (shared with forked workers)."""
