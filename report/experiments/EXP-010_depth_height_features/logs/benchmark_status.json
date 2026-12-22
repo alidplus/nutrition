@@ -1,0 +1,5 @@
+{
+  "status": "missing_cache",
+  "cache_dir": "/agent/repos/nutrition/ml/cache/v1_640",
+  "note": "Benchmark needs ml/cache/v1_640/images. No timing is invented."
+}
