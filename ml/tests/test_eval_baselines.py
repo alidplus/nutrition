@@ -25,10 +25,12 @@ from nutrition_ml.eval_baselines import (
     mae,
     mape,
     median_ae,
+    onnx_geo_input_dim,
     pct_mae,
     public_frame,
     r2_score,
     rmse,
+    stage2_onnx_parity_skip_reason,
     write_public_csv,
 )
 from nutrition_ml.geometry import N_GEO
@@ -336,6 +338,55 @@ def test_chart_generator_writes_png_and_svg(tmp_path):
         svg = tmp_path / "figures" / f"{stem}.svg"
         assert png.is_file() and png.stat().st_size > 0
         assert svg.is_file() and svg.stat().st_size > 0
+
+
+class _FakeOnnxInput:
+    def __init__(self, name: str, shape):
+        self.name = name
+        self.shape = shape
+
+
+class _FakeOnnxSession:
+    """Minimal stand-in for onnxruntime.InferenceSession.get_inputs()."""
+
+    def __init__(self, geo_dim):
+        self._geo_dim = geo_dim
+
+    def get_inputs(self):
+        return [
+            _FakeOnnxInput("images", ["batch", "views", 5, 224, 224]),
+            _FakeOnnxInput("geo", ["batch", "views", self._geo_dim]),
+            _FakeOnnxInput("food_idx", ["batch", "views"]),
+            _FakeOnnxInput("plate_idx", ["batch", "views"]),
+            _FakeOnnxInput("view_mask", ["batch", "views"]),
+        ]
+
+
+def test_onnx_geo_input_dim_reads_static_and_string_shapes():
+    assert onnx_geo_input_dim(_FakeOnnxSession(14)) == 14
+    assert onnx_geo_input_dim(_FakeOnnxSession("35")) == 35
+    assert onnx_geo_input_dim(_FakeOnnxSession("n_geo")) is None
+
+
+def test_stage2_onnx_parity_skips_when_geo_dim_or_plate_ruler_differs():
+    v1 = _FakeOnnxSession(14)
+    ruler = _FakeOnnxSession(35)
+    assert stage2_onnx_parity_skip_reason(v1, n_geo=14, use_plate_ruler=False) is None
+    assert stage2_onnx_parity_skip_reason(ruler, n_geo=35, use_plate_ruler=True) is None
+
+    mismatch = stage2_onnx_parity_skip_reason(v1, n_geo=35, use_plate_ruler=True)
+    assert mismatch is not None
+    assert "ONNX geo dim 14" in mismatch
+    assert "checkpoint n_geo 35" in mismatch
+    assert "Skipping Stage 2 ONNX parity" in mismatch
+
+    flag_mismatch = stage2_onnx_parity_skip_reason(v1, n_geo=14, use_plate_ruler=True)
+    assert flag_mismatch is not None
+    assert "use_plate_ruler" in flag_mismatch
+
+    dynamic = stage2_onnx_parity_skip_reason(_FakeOnnxSession("n_geo"), n_geo=14, use_plate_ruler=False)
+    assert dynamic is not None
+    assert "missing or dynamic" in dynamic
 
 
 def test_save_ckpt_roundtrip_not_required_but_tiny_model_forwards():

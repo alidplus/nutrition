@@ -134,8 +134,8 @@ def generate_figures(out_dir: str | Path | None = None) -> list[Path]:
         ax.set_xticks(x)
         ax.set_xticklabels(models, rotation=25, ha="right")
         ax.set_ylabel("dish MAE vs true vol1 (mL)")
-        ax.set_title("EXP-009 tabular ablation per food")
-        ax.legend(ncol=4)
+        ax.set_title("EXP-009 tabular ablation per food", pad=28)
+        ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.02))
         save(fig, "plate_ruler_per_food_mae")
 
     ellipse = _csv_ready(data / "ellipse_rim_vs_full.csv")
