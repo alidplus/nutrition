@@ -1,0 +1,84 @@
+# EXP-011 opt-in Stage 2: v1 FastMultiViewVolumeNet plus plate-ruler and depth height features.
+# geo = geo14 + metric21 + depth13 = 48. No one-hot food/container ids in the geo vector.
+# Same GTX 1050 settings as D-047 / baseline_volume_v1.yaml. fp32 only (Pascal sm_61).
+# Default v1 training stays on configs/baseline_volume_v1.yaml with use_plate_ruler: false.
+# EXP-009 stays on configs/volume_v2_plate_ruler.yaml with n_geo=35.
+version: v3-ruler-depth-volume
+seed: 42
+
+classes:
+  foods: [polo, ghormeh, gheymeh, estamboli]
+  food_names_fa: {polo: "پلو", ghormeh: "قورمه", gheymeh: "قیمه", estamboli: "استانبولی"}
+  plates: [stew_gray_plate, stew_pink_plate, stew_black_bowl, rice_gray_plate, rice_pink_plate, rice_black_plate]
+
+paths:
+  data_root: /run/media/ali/STORAGE/nutrition
+  samples_dir: /run/media/ali/STORAGE/nutrition/samples
+  dataset_dir: data_manifest
+  manifest: data_manifest
+  cache_dir: cache/v1_640
+  depth_cache: cache/depth
+  depth_backend: dav2_small
+  yolo_dir: cache/yolo_seg_v1_640
+  runs_dir: runs
+
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+  stratify_by: [food_class, plate_type]
+
+preprocess:
+  mask_threshold: 127
+  crop_pad: 0.08
+  img_size: 224
+
+seg:
+  model: yolo11n-seg.pt
+  imgsz: 640
+  batch: 4
+  amp: false
+  workers: 2
+  cache: false
+  overlap_mask: false
+  patience: 30
+  polygon_epsilon: 0.002
+  min_polygon_area: 0.0005
+
+volume:
+  backbone: mobilenetv3_large_100
+  pretrained: true
+  embed_dim: 256
+  geo_hidden: 64
+  class_embed_dim: 16
+  attn_hidden: 128
+  dropout: 0.2
+  class_dropout: 0.15
+  volume_scale_ml: 250.0
+  max_views: 4
+  p_single_view: 0.5
+  target: vol1_visual_ml
+  use_plate_ruler: true
+  use_depth_features: true
+  depth_backend: dav2_small
+  geo_includes_class_ids: false
+
+train:
+  device: cuda
+  amp: false
+  epochs: 60
+  batch_size: 4
+  lr: 3.0e-4
+  backbone_lr_mult: 0.5
+  min_lr_frac: 0.02
+  weight_decay: 0.05
+  warmup_epochs: 2
+  num_workers: 2
+  cache_in_ram: true
+  loss: smooth_l1
+  smooth_l1_beta: 0.05
+  aux_cls_weight: 0.1
+  grad_clip: 2.0
+  checkpoint_every: 5
+
+export:
+  opset: 17
