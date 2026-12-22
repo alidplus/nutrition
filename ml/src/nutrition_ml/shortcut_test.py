@@ -1191,6 +1191,7 @@ def run_stage2(args, classes: ClassSpace, cfg, out_dir: Path, device: torch.devi
     crop_pad = float(meta["crop_pad"])
     mask_threshold = int(meta["mask_threshold"])
     max_views = int(meta["max_views"])
+    use_plate_ruler = bool(meta.get("use_plate_ruler", False))
     unknown_food = int(classes.unknown_food)
     unknown_plate = int(classes.unknown_plate)
     if unknown_food != classes.n_foods or unknown_plate != classes.n_plates:
@@ -1206,7 +1207,9 @@ def run_stage2(args, classes: ClassSpace, cfg, out_dir: Path, device: torch.devi
         try:
             view = load_oracle_view(row)
             views_by_id[image_id] = view
-            batch, err = try_pack_views([view], img_size, crop_pad, mask_threshold, max_views)
+            batch, err = try_pack_views(
+                [view], img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+            )
             if batch is None:
                 raise RuntimeError(err or "pack_failed")
             packed_k1[image_id] = batch
@@ -1252,7 +1255,9 @@ def run_stage2(args, classes: ClassSpace, cfg, out_dir: Path, device: torch.devi
         if fail:
             per_item.append(_stage2_fail_item(row, "primary_evenly_spaced", "baseline", fail))
             continue
-        batch, err = try_pack_views(views, img_size, crop_pad, mask_threshold, max_views)
+        batch, err = try_pack_views(
+            views, img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+        )
         if batch is None:
             per_item.append(_stage2_fail_item(row, "primary_evenly_spaced", "baseline", err or "pack_failed"))
             continue

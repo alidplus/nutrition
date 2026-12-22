@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "n_containers": 6,
+  "source_file": "ml/data_manifest/dishes.csv",
+  "frustum_capacity_ml": {
+    "rice_black_plate": 649.5046461756048,
+    "rice_gray_plate": 376.7589023737973,
+    "rice_pink_plate": 487.41417321363934,
+    "stew_black_bowl": 444.330371562309,
+    "stew_gray_plate": 381.07100009023713,
+    "stew_pink_plate": 606.9200959568074
+  }
+}

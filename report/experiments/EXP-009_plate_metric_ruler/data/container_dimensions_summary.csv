@@ -1,0 +1,7 @@
+container,container_diameter_mm,container_inner_depth_mm,container_outer_height_mm,container_hollow_arc_mm,container_outer_bottom_diameter_mm,container_rim_thickness_mm,rim_thickness_missing,frustum_capacity_ml,source_file,unit_length,unit_capacity
+rice_black_plate,245.0,19.0,26.0,257.0,170.0,5.0,0,649.5046461756048,ml/data_manifest/dishes.csv,mm,mL
+rice_gray_plate,239.0,13.0,20.0,245.0,141.0,0.0,1,376.7589023737973,ml/data_manifest/dishes.csv,mm,mL
+rice_pink_plate,255.0,15.0,21.5,263.0,147.0,0.0,1,487.41417321363934,ml/data_manifest/dishes.csv,mm,mL
+stew_black_bowl,149.0,47.0,55.0,190.0,65.0,2.0,0,444.330371562309,ml/data_manifest/dishes.csv,mm,mL
+stew_gray_plate,180.0,26.0,31.0,196.0,88.0,0.0,1,381.07100009023713,ml/data_manifest/dishes.csv,mm,mL
+stew_pink_plate,228.0,26.0,34.0,244.0,110.0,0.0,1,606.9200959568074,ml/data_manifest/dishes.csv,mm,mL

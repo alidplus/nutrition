@@ -12,6 +12,7 @@ import torch
 from ..config import ClassSpace, class_space, load_config
 from ..geometry import N_GEO, prepare_view
 from ..models.volume_net import model_from_checkpoint
+from ..plate_ruler import METRIC_FEATURE_NAMES, extract_metric_features
 from .checkpoints import resolve_seg_checkpoint, resolve_volume_checkpoint
 from .images import InvalidPhoto, decode_photo
 from .segment import YoloSegmenter
@@ -30,11 +31,16 @@ class PilotError(Exception):
 
 
 def pack_stage2_batch(views: list[dict], img_size: int, crop_pad: float, mask_threshold: int,
-                      max_views: int) -> dict[str, torch.Tensor]:
-    """Build the Stage 2 tensors used in training: images [1,V,5,S,S], geo, class ids, view mask."""
+                      max_views: int, *, use_plate_ruler: bool = False) -> dict[str, torch.Tensor]:
+    """Build the Stage 2 tensors used in training: images [1,V,5,S,S], geo, class ids, view mask.
+
+    Default `use_plate_ruler=False` keeps the v1 `n_geo=14` contract. When enabled, the
+    metric-ruler vector is appended and each view must include `plate_type` (and optionally `dish_id`).
+    """
     V, S = int(max_views), int(img_size)
+    n_geo = N_GEO + (len(METRIC_FEATURE_NAMES) if use_plate_ruler else 0)
     images = np.zeros((1, V, 5, S, S), np.uint8)
-    geo = np.zeros((1, V, N_GEO), np.float32)
+    geo = np.zeros((1, V, n_geo), np.float32)
     food_idx = np.zeros((1, V), np.int64)
     plate_idx = np.zeros((1, V), np.int64)
     view_mask = np.zeros((1, V), np.float32)
@@ -49,7 +55,15 @@ def pack_stage2_batch(views: list[dict], img_size: int, crop_pad: float, mask_th
         if int(cv2.countNonZero(view["food_mask"])) < 16:
             raise PilotError(f"no food detected in view {j + 1}", 422)
         images[0, j] = crop.transpose(2, 0, 1)
-        geo[0, j] = geom.features
+        if use_plate_ruler:
+            ruler, _, _ = extract_metric_features(
+                view["dish_mask"], view["food_mask"], str(view["plate_type"]),
+                dish_id=str(view["dish_id"]) if view.get("dish_id") is not None else None,
+                threshold=mask_threshold,
+            )
+            geo[0, j] = np.concatenate([geom.features, ruler]).astype(np.float32)
+        else:
+            geo[0, j] = geom.features
         food_idx[0, j] = int(view["food_idx"])
         plate_idx[0, j] = int(view["plate_idx"])
         view_mask[0, j] = 1.0
@@ -172,6 +186,7 @@ class PilotEngine:
             "mask_threshold": int(ckpt.get("mask_threshold", self.mask_threshold)),
             "max_views": int(ckpt.get("max_views", self.max_views)),
             "epoch": ckpt.get("epoch"),
+            "use_plate_ruler": bool(ckpt.get("use_plate_ruler", False)),
         }
         self.img_size = self._ckpt_meta["img_size"]
         self.crop_pad = self._ckpt_meta["crop_pad"]
@@ -218,6 +233,7 @@ class PilotEngine:
                 "dish_mask": dish_mask,
                 "food_idx": self.classes.food_to_idx[det["food_class"]],
                 "plate_idx": self.classes.plate_to_idx[det["plate_type"]],
+                "plate_type": det["plate_type"],
             })
             view_rows.append({
                 "filename": name,
@@ -237,6 +253,7 @@ class PilotEngine:
 
         batch = pack_stage2_batch(
             prepared, self.img_size, self.crop_pad, self.mask_threshold, self.max_views,
+            use_plate_ruler=bool(self._ckpt_meta.get("use_plate_ruler", False)),
         )
         device = self.device
         with torch.no_grad():

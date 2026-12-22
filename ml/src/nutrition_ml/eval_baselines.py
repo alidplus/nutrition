@@ -396,6 +396,7 @@ def load_oracle_view(row: pd.Series) -> dict:
         "plate_idx": int(row["plate_idx"]),
         "food_class": row["food_class"],
         "plate_type": row["plate_type"],
+        "dish_id": row["dish_id"],
     }
 
 
@@ -412,9 +413,11 @@ def detection_failure_reason(det: dict) -> str | None:
 
 
 def try_pack_views(views: list[dict], img_size: int, crop_pad: float, mask_threshold: int,
-                   max_views: int) -> tuple[dict | None, str | None]:
+                   max_views: int, *, use_plate_ruler: bool = False) -> tuple[dict | None, str | None]:
     try:
-        batch = pack_stage2_batch(views, img_size, crop_pad, mask_threshold, max_views)
+        batch = pack_stage2_batch(
+            views, img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+        )
         return batch, None
     except PilotError as exc:
         return None, str(exc.message)
@@ -475,6 +478,9 @@ def load_volume_model(weights: str | Path, device: torch.device):
         "mask_threshold": int(ckpt.get("mask_threshold", 127)),
         "max_views": int(ckpt.get("max_views", 4)),
         "epoch": ckpt.get("epoch"),
+        "use_plate_ruler": bool(ckpt.get("use_plate_ruler", False)),
+        "feature_names": list(ckpt.get("feature_names") or []),
+        "n_geo": int(model.geo_mean.numel()),
     }
     return model, meta
 
@@ -768,6 +774,7 @@ def eval_stage2_oracle(
     n_random_subsets: int,
     onnx_session=None,
     n_boot: int = 1000,
+    use_plate_ruler: bool = False,
 ) -> dict[str, pd.DataFrame]:
     views_by_id = {}
     per_image_rows = []
@@ -777,7 +784,9 @@ def eval_stage2_oracle(
         try:
             view = load_oracle_view(row)
             views_by_id[str(row["image_id"])] = view
-            batch, err = try_pack_views([view], img_size, crop_pad, mask_threshold, max_views)
+            batch, err = try_pack_views(
+                [view], img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+            )
             if batch is None:
                 pred = float("nan")
                 fail = err
@@ -831,7 +840,9 @@ def eval_stage2_oracle(
             views.append(view)
         pred_mv = float("nan")
         if not fail:
-            batch, err = try_pack_views(views, img_size, crop_pad, mask_threshold, max_views)
+            batch, err = try_pack_views(
+                views, img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+            )
             if batch is None:
                 fail = err or "pack_failed"
             else:
@@ -947,6 +958,7 @@ def eval_e2e(
     n_random_subsets: int,
     plans: list[dict] | None = None,
     n_boot: int = 1000,
+    use_plate_ruler: bool = False,
 ) -> dict[str, pd.DataFrame]:
     detections: dict[str, dict] = {}
     per_image_rows = []
@@ -972,8 +984,12 @@ def eval_e2e(
                     "food_mask": det["food_mask"],
                     "food_idx": classes.food_to_idx[pred_food],
                     "plate_idx": classes.plate_to_idx[pred_plate],
+                    "plate_type": pred_plate,
+                    "dish_id": row["dish_id"],
                 }
-                batch, err = try_pack_views([view], img_size, crop_pad, mask_threshold, max_views)
+                batch, err = try_pack_views(
+                    [view], img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+                )
                 if batch is None:
                     reason = err or "pack_failed"
                 else:
@@ -1048,8 +1064,12 @@ def eval_e2e(
                     "food_mask": det["food_mask"],
                     "food_idx": food_i,
                     "plate_idx": plate_i,
+                    "plate_type": pred_plate,
+                    "dish_id": dish_id,
                 })
-            batch, err = try_pack_views(packed, img_size, crop_pad, mask_threshold, max_views)
+            batch, err = try_pack_views(
+                packed, img_size, crop_pad, mask_threshold, max_views, use_plate_ruler=use_plate_ruler,
+            )
             if batch is None:
                 fail = err or "pack_failed"
             else:
@@ -1638,6 +1658,7 @@ def run(args: argparse.Namespace) -> Path:
             mask_threshold=volume_meta["mask_threshold"], max_views=volume_meta["max_views"],
             seed=int(args.seed), n_random_subsets=int(args.n_random_subsets),
             onnx_session=onnx_session, n_boot=int(args.n_bootstrap),
+            use_plate_ruler=bool(volume_meta.get("use_plate_ruler", False)),
         )
         write_public_csv(out_dir / "data" / "stage2_oracle_per_image.csv", oracle["per_image"], PER_IMAGE_ORACLE_COLS)
         write_public_csv(out_dir / "data" / "stage2_oracle_per_dish.csv", oracle["per_dish"], PER_DISH_ORACLE_COLS)
@@ -1663,6 +1684,7 @@ def run(args: argparse.Namespace) -> Path:
             mask_threshold=volume_meta["mask_threshold"], max_views=volume_meta["max_views"],
             seed=int(args.seed), n_random_subsets=int(args.n_random_subsets),
             plans=plans, n_boot=int(args.n_bootstrap),
+            use_plate_ruler=bool(volume_meta.get("use_plate_ruler", False)),
         )
         write_public_csv(out_dir / "data" / "e2e_per_image.csv", e2e["per_image"], E2E_PER_IMAGE_COLS)
         write_public_csv(out_dir / "data" / "e2e_per_dish.csv", e2e["per_dish"], E2E_PER_DISH_COLS)
