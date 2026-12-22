@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-12-22 18:43:51 UTC",
+  "generated_at_asia_tehran": "2026-12-22 22:13:51 (Asia/Tehran, UTC+3:30)",
+  "git_commit": "7a188557e1079bc742ed9b1b37f5d3d356bc53c3",
+  "hostname": "cursor",
+  "cpu_governor": "unknown",
+  "power_mode": "unknown",
+  "loadavg": "0.60 0.27 0.10 1/265 2355",
+  "device": "cpu",
+  "gpu": {
+    "available": false,
+    "reason": "nvidia-smi is not on PATH",
+    "name": null,
+    "utilization_pct": null,
+    "memory_used_mib": null,
+    "memory_total_mib": null,
+    "temperature_c": null
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cu124",
+    "sklearn": "1.9.1",
+    "transformers": "5.27.1"
+  },
+  "seed": 42,
+  "mode": "extract",
+  "backend": "dav2_small",
+  "flags": {
+    "mode": "extract",
+    "backend": "dav2_small",
+    "compare_backends": "",
+    "charts": false,
+    "device": "cpu",
+    "seed": 42,
+    "limit": 0,
+    "out_dir": "/agent/repos/nutrition/report/experiments/EXP-010_depth_height_features",
+    "dishes": "/agent/repos/nutrition/ml/data_manifest/dishes.csv",
+    "manifest": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+    "config": "/agent/repos/nutrition/ml/configs/baseline_volume_v1.yaml",
+    "cache_dir": "/agent/repos/nutrition/ml/cache/v1_640",
+    "depth_cache": "/agent/repos/nutrition/ml/cache/depth",
+    "anydepth_repo": "",
+    "anydepth_checkpoint": "",
+    "anydepth_variant": "dav2_sdt_vitb"
+  },
+  "volume_kind": "vol1_visual_ml",
+  "volume_note": "Volume is visual volume (vol1_visual_ml). Real volume (vol3) is not computed: the repository does not implement the class-dependent vol3/vol1 conversion.",
+  "vol3_computed": false,
+  "parts": {
+    "extract": {
+      "status": "missing_manifest",
+      "manifest": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+      "note": "Extract needs manifest_with_splits.csv. Cached maps are not invented."
+    }
+  },
+  "wall_clock_s": 0.30514273300002515,
+  "anydepth_setup": "AnyDepth weights are not bundled with this repository.\n\n1. Clone the official code:\n     git clone https://github.com/AIGeeksGroup/AnyDepth\n2. Download one published checkpoint (CC BY-NC-SA 4.0):\n     DAv2 + SDT (ViT-B): https://huggingface.co/AIGeeksGroup/AnyDepth/resolve/main/dav2_sdt_vitb.pth\n     DA3 + SDT (ViT-L):  https://huggingface.co/AIGeeksGroup/AnyDepth/resolve/main/da3_sdt_vitl.pth\n3. Re-run with:\n     --backend anydepth --anydepth-repo /path/to/AnyDepth --anydepth-checkpoint /path/to/dav2_sdt_vitb.pth\n\nPaper: https://arxiv.org/abs/2601.02760\nThis adapter never invents a checkpoint or pretends that inference ran.\n"
+}

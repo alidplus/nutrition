@@ -1,0 +1,5 @@
+{
+  "status": "missing_manifest",
+  "manifest": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+  "note": "Tabular ablation needs the laptop manifest_with_splits.csv with train/test splits."
+}
