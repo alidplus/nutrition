@@ -18,6 +18,8 @@ Status on 2026-12-22: laptop records say Stage 1 continuation and Stage 2 baseli
 
 Status on 2026-12-22 (EXP-008): the container-food shortcut test finished on the laptop at 15:15 Asia/Tehran (J-028, D-051, [experiments/EXP-008_container_food_shortcut/README.md](experiments/EXP-008_container_food_shortcut/README.md)). Stage 1 still names the food when only food pixels remain; Stage 2 primary MAE is close to a zero-pixel Ridge model that sees geometry plus food/plate ids. Next measurement work is plate-as-metric-ruler scaling (EXP-009) and depth maps, not leave-one-container-out retraining first.
 
+Status on 2026-12-22 (EXP-009): the plate-as-metric-ruler ablation finished on the laptop at 21:36 Asia/Tehran (J-029, D-052, [experiments/EXP-009_plate_metric_ruler/README.md](experiments/EXP-009_plate_metric_ruler/README.md)). Zero-pixel `geo14_plus_ruler_ridge` primary MAE is `28.02` mL, ahead of the EXP-009 neural net (`29.65` mL) and the EXP-007 v1 baseline (`30.17` mL). Real millimetre sizes replace the `plate_id` shortcut. The single-seed plate-ruler Stage 2 checkpoint is not adopted as the new baseline. Next measurement work is depth pre-processing (Depth Anything V2 vs AnyDepth), especially for `ghormeh`.
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -37,6 +39,7 @@ Status on 2026-12-22 (EXP-008): the container-food shortcut test finished on the
 | EXP-006 GTX 1050 baseline speed (Stage 1 AMP / Stage 2 fp32) | [experiments/EXP-006_gtx1050_baseline_speed/](experiments/EXP-006_gtx1050_baseline_speed/README.md) |
 | EXP-007 v1 baseline test-set evaluation and inference-speed benchmark | [experiments/EXP-007_baseline_test_eval/](experiments/EXP-007_baseline_test_eval/README.md) |
 | EXP-008 container-food shortcut test (tabular, Stage 1 and Stage 2 probes) | [experiments/EXP-008_container_food_shortcut/README.md](experiments/EXP-008_container_food_shortcut/README.md) |
+| EXP-009 plate-as-metric-ruler ablation (container mm, rim ellipse, Ridge, opt-in Stage 2) | [experiments/EXP-009_plate_metric_ruler/README.md](experiments/EXP-009_plate_metric_ruler/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -87,6 +90,9 @@ python exp007_figures.py           # redraw EXP-007 charts from the CSVs (does n
 # EXP-008: on the laptop, with checkpoints and the YOLO cache present:
 #   cd ml && .venv/bin/python -m nutrition_ml.shortcut_test --mode all --charts --device auto --seed 42
 python exp008_figures.py           # redraw EXP-008 charts from the CSVs (does not re-run models)
+# EXP-009: on the laptop, with the training manifest and cache present:
+#   cd ml && .venv/bin/python -m nutrition_ml.exp009_plate_ruler --mode tabular --charts --device auto --seed 42
+python exp009_figures.py           # redraw EXP-009 charts from the CSVs (does not re-run models)
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.

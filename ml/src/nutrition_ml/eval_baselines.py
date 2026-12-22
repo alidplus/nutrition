@@ -40,7 +40,7 @@ import yaml
 
 from .config import PROJECT_ROOT, ClassSpace, class_space, load_config, resolve_path
 from .export import dummy_inputs
-from .geometry import read_rgb
+from .geometry import N_GEO, read_rgb
 from .models.volume_net import INPUT_NAMES, OUTPUT_NAMES, model_from_checkpoint
 from .pilot.pipeline import PilotError, pack_stage2_batch
 from .pilot.segment import YoloSegmenter
@@ -452,6 +452,72 @@ def predict_volume_onnx(session, batch: dict) -> float:
     }
     out = session.run(list(OUTPUT_NAMES), feeds)
     return float(np.asarray(out[0]).reshape(-1)[0])
+
+
+def _onnx_shape_dim(value) -> int | None:
+    """Parse one ONNX Runtime shape entry. Dynamic axes are strings such as 'batch'."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, str) and value.isdigit():
+        return int(value)
+    return None
+
+
+def onnx_geo_input_dim(session) -> int | None:
+    """Return the last axis of the ONNX `geo` input, or None if it is missing/dynamic.
+
+    Stage 2 ONNX inputs are named `images`, `geo`, `food_idx`, `plate_idx`, `view_mask`.
+    `geo` is `[batch, views, n_geo]`. v1 graphs use `n_geo=14`; plate-ruler graphs use 35.
+    """
+    getter = getattr(session, "get_inputs", None)
+    if getter is None:
+        return None
+    for inp in getter():
+        if getattr(inp, "name", None) != "geo":
+            continue
+        shape = list(getattr(inp, "shape", None) or [])
+        if not shape:
+            return None
+        return _onnx_shape_dim(shape[-1])
+    return None
+
+
+def onnx_implies_plate_ruler(n_geo: int | None) -> bool | None:
+    """v1 Stage 2 uses n_geo=14. Any other known geo width is treated as plate-ruler."""
+    if n_geo is None:
+        return None
+    return int(n_geo) != int(N_GEO)
+
+
+def stage2_onnx_parity_skip_reason(session, *, n_geo: int, use_plate_ruler: bool) -> str | None:
+    """Skip ONNX parity when the graph geo width disagrees with the PyTorch checkpoint.
+
+    Feeding a 35-feature plate-ruler batch into a v1 ONNX graph (geo dim 14) raises
+    ONNXRuntimeError. Inspect the graph first and skip with a warning instead.
+    """
+    onnx_n_geo = onnx_geo_input_dim(session)
+    reasons: list[str] = []
+    if onnx_n_geo is None:
+        reasons.append("ONNX geo input dimension is missing or dynamic")
+    elif int(onnx_n_geo) != int(n_geo):
+        reasons.append(
+            f"ONNX geo dim {int(onnx_n_geo)} does not match checkpoint n_geo {int(n_geo)}"
+        )
+    onnx_ruler = onnx_implies_plate_ruler(onnx_n_geo)
+    if onnx_ruler is not None and bool(onnx_ruler) != bool(use_plate_ruler):
+        reasons.append(
+            f"ONNX use_plate_ruler inferred as {bool(onnx_ruler)} "
+            f"but checkpoint use_plate_ruler is {bool(use_plate_ruler)}"
+        )
+    if not reasons:
+        return None
+    return (
+        "Skipping Stage 2 ONNX parity: "
+        + "; ".join(reasons)
+        + ". Export ONNX from the same checkpoint before comparing PyTorch and ONNX Runtime."
+    )
 
 
 def resolve_device(name: str) -> torch.device:
@@ -1284,28 +1350,43 @@ def run_benchmarks(args, cfg, volume_model, volume_meta, device_name: str, out_d
         import onnxruntime as ort
         providers = ["CPUExecutionProvider"]
         sess = ort.InferenceSession(str(args.volume_onnx), providers=providers)
-        for k in (1, 4):
-            inputs = dummy_inputs(volume_model.cpu(), 1, k, img_size, seed=int(args.seed) + 10 + k)
-            feeds = {n: t.numpy() for n, t in zip(INPUT_NAMES, inputs)}
-            def _ort(s=sess, f=feeds):
-                s.run(list(OUTPUT_NAMES), f)
-            samples = time_iters(_ort, warmup=warmup, iters=iters, cuda=False)
-            record("stage2", "onnx", "cpu", k, samples)
-        available = set(ort.get_available_providers())
-        if "CUDAExecutionProvider" in available and device_name != "cpu":
-            try:
-                sess_cuda = ort.InferenceSession(
-                    str(args.volume_onnx), providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
-                )
-                for k in (1, 4):
-                    inputs = dummy_inputs(volume_model.cpu(), 1, k, img_size, seed=int(args.seed) + 20 + k)
-                    feeds = {n: t.numpy() for n, t in zip(INPUT_NAMES, inputs)}
-                    def _ort_cuda(s=sess_cuda, f=feeds):
-                        s.run(list(OUTPUT_NAMES), f)
-                    samples = time_iters(_ort_cuda, warmup=warmup, iters=iters, cuda=True)
-                    record("stage2", "onnx", "cuda", k, samples)
-            except Exception as exc:
-                _write_json(out_dir / "logs" / "bench_stage2_onnx_cuda_error.json", {"error": str(exc)})
+        skip_reason = stage2_onnx_parity_skip_reason(
+            sess,
+            n_geo=int(volume_meta.get("n_geo") or volume_model.geo_mean.numel()),
+            use_plate_ruler=bool(volume_meta.get("use_plate_ruler", False)),
+        )
+        if skip_reason:
+            print(f"warning: {skip_reason}")
+            _write_json(out_dir / "logs" / "bench_stage2_onnx_skipped.json", {
+                "skipped": True,
+                "reason": skip_reason,
+                "checkpoint_n_geo": int(volume_meta.get("n_geo") or volume_model.geo_mean.numel()),
+                "checkpoint_use_plate_ruler": bool(volume_meta.get("use_plate_ruler", False)),
+                "onnx_geo_dim": onnx_geo_input_dim(sess),
+            })
+        else:
+            for k in (1, 4):
+                inputs = dummy_inputs(volume_model.cpu(), 1, k, img_size, seed=int(args.seed) + 10 + k)
+                feeds = {n: t.numpy() for n, t in zip(INPUT_NAMES, inputs)}
+                def _ort(s=sess, f=feeds):
+                    s.run(list(OUTPUT_NAMES), f)
+                samples = time_iters(_ort, warmup=warmup, iters=iters, cuda=False)
+                record("stage2", "onnx", "cpu", k, samples)
+            available = set(ort.get_available_providers())
+            if "CUDAExecutionProvider" in available and device_name != "cpu":
+                try:
+                    sess_cuda = ort.InferenceSession(
+                        str(args.volume_onnx), providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
+                    )
+                    for k in (1, 4):
+                        inputs = dummy_inputs(volume_model.cpu(), 1, k, img_size, seed=int(args.seed) + 20 + k)
+                        feeds = {n: t.numpy() for n, t in zip(INPUT_NAMES, inputs)}
+                        def _ort_cuda(s=sess_cuda, f=feeds):
+                            s.run(list(OUTPUT_NAMES), f)
+                        samples = time_iters(_ort_cuda, warmup=warmup, iters=iters, cuda=True)
+                        record("stage2", "onnx", "cuda", k, samples)
+                except Exception as exc:
+                    _write_json(out_dir / "logs" / "bench_stage2_onnx_cuda_error.json", {"error": str(exc)})
 
     write_public_csv(out_dir / "data" / "latency_summary.csv", pd.DataFrame(summary_rows))
     write_public_csv(out_dir / "data" / "latency_raw.csv", pd.DataFrame(raw_rows))
@@ -1652,6 +1733,21 @@ def run(args: argparse.Namespace) -> Path:
         if args.volume_onnx and Path(args.volume_onnx).is_file():
             import onnxruntime as ort
             onnx_session = ort.InferenceSession(str(args.volume_onnx), providers=["CPUExecutionProvider"])
+            skip_reason = stage2_onnx_parity_skip_reason(
+                onnx_session,
+                n_geo=int(volume_meta["n_geo"]),
+                use_plate_ruler=bool(volume_meta.get("use_plate_ruler", False)),
+            )
+            if skip_reason:
+                print(f"warning: {skip_reason}")
+                _write_json(out_dir / "logs" / "stage2_onnx_parity_skipped.json", {
+                    "skipped": True,
+                    "reason": skip_reason,
+                    "checkpoint_n_geo": int(volume_meta["n_geo"]),
+                    "checkpoint_use_plate_ruler": bool(volume_meta.get("use_plate_ruler", False)),
+                    "onnx_geo_dim": onnx_geo_input_dim(onnx_session),
+                })
+                onnx_session = None
         oracle = eval_stage2_oracle(
             volume_model, df, device=device,
             img_size=volume_meta["img_size"], crop_pad=volume_meta["crop_pad"],
