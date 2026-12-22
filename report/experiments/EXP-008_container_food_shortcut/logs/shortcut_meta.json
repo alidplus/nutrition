@@ -1,0 +1,73 @@
+{
+  "generated_at_utc": "2026-12-22 11:28:18 UTC",
+  "generated_at_asia_tehran": "2026-12-22 14:58:18 (Asia/Tehran, UTC+3:30)",
+  "git_commit": "11d51994d227a26ece5c5be8dc75d98223cd5ff8",
+  "hostname": "cursor",
+  "cpu_governor": "unknown",
+  "power_mode": "unknown",
+  "loadavg": "0.57 0.43 0.19 1/259 2262",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cu124",
+    "ultralytics": "8.4.225",
+    "sklearn": "1.9.1"
+  },
+  "seed": 42,
+  "mode": "audit",
+  "flags": {
+    "mode": "audit",
+    "charts": true,
+    "device": "cpu",
+    "seed": 42,
+    "out_dir": "../report/experiments/EXP-008_container_food_shortcut",
+    "dishes": "/agent/repos/nutrition/ml/data_manifest/dishes.csv",
+    "manifest": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+    "seg_weights": "/agent/repos/nutrition/ml/runs/seg/job_b6a84f99db-from-weights/weights/best.pt",
+    "volume_weights": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/best.pt",
+    "yolo_data": "/agent/repos/nutrition/ml/cache/yolo_seg_v1_640/data.yaml",
+    "cache": "/agent/repos/nutrition/ml/cache/v1_640",
+    "config": "/agent/repos/nutrition/ml/configs/baseline_volume_v1.yaml",
+    "split": "test",
+    "exp007_dir": "/agent/repos/nutrition/report/experiments/EXP-007_baseline_test_eval"
+  },
+  "volume_kind": "vol1_visual_ml",
+  "volume_note": "Volume is visual volume (vol1_visual_ml). Real volume (vol3) is not computed: the repository does not implement the class-dependent vol3/vol1 conversion.",
+  "vol3_computed": false,
+  "parts": {
+    "audit": {
+      "status": "ok",
+      "n_dishes": 95,
+      "n_annotated_photos": 3693,
+      "n_foods": 4,
+      "n_containers": 6,
+      "cramers_v_food_container": 0.579629372392199,
+      "chi2_food_container": 95.75150966183574,
+      "mutual_info_bits": 0.9991029209539506,
+      "normalized_mi": 0.44050339204081923,
+      "entropy_food_bits": 1.9940487299795093,
+      "entropy_container_bits": 2.579800817759586,
+      "conditional_entropy_food_given_container_bits": 0.9949458090255585,
+      "food_group_from_container_accuracy": 1.0,
+      "eta2_vol1_container": 0.5933457345268615,
+      "eta2_vol1_food": 0.6270904661808474,
+      "eta2_vol1_food_x_container": 0.6369906444940535,
+      "eta2_vol3_container": 0.01484252029354732,
+      "eta2_vol3_food": 0.015476263374369897,
+      "eta2_vol3_food_x_container": 0.019762424136106307,
+      "n_dishes_vol1": 77,
+      "n_dishes_vol3": 95,
+      "source_file": "ml/data_manifest/dishes.csv",
+      "excluded_rule": "excluded=1 dropped",
+      "unit": "dish"
+    },
+    "charts": [
+      "/agent/repos/nutrition/report/experiments/EXP-008_container_food_shortcut/figures/confound_food_x_container_heatmap.png",
+      "/agent/repos/nutrition/report/experiments/EXP-008_container_food_shortcut/figures/confound_food_x_container_heatmap.svg",
+      "/agent/repos/nutrition/report/experiments/EXP-008_container_food_shortcut/figures/confound_volume_by_container.png",
+      "/agent/repos/nutrition/report/experiments/EXP-008_container_food_shortcut/figures/confound_volume_by_container.svg"
+    ]
+  },
+  "wall_clock_s": 1.868588136999989,
+  "unknown_embedding_note": "FastMultiViewVolumeNet food_emb / plate_emb have n_classes+1 rows; index n_foods / n_plates is the trained unknown slot. Out-of-range ids are never passed."
+}
