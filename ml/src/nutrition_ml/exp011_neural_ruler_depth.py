@@ -610,16 +610,39 @@ def generate_figures(out_dir: Path) -> list[Path]:
     curve = data / "training_curve.csv"
     if curve.is_file():
         df = pd.read_csv(curve)
-        fig, ax = plt.subplots(figsize=(7.0, 4.2))
+        fig, ax_loss = plt.subplots(figsize=(8.0, 5.4))
+        ax_mae = ax_loss.twinx()
+        # rcParams hide the right spine; the twin MAE axis needs it visible.
+        ax_mae.spines["right"].set_visible(True)
+        ax_loss.spines["top"].set_visible(False)
+        ax_mae.spines["top"].set_visible(False)
+        loss_color, mae_color = "#1f77b4", "#d62728"
         if "train_loss" in df.columns and df["train_loss"].notna().any():
-            ax.plot(df["epoch"], df["train_loss"], label="train loss", color="#1f77b4")
+            ax_loss.plot(df["epoch"], df["train_loss"], label="train loss", color=loss_color, linewidth=1.8)
         if "val_mae_ml" in df.columns and df["val_mae_ml"].notna().any():
-            ax.plot(df["epoch"], df["val_mae_ml"], label="val multi-view MAE (mL)", color="#d62728")
-        ax.set_xlabel("epoch")
-        ax.set_ylabel("loss / MAE")
-        ax.set_title("EXP-011 training curve")
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False)
-        fig.tight_layout()
+            ax_mae.plot(
+                df["epoch"], df["val_mae_ml"], label="val multi-view MAE (mL)",
+                color=mae_color, linewidth=1.8,
+            )
+        ax_loss.set_xlabel("epoch")
+        ax_loss.set_ylabel("train loss", color=loss_color)
+        ax_mae.set_ylabel("val multi-view MAE (mL)", color=mae_color)
+        ax_loss.tick_params(axis="y", labelcolor=loss_color)
+        ax_mae.tick_params(axis="y", labelcolor=mae_color)
+        ax_mae.grid(False)
+        fig.suptitle("EXP-011 training curve", y=0.98)
+        handles_l, labels_l = ax_loss.get_legend_handles_labels()
+        handles_r, labels_r = ax_mae.get_legend_handles_labels()
+        fig.legend(
+            handles_l + handles_r,
+            labels_l + labels_r,
+            loc="upper center",
+            bbox_to_anchor=(0.5, 0.925),
+            ncol=2,
+            frameon=False,
+            borderaxespad=0.0,
+        )
+        fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.86))
         save(fig, "training_curve")
     return written
 

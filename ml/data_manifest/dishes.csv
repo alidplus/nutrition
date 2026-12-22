@@ -66,7 +66,7 @@ GHORMEH-2,GHORMEH,ghormeh,GHORMEH-2,,stew_pink_plate,plate,pink,150,150,150,plus
 GHORMEH-20,GHORMEH,ghormeh,GHORMEH-20,,stew_pink_plate,plate,pink,300,300,,tolerance_only_no_value,270,number,,self_cooked,39,93,39,39,0,0,,1,0,1,228,34,,,228,26,34,244,110,,verified
 GHORMEH-21,GHORMEH,ghormeh,GHORMEH-21,,stew_black_bowl,bowl,black,300,300,290,plusminus_10,280,number,0.9655,self_cooked,39,258,39,39,0,0,,1,1,1,,,149,55,149,47,55,190,65,2,verified
 GHORMEH-3,GHORMEH,ghormeh,GHORMEH-3,,stew_black_bowl,bowl,black,150,150,140,plusminus_10,140,number,1,self_cooked,39,158,39,39,0,0,,1,1,1,,,149,55,149,47,55,190,65,2,verified
-GHORMEH-4,GHORMEH,ghormeh,GHORMEH-4,,stew_gray_plate,plate,gray,175,175,170,plusminus_10,115,number,0.6765,self_cooked,39,180,39,39,0,0,,1,1,1,180,31,,,180,26,31,196,88,,verified
+GHORMEH-4,GHORMEH,ghormeh,GHORMEH-4,,stew_gray_plate,plate,gray,175,175,170,plusminus_10,115,number,0.6765,self_cooked,39,180,39,39,0,0,,1,1,0,180,31,,,180,26,31,196,88,,verified
 GHORMEH-5,GHORMEH,ghormeh,GHORMEH-5,,stew_pink_plate,plate,pink,175,175,160,plusminus_10,160,number,1,self_cooked,39,232,39,39,0,0,,1,1,1,228,34,,,228,26,34,244,110,,verified
 GHORMEH-6,GHORMEH,ghormeh,GHORMEH-6,,stew_black_bowl,bowl,black,175,175,160,plusminus_10,160,number,1,self_cooked,39,327,39,39,0,0,,1,1,1,,,149,55,149,47,55,190,65,2,verified
 GHORMEH-7,GHORMEH,ghormeh,GHORMEH-7,,stew_gray_plate,plate,gray,200,200,190,plusminus_10,180,number,0.9474,self_cooked,39,179,39,39,0,0,,1,1,1,180,31,,,180,26,31,196,88,,verified

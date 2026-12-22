@@ -27,7 +27,12 @@ def test_real_v1_manifest_maps_six_containers_and_masks_missing_vol1():
     assert set(vol1["plate_type"]) == set(V1_CONTAINERS)
     assert set(vol3["plate_type"]) == set(V1_CONTAINERS)
     assert vol1["dish_id"].nunique() == 77
-    assert vol3["dish_id"].nunique() == 95
+    # 95 dishes have vol3; GHORMEH-4 keeps raw vol3=115 but use_for_volume_real=0 (D-055).
+    assert vol3["dish_id"].nunique() == 94
+    assert "GHORMEH-4" in set(vol1["dish_id"])
+    assert "GHORMEH-4" not in set(vol3["dish_id"])
+    seg = load_v1_training_frame(REAL_MANIFEST, classes, purpose="segmentation", check_files=False)
+    assert "GHORMEH-4" in set(seg["dish_id"])
     assert vol1["volume_ml"].notna().all()
     assert (vol1["volume_ml"] > 0).all()
     assert "GHORMEH-17b" not in set(vol3["dish_id"])

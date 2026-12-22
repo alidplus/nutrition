@@ -478,6 +478,64 @@ def test_missing_vol3_column_is_handled_and_cli_manifest_override(tmp_path):
         assert "note" not in frame.columns
 
 
+def test_ghormeh4_excluded_from_vol3_fit_but_kept_for_vol1_and_segmentation():
+    """GHORMEH-4 use_for_volume_real=0.
+
+    Reason (Ali, 2026-12-22; D-055): vol3/vol1 ratio 0.6765 vs 0.93-1.03 for all
+    other ghormeh dishes; raw vol3=115 kept intact. exclude_reason stays empty
+    because loaders in ml/src and ml/scripts do not drop dishes from a non-empty
+    exclude_reason. Segmentation and vol1 flags stay on.
+    """
+    diag = _load_diag()
+    dishes = diag.attach_splits(diag.load_dishes_table(DISHES), pd.read_csv(SPLITS))
+    row = dishes[dishes["dish_id"] == "GHORMEH-4"].iloc[0]
+    assert float(row["vol1_visual_ml"]) == 170.0
+    assert float(row["vol3_real_ml"]) == 115.0
+    assert float(row["ratio_vol3_over_vol1"]) == pytest.approx(0.6765)
+    assert int(row["excluded"]) == 0
+    assert str(row.get("exclude_reason", "")).strip() in {"", "nan"}
+    assert int(row["use_for_segmentation"]) == 1
+    assert int(row["use_for_volume_visual"]) == 1
+    assert int(row["use_for_volume_real"]) == 0
+
+    fitted = diag.fit_vol3_ratios_train_only(dishes, split_col="split")
+    ghormeh = fitted[fitted["food_class"] == "ghormeh"].iloc[0]
+    train_real = dishes[
+        (dishes["food_class"] == "ghormeh")
+        & (dishes["split"] == "train")
+        & (pd.to_numeric(dishes["use_for_volume_real"], errors="coerce") == 1)
+        & (dishes["vol1_visual_ml"] > 0)
+        & dishes["vol3_real_ml"].notna()
+    ]
+    assert "GHORMEH-4" not in set(train_real["dish_id"])
+    assert int(ghormeh["n_train"]) == int(len(train_real))
+    expected_median = float((train_real["vol3_real_ml"] / train_real["vol1_visual_ml"]).median())
+    assert float(ghormeh["median_ratio"]) == pytest.approx(expected_median)
+
+    leaked = dishes.copy()
+    leaked.loc[leaked["dish_id"] == "GHORMEH-4", "vol3_real_ml"] = 999.0
+    fitted_poisoned = diag.fit_vol3_ratios_train_only(leaked, split_col="split")
+    poisoned = fitted_poisoned[fitted_poisoned["food_class"] == "ghormeh"].iloc[0]
+    assert float(poisoned["median_ratio"]) == pytest.approx(float(ghormeh["median_ratio"]))
+    assert int(poisoned["n_train"]) == int(ghormeh["n_train"])
+
+    eval_rows = diag.evaluate_vol3_conversion(
+        dishes, fitted, splits=("val", "test"), estimator="median_ratio", vol1_source="oracle",
+    )
+    assert eval_rows["n"].min() >= 1
+    # GHORMEH-4 is a train dish, so val/test n is unchanged by the vol3 flag; the
+    # filter still drops any val/test row whose use_for_volume_real is 0.
+    flagged = dishes.copy()
+    flagged.loc[flagged["dish_id"] == "GHORMEH-3", "use_for_volume_real"] = 0
+    dropped = diag.evaluate_vol3_conversion(
+        flagged, fitted, splits=("test",), estimator="median_ratio", vol1_source="oracle",
+    )
+    kept = diag.evaluate_vol3_conversion(
+        dishes, fitted, splits=("test",), estimator="median_ratio", vol1_source="oracle",
+    )
+    assert int(dropped["n"].iloc[0]) == int(kept["n"].iloc[0]) - 1
+
+
 def test_repo_dishes_csv_contains_vol3_and_committed_prediction_tables():
     diag = _load_diag()
     dishes = diag.load_dishes_table(DISHES)
