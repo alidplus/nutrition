@@ -25,11 +25,12 @@ import torch.nn.functional as F
 import yaml
 from torch.utils.data import DataLoader, default_collate
 
-from .config import ClassSpace, class_space, load_config, resolve_amp, resolve_path
+from .config import PROJECT_ROOT, ClassSpace, class_space, load_config, resolve_amp, resolve_path
 from .data.dataset import MultiViewVolumeDataset, assert_no_leakage, split_by_dish
 from .data.v1_manifest import load_training_manifest
 from .geometry import FEATURE_NAMES, N_GEO
 from .models.volume_net import FastMultiViewVolumeNet, build_model
+from .plate_ruler import METRIC_FEATURE_NAMES
 
 
 def seed_everything(seed: int) -> None:
@@ -140,9 +141,28 @@ def param_groups(model: FastMultiViewVolumeNet, lr: float, wd: float, backbone_m
             for (bb, nd), ps in groups.items()]
 
 
+def use_plate_ruler(cfg) -> bool:
+    volume = cfg.volume if hasattr(cfg, "volume") else cfg.get("volume", {})
+    return bool(volume.get("use_plate_ruler", False)) if hasattr(volume, "get") else bool(getattr(volume, "use_plate_ruler", False))
+
+
+def geo_feature_names(cfg) -> list[str]:
+    names = list(FEATURE_NAMES)
+    if use_plate_ruler(cfg):
+        names.extend(METRIC_FEATURE_NAMES)
+    return names
+
+
+def n_geo_for(cfg) -> int:
+    return N_GEO + (len(METRIC_FEATURE_NAMES) if use_plate_ruler(cfg) else 0)
+
+
 def save_ckpt(path: Path, model, cfg, classes, epoch: int, metrics: dict) -> None:
     torch.save({"model": model.state_dict(), "model_kwargs": {k: v for k, v in model.hparams.items()},
-                "classes": classes.to_dict(), "feature_names": list(FEATURE_NAMES),
+                "classes": classes.to_dict(), "feature_names": geo_feature_names(cfg),
+                "use_plate_ruler": use_plate_ruler(cfg),
+                "geo_mean": model.geo_mean.detach().cpu().tolist(),
+                "geo_std": model.geo_std.detach().cpu().tolist(),
                 "img_size": int(cfg.preprocess.img_size), "crop_pad": float(cfg.preprocess.crop_pad),
                 "mask_threshold": int(cfg.preprocess.mask_threshold), "max_views": int(cfg.volume.max_views),
                 "epoch": epoch, "metrics": metrics}, path)
@@ -552,13 +572,23 @@ def prepare_run(cfg, manifest: str | Path | None, run_dir: Path, *, no_pretraine
     df.to_csv(run_dir / "manifest_with_splits.csv", index=False)
     with open(run_dir / "config.yaml", "w", encoding="utf-8") as fh:
         yaml.safe_dump(json.loads(json.dumps(cfg)), fh, allow_unicode=True, sort_keys=False)
+    ruler = use_plate_ruler(cfg)
+    dishes_csv = None
+    dataset_dir = cfg.paths.get("dataset_dir") if hasattr(cfg.paths, "get") else None
+    candidates = []
+    if dataset_dir:
+        cand = resolve_path(dataset_dir)
+        candidates.append(cand / "dishes.csv" if cand.is_dir() else cand)
+    candidates.append(PROJECT_ROOT / "data_manifest" / "dishes.csv")
+    dishes_csv = next((path for path in candidates if path is not None and Path(path).is_file()), None)
     common = dict(img_size=pcfg.img_size, max_views=vcfg.max_views, crop_pad=pcfg.crop_pad,
-                  mask_threshold=pcfg.mask_threshold, use_cache=tcfg.cache_in_ram)
+                  mask_threshold=pcfg.mask_threshold, use_cache=tcfg.cache_in_ram,
+                  use_plate_ruler=ruler, dishes_csv=dishes_csv)
     parts = {s: df[df["split"] == s] for s in ("train", "val", "test")}
     train_ds = MultiViewVolumeDataset(parts["train"], mode="random", p_single=vcfg.p_single_view, augment=True, **common)
     if tcfg.cache_in_ram:
         MultiViewVolumeDataset(df, mode="single", **common).precompute()
-    model = build_model(cfg, classes, N_GEO, pretrained=False if no_pretrained else None)
+    model = build_model(cfg, classes, n_geo_for(cfg), pretrained=False if no_pretrained else None)
     model.set_geo_stats(*_geo_mean_std(train_ds))
     model.to(device)
     workers = int(tcfg.num_workers)

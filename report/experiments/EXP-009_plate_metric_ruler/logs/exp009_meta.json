@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-22 12:47:38 UTC",
+  "generated_at_asia_tehran": "2026-12-22 16:17:38 (Asia/Tehran, UTC+3:30)",
+  "git_commit": "ecf62accece912c6df8279e1c342fcad037d4f96",
+  "hostname": "cursor",
+  "cpu_governor": "unknown",
+  "power_mode": "unknown",
+  "loadavg": "0.41 0.23 0.10 1/260 2280",
+  "device": "cpu",
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.6.0+cu124",
+    "sklearn": "1.9.1"
+  },
+  "seed": 42,
+  "mode": "audit",
+  "flags": {
+    "mode": "audit",
+    "charts": true,
+    "device": "cpu",
+    "seed": 42,
+    "out_dir": "/agent/repos/nutrition/report/experiments/EXP-009_plate_metric_ruler",
+    "dishes": "/agent/repos/nutrition/ml/data_manifest/dishes.csv",
+    "manifest": "/agent/repos/nutrition/ml/runs/queue/jobs/job_bdea80829d/manifest_with_splits.csv",
+    "config": "/agent/repos/nutrition/ml/configs/baseline_volume_v1.yaml"
+  },
+  "volume_kind": "vol1_visual_ml",
+  "volume_note": "Volume is visual volume (vol1_visual_ml). Real volume (vol3) is not computed: the repository does not implement the class-dependent vol3/vol1 conversion.",
+  "vol3_computed": false,
+  "parts": {
+    "audit": {
+      "status": "ok",
+      "n_containers": 6,
+      "source_file": "ml/data_manifest/dishes.csv",
+      "frustum_capacity_ml": {
+        "rice_black_plate": 649.5046461756048,
+        "rice_gray_plate": 376.7589023737973,
+        "rice_pink_plate": 487.41417321363934,
+        "stew_black_bowl": 444.330371562309,
+        "stew_gray_plate": 381.07100009023713,
+        "stew_pink_plate": 606.9200959568074
+      }
+    },
+    "charts": [
+      "/agent/repos/nutrition/report/experiments/EXP-009_plate_metric_ruler/figures/container_frustum_capacity.png",
+      "/agent/repos/nutrition/report/experiments/EXP-009_plate_metric_ruler/figures/container_frustum_capacity.svg"
+    ]
+  },
+  "wall_clock_s": 1.328677737000021,
+  "train_config": "/agent/repos/nutrition/ml/configs/volume_v2_plate_ruler.yaml",
+  "neural_command": "cd ml && .venv/bin/python -m nutrition_ml.train_volume --config configs/volume_v2_plate_ruler.yaml --run-name exp009_plate_ruler"
+}

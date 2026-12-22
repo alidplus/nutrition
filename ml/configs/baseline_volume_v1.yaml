@@ -52,6 +52,7 @@ volume:
   max_views: 4
   p_single_view: 0.5
   target: vol1_visual_ml   # switch to vol3_real_ml to train on displacement volume
+  use_plate_ruler: false   # v1 checkpoints expect n_geo=14; EXP-009 opt-in appends metric-ruler features
 
 train:
   device: cuda

@@ -21,6 +21,7 @@ from tqdm import tqdm
 
 from ..config import ClassSpace
 from ..geometry import CX_OFFSET_INDEX, N_GEO, load_view
+from ..plate_ruler import METRIC_FEATURE_NAMES, extract_metric_features, load_container_tables
 
 MANIFEST_COLUMNS = ("dish_id", "image_path", "dish_mask_path", "food_mask_path",
                     "food_class", "plate_type", "volume_ml")
@@ -183,13 +184,18 @@ class MultiViewVolumeDataset(Dataset):
 
     def __init__(self, df: pd.DataFrame, img_size: int = 224, max_views: int = 4, mode: str = "random",
                  p_single: float = 0.5, augment: bool = False, crop_pad: float = 0.08,
-                 mask_threshold: int = 127, min_views: int = 1, use_cache: bool = True):
+                 mask_threshold: int = 127, min_views: int = 1, use_cache: bool = True,
+                 use_plate_ruler: bool = False, dishes_csv: str | Path | None = None):
         if mode not in ("random", "all", "single"):
             raise ValueError(mode)
         self.df = df.reset_index(drop=True)
         self.img_size, self.max_views, self.mode = img_size, max_views, mode
         self.p_single, self.augment = p_single, augment
         self.crop_pad, self.mask_threshold, self.use_cache = crop_pad, mask_threshold, use_cache
+        self.use_plate_ruler = bool(use_plate_ruler)
+        self.n_geo = N_GEO + (len(METRIC_FEATURE_NAMES) if self.use_plate_ruler else 0)
+        self._container_tables = load_container_tables(dishes_csv) if self.use_plate_ruler else None
+        self._ruler_cache: dict[tuple, np.ndarray] = {}
         groups = {str(d): sorted(int(i) for i in idx) for d, idx in self.df.groupby("dish_id", sort=True).indices.items()}
         self.groups = {d: v for d, v in groups.items() if len(v) >= min_views}
         self.dish_ids = sorted(self.groups)
@@ -212,8 +218,31 @@ class MultiViewVolumeDataset(Dataset):
     def __len__(self) -> int:
         return len(self.items)
 
+    def _ruler_features(self, row: pd.Series) -> np.ndarray:
+        key = (str(row.get("dish_mask_path", "")), str(row.get("food_mask_path", "")),
+               str(row.get("dish_id", "")), str(row.get("plate_type", "")))
+        hit = self._ruler_cache.get(key)
+        if hit is not None:
+            return hit
+        dish = cv2.imread(str(row["dish_mask_path"]), cv2.IMREAD_GRAYSCALE)
+        food = cv2.imread(str(row["food_mask_path"]), cv2.IMREAD_GRAYSCALE)
+        if dish is None or food is None:
+            feats = np.zeros(len(METRIC_FEATURE_NAMES), np.float32)
+        else:
+            feats, _, _ = extract_metric_features(
+                dish, food, str(row["plate_type"]), dish_id=str(row["dish_id"]),
+                threshold=self.mask_threshold, tables=self._container_tables,
+            )
+        if self.use_cache:
+            self._ruler_cache[key] = feats
+        return feats
+
     def view(self, i: int) -> tuple[np.ndarray, np.ndarray]:
-        return get_view(self.df.iloc[i], self.img_size, self.crop_pad, self.mask_threshold, self.use_cache)
+        crop, feats = get_view(self.df.iloc[i], self.img_size, self.crop_pad, self.mask_threshold, self.use_cache)
+        if not self.use_plate_ruler:
+            return crop, feats
+        ruler = self._ruler_features(self.df.iloc[i])
+        return crop, np.concatenate([feats, ruler]).astype(np.float32)
 
     def precompute(self, desc: str = "caching views") -> None:
         """Decode + crop every photo once in the main process (shared with forked workers)."""
@@ -221,7 +250,7 @@ class MultiViewVolumeDataset(Dataset):
             self.view(i)
 
     def all_features(self) -> np.ndarray:
-        return np.stack([self.view(i)[1] for i in range(len(self.df))]) if len(self.df) else np.zeros((0, N_GEO), np.float32)
+        return np.stack([self.view(i)[1] for i in range(len(self.df))]) if len(self.df) else np.zeros((0, self.n_geo), np.float32)
 
     def _augment(self, img: np.ndarray, feats: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         feats = feats.copy()
@@ -248,7 +277,7 @@ class MultiViewVolumeDataset(Dataset):
             views = random.sample(pool, k)
         V, S = self.max_views, self.img_size
         images = np.zeros((V, 5, S, S), np.uint8)
-        geo = np.zeros((V, N_GEO), np.float32)
+        geo = np.zeros((V, self.n_geo), np.float32)
         view_mask = np.zeros(V, np.float32)
         food_idx = np.zeros(V, np.int64)
         plate_idx = np.zeros(V, np.int64)
