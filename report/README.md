@@ -24,6 +24,8 @@ Status on 2026-12-22 (EXP-010): the Depth Anything V2 Small height-feature ablat
 
 Status on 2026-12-22 (EXP-011): the neural Stage 2 model with plate-ruler + depth features finished on the laptop and was committed in `12d8566` (J-031, D-054, [experiments/EXP-011_neural_ruler_depth/README.md](experiments/EXP-011_neural_ruler_depth/README.md)). `exp011_neural_ruler_depth` is the current best held-out visual-volume score: primary MAE `24.82` mL (`24.819595336914062` mL), R² `0.917` (`0.9167272370816515`). K=1 MAE is `28.21` mL. EXP-010 Ridge stays stronger on `polo` and `gheymeh`. `GHORMEH-4` is excluded from `vol3` fitting only (`use_for_volume_real=0`); raw `vol3=115` is kept (D-055). Real volume (`vol3`) is still not computed in inference.
 
+Status on 2026-12-23 (EXP-012): EXP-011 neural (`24.82` mL) stays the official single-model best. An untuned 50/50 neural + Ridge blend reaches test primary MAE `21.39` mL, but the val-selected weight is `w*=0.00` and the gain is not significant on 11 test dishes (6/11 better, 95% CI `[-11.0, +4.5]` mL). This is a diversity finding pending K-fold CV or more test dishes (J-032, D-056, [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md)).
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -46,6 +48,7 @@ Status on 2026-12-22 (EXP-011): the neural Stage 2 model with plate-ruler + dept
 | EXP-009 plate-as-metric-ruler ablation (container mm, rim ellipse, Ridge, opt-in Stage 2) | [experiments/EXP-009_plate_metric_ruler/README.md](experiments/EXP-009_plate_metric_ruler/README.md) |
 | EXP-010 depth height-feature ablation (Depth Anything V2 Small, plate-rim plane, Ridge) | [experiments/EXP-010_depth_height_features/README.md](experiments/EXP-010_depth_height_features/README.md) |
 | EXP-011 neural Stage 2 with plate-ruler + depth features | [experiments/EXP-011_neural_ruler_depth/README.md](experiments/EXP-011_neural_ruler_depth/README.md) |
+| EXP-012 neural + Ridge blend (leakage-free) | [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -104,6 +107,8 @@ python exp009_figures.py           # redraw EXP-009 charts from the CSVs (does n
 python exp010_figures.py           # redraw EXP-010 charts from the CSVs (does not re-run models)
 # EXP-011: redraw from committed CSVs (does not re-run models):
 #   cd ml && .venv/bin/python -m nutrition_ml.exp011_neural_ruler_depth --mode figures --charts --seed 42
+# EXP-012: neural+Ridge blend (re-runs both models; needs laptop cache + EXP-011 best.pt):
+#   cd ml && uv run python scripts/experiments/exp012_neural_ridge_blend.py
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.

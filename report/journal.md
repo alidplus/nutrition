@@ -278,3 +278,8 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Privacy:** no photos, masks, weights, private provider columns or `report/private/` files were committed.
 - **Next:** measure a simple neural + Ridge ensemble; keep `vol3` conversion out of inference until it is explicitly implemented; do not drop test dishes. Re-apply D-055 if `dishes.csv` is rebuilt from `build_v1`.
 
+## J-032 - 2026-12-23 00:30 (Asia/Tehran) - EXP-012 neural+Ridge blend
+- **Objective:** test a leakage-free blend `w * EXP-011 neural + (1 - w) * EXP-010 Ridge`; choose weights on val only and treat the test sweep as diagnostic only.
+- **Reproduction:** test primary / K=1 MAE: Ridge `25.3972` / `29.1712` mL, Neural `24.8196` / `28.2111` mL (exact match to EXP-010/011).
+- **Result:** val-tuned global `w*=0.00` (= Ridge). The untuned 50/50 blend scores test primary `21.39` mL, K=1 `24.31` mL. Per-class val-tuned scores `21.21` mL (n_val = 3 per class, high variance). Against EXP-011 the 50/50 blend is 6/11 dishes better, mean `-3.43` mL, 95% CI `[-11.0, +4.5]`, p `1.0`. vol3 (PR #17 ratios, GHORMEH-4 excluded): 50/50 `20.59` mL vs Neural `25.22` mL.
+- **Record:** `experiments/EXP-012_neural_ridge_blend/README.md`. Decision D-056. Code `ml/scripts/experiments/exp012_neural_ridge_blend.py`.
