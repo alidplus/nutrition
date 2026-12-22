@@ -1,5 +1,16 @@
 {
-  "status": "missing_cache",
-  "cache_dir": "/agent/repos/nutrition/ml/cache/v1_640",
-  "note": "Benchmark needs ml/cache/v1_640/images. No timing is invented."
+  "status": "ok",
+  "backend": "dav2_small",
+  "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+  "output_kind": "disparity",
+  "n_timed": 20,
+  "sec_per_image": 0.1701442781500191,
+  "images_per_sec": 5.87736485101358,
+  "elapsed_s": 3.402885563000382,
+  "estimate_volume_split_2990_min": 8.478856527809285,
+  "estimate_annotated_cache_3693_min": 10.472380320133675,
+  "peak_vram_mib": 278.76318359375,
+  "device": "auto",
+  "limit": 20,
+  "note": "Timing estimate only. Official numbers need the laptop GTX 1050 and performance governor."
 }
