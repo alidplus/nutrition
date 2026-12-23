@@ -291,3 +291,11 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Result (test, random-averaged, K=1/2/3):** neural `25.25/25.44/24.57`, Ridge `26.94/27.37/26.87`, 50/50 `22.79/22.62/22.47` mL. Val: 50/50 `28.34/29.90/29.22`. Larger K stays flat. K=2 mixed-angle pairs beat same-angle pairs for neural and 50/50.
 - **Conclusion:** one photo is enough in practice (practical focus 1-3 photos). Decision D-057.
 - **Record:** `experiments/EXP-013_multiview_count/README.md`. Code `ml/scripts/experiments/exp013_multiview_count.py`. GTX 1050, 635 s.
+
+## J-034 - 2026-12-24 00:18 (Asia/Tehran) - EXP-014 / EXP-015 accuracy-ceiling code
+- **Objective:** add reproducible code for stronger depth models / higher-resolution depth (EXP-014) and a stronger Stage 2 backbone with 384–512 px crops (EXP-015). Keep all camera angles. Do not invent laptop metrics.
+- **Code:** `python -m nutrition_ml.exp014_stronger_depth`, `python -m nutrition_ml.exp015_stronger_stage2`, `configs/volume_v4_accuracy.yaml`. Depth registry adds `dav2_base`, `dav2_large` and a custom Hugging Face id. EXP-010 `dav2_small` 640 maps stay in `cache/depth/dav2_small/`. Stage 2 5-channel stems copy pretrained RGB weights and zero the two mask channels.
+- **Checks:** `cd ml && .venv/bin/python -m pytest` → **139 passed**. `--mode smoke` ran for both experiments on CPU without the v1 cache.
+- **Results:** no EXP-014 or EXP-015 MAE is recorded. This environment has no GTX 1050 and no `ml/cache/v1_640` / `v1_1024` / depth maps.
+- **Record:** `experiments/EXP-014_stronger_depth/README.md`, `experiments/EXP-015_stronger_stage2/README.md`. Decision D-058.
+- **Next:** on the VivoBook, run the README commands, then commit the measured CSVs. Do not replace EXP-011 as the official best until those numbers exist.
