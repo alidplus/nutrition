@@ -1,0 +1,16 @@
+experiment: EXP-013_multiview_count
+date: 2026-12-23
+seed: 42
+n_random_subsets: 20
+k_list: [1, 2, 3, 4, 6, 8, 12, 16, 24, all]
+practical_focus_k: [1, 2, 3]
+volume_target: vol1_visual_ml
+models:
+  neural: runs/volume/exp011_ruler_depth/best.pt (n_geo=48, training max_views=4)
+  ridge: geo14_plus_ruler_plus_depth_ridge (EXP-010, fit on train only, alpha 1.0)
+  blend50: 0.5 * neural + 0.5 * ridge (EXP-012, untuned)
+neural_k_gt_4: native attention pooling over all K views; chunked-4 average reported as variant
+protocols: [random_avg, evenly_spaced]
+bootstrap: dish-level, 5000 resamples
+vol3: train-only ratios, use_for_volume_real == 1 (GHORMEH-4 excluded)
+retraining: none

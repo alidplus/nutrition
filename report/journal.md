@@ -283,3 +283,11 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Reproduction:** test primary / K=1 MAE: Ridge `25.3972` / `29.1712` mL, Neural `24.8196` / `28.2111` mL (exact match to EXP-010/011).
 - **Result:** val-tuned global `w*=0.00` (= Ridge). The untuned 50/50 blend scores test primary `21.39` mL, K=1 `24.31` mL. Per-class val-tuned scores `21.21` mL (n_val = 3 per class, high variance). Against EXP-011 the 50/50 blend is 6/11 dishes better, mean `-3.43` mL, 95% CI `[-11.0, +4.5]`, p `1.0`. vol3 (PR #17 ratios, GHORMEH-4 excluded): 50/50 `20.59` mL vs Neural `25.22` mL.
 - **Record:** `experiments/EXP-012_neural_ridge_blend/README.md`. Decision D-056. Code `ml/scripts/experiments/exp012_neural_ridge_blend.py`.
+
+## J-033 - 2026-12-23 22:26 (Asia/Tehran) - EXP-013 multi-view photo count ablation
+- **Objective:** measure dish-level accuracy vs number of photos K (1, 2, 3, 4, 6, 8, 12, 16, 24, all) for EXP-011 neural, EXP-010 Ridge and the EXP-012 50/50 blend, without retraining. Up to 20 seeded random subsets plus 1 evenly-spaced subset per dish and K, seed 42.
+- **Photos per dish:** 39 for every test dish and for 11 of 12 val dishes; `ESTAMBOLI-10` has 36. All K values are supported by every dish.
+- **Sanity:** reproduced test primary `24.8196 / 25.3972 / 21.3916` and pooled k1 `28.2111 / 29.1712 / 24.3099`. Dish-level K=1 differs from pooled k1 because predictions are averaged within each dish first.
+- **Result (test, random-averaged, K=1/2/3):** neural `25.25/25.44/24.57`, Ridge `26.94/27.37/26.87`, 50/50 `22.79/22.62/22.47` mL. Val: 50/50 `28.34/29.90/29.22`. Larger K stays flat. K=2 mixed-angle pairs beat same-angle pairs for neural and 50/50.
+- **Conclusion:** one photo is enough in practice (practical focus 1-3 photos). Decision D-057.
+- **Record:** `experiments/EXP-013_multiview_count/README.md`. Code `ml/scripts/experiments/exp013_multiview_count.py`. GTX 1050, 635 s.

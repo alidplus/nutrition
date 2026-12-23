@@ -1,0 +1,9 @@
+check,value,expected,abs_diff
+test k1 pooled MAE neural (per-image forward),28.211139207675462,28.211139207675462,0.0
+"test k1 pooled MAE neural (padded to max_views=4, EXP-011 path)",28.211139207675462,28.211139207675462,0.0
+test k1 pooled MAE ridge,29.17116758262083,29.17116758262083,0.0
+test k1 pooled MAE 50/50,24.309902555736905,24.309902555736905,0.0
+test primary (K=4 evenly spaced) dish MAE neural,24.819595336914062,24.819595336914062,0.0
+test primary dish MAE neural vs EXP-011 path (max abs diff),0.0,0.0,0.0
+test primary dish MAE ridge,25.397233096036043,25.397233096036043,0.0
+test primary dish MAE 50/50,21.39157399264249,21.39157399264249,0.0

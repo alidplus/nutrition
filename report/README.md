@@ -26,6 +26,8 @@ Status on 2026-12-22 (EXP-011): the neural Stage 2 model with plate-ruler + dept
 
 Status on 2026-12-23 (EXP-012): EXP-011 neural (`24.82` mL) stays the official single-model best. An untuned 50/50 neural + Ridge blend reaches test primary MAE `21.39` mL, but the val-selected weight is `w*=0.00` and the gain is not significant on 11 test dishes (6/11 better, 95% CI `[-11.0, +4.5]` mL). This is a diversity finding pending K-fold CV or more test dishes (J-032, D-056, [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md)).
 
+Status on 2026-12-23 (EXP-013): using 2 or 3 photos instead of 1 does not measurably change dish MAE (test 50/50 `22.79` / `22.62` / `22.47` mL at K=1/2/3), and more photos stay flat. One photo is enough in practice (J-033, D-057).
+
 ## Index
 | Record | File / folder |
 |---|---|
@@ -49,6 +51,7 @@ Status on 2026-12-23 (EXP-012): EXP-011 neural (`24.82` mL) stays the official s
 | EXP-010 depth height-feature ablation (Depth Anything V2 Small, plate-rim plane, Ridge) | [experiments/EXP-010_depth_height_features/README.md](experiments/EXP-010_depth_height_features/README.md) |
 | EXP-011 neural Stage 2 with plate-ruler + depth features | [experiments/EXP-011_neural_ruler_depth/README.md](experiments/EXP-011_neural_ruler_depth/README.md) |
 | EXP-012 neural + Ridge blend (leakage-free) | [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md) |
+| EXP-013 multi-view photo count ablation | [experiments/EXP-013_multiview_count/README.md](experiments/EXP-013_multiview_count/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |
@@ -109,6 +112,8 @@ python exp010_figures.py           # redraw EXP-010 charts from the CSVs (does n
 #   cd ml && .venv/bin/python -m nutrition_ml.exp011_neural_ruler_depth --mode figures --charts --seed 42
 # EXP-012: neural+Ridge blend (re-runs both models; needs laptop cache + EXP-011 best.pt):
 #   cd ml && uv run python scripts/experiments/exp012_neural_ridge_blend.py
+# EXP-013: multi-view photo count (re-runs both models; needs laptop cache + EXP-011 best.pt):
+#   cd ml && uv run python scripts/experiments/exp013_multiview_count.py
 python build_report_assets.py      # curated figures/tables + workbook.xlsx
 ```
 Figures never need hand editing; to change a chart edit the script and re-run. Official latency/train-step figures use the `performance` raw files; `*_raw_powersave.csv` is kept for the comparison figure.

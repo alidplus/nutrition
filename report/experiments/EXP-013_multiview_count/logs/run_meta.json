@@ -1,0 +1,27 @@
+{
+ "experiment": "EXP-013_multiview_count",
+ "finished_tehran": "2026-12-23 22:23:15 (Asia/Tehran)",
+ "seed": 42,
+ "n_random_subsets": 20,
+ "k_list": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6",
+  "8",
+  "12",
+  "16",
+  "24",
+  "all"
+ ],
+ "volume_target": "vol1_visual_ml",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce GTX 1050",
+ "python": "3.12.16",
+ "torch": "2.6.0+cu124",
+ "sklearn": "1.9.1",
+ "wall_clock_s": 634.9,
+ "neural_max_views_training": 4,
+ "neural_k_gt_4": "native attention pooling over all K views (extrapolation) plus chunked-4 average"
+}
