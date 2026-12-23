@@ -24,6 +24,7 @@ import numpy as np
 
 DAV2_SMALL_ID = "depth-anything/Depth-Anything-V2-Small-hf"
 DAV2_BASE_ID = "depth-anything/Depth-Anything-V2-Base-hf"
+DAV2_LARGE_ID = "depth-anything/Depth-Anything-V2-Large-hf"
 ANYDEPTH_REPO = "https://github.com/AIGeeksGroup/AnyDepth"
 ANYDEPTH_PAPER = "https://arxiv.org/abs/2601.02760"
 ANYDEPTH_WEIGHTS = {
@@ -34,8 +35,50 @@ ANYDEPTH_WEIGHTS = {
 BACKEND_ALIASES = {
     "dav2_small": DAV2_SMALL_ID,
     "dav2_base": DAV2_BASE_ID,
+    "dav2_large": DAV2_LARGE_ID,
     "anydepth": "anydepth",
 }
+
+HF_BACKEND_IDS = {
+    "dav2_small": DAV2_SMALL_ID,
+    "dav2_base": DAV2_BASE_ID,
+    "dav2_large": DAV2_LARGE_ID,
+}
+
+
+def list_registered_backends() -> tuple[str, ...]:
+    """Stable registry names. Custom Hugging Face ids are accepted separately."""
+    return ("dav2_small", "dav2_base", "dav2_large", "anydepth", "hf")
+
+
+def resolve_hf_model_id(name: str, model_id: str | None = None) -> str:
+    """Map a registry alias or a raw Hugging Face id to a model id."""
+    if model_id:
+        return str(model_id).strip()
+    key = str(name).strip()
+    lowered = key.lower().replace("-", "_")
+    if lowered in HF_BACKEND_IDS:
+        return HF_BACKEND_IDS[lowered]
+    if key in HF_BACKEND_IDS.values():
+        return key
+    if "/" in key:
+        return key
+    raise ValueError(
+        f"unknown depth backend {name!r}; use {', '.join(list_registered_backends())} "
+        "or a Hugging Face model id such as depth-anything/Depth-Anything-V2-Large-hf"
+    )
+
+
+def cache_backend_name(name: str, model_id: str | None = None) -> str:
+    """Filesystem-safe cache folder name for a backend or custom HF id."""
+    key = str(name).strip()
+    lowered = key.lower().replace("-", "_")
+    if lowered in {"dav2_small", "dav2_base", "dav2_large", "anydepth"}:
+        return lowered
+    resolved = model_id or (key if "/" in key else None)
+    if resolved:
+        return str(resolved).strip().replace("/", "_")
+    return lowered.replace("/", "_")
 
 ANYDEPTH_SETUP = f"""AnyDepth weights are not bundled with this repository.
 
@@ -89,7 +132,14 @@ class DepthAnythingV2Backend(DepthBackend):
     ) -> None:
         self.model_id = str(model_id)
         self.device_name = str(device)
-        self.name = name or ("dav2_base" if "Base" in self.model_id else "dav2_small")
+        if name:
+            self.name = name
+        elif "Large" in self.model_id:
+            self.name = "dav2_large"
+        elif "Base" in self.model_id:
+            self.name = "dav2_base"
+        else:
+            self.name = "dav2_small"
         # Document-verified: DAv2 relative checkpoints emit inverse depth / disparity.
         self.output_kind = "disparity"
         self._processor = None
@@ -221,6 +271,162 @@ class AnyDepthBackend(DepthBackend):
         return depth.astype(np.float32)
 
 
+def _is_cuda_oom(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    return "out of memory" in text or "cuda oom" in text or "cudnn_status_alloc_failed" in text
+
+
+def empty_cuda_cache() -> None:
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        return
+
+
+class SafeHFDepthBackend(DepthBackend):
+    """Hugging Face depth estimator with FP16/AMP, cache clearing, and 4 GB fallback.
+
+    Load order on CUDA: FP16/AMP on GPU, then FP32 on GPU, then CPU. A model that
+    does not fit in 4 GB raises only after those fallbacks fail, unless
+    `allow_cpu_fallback` is true (the default).
+    """
+
+    def __init__(
+        self,
+        model_id: str,
+        device: str = "auto",
+        name: str | None = None,
+        *,
+        amp: bool = True,
+        allow_cpu_fallback: bool = True,
+        output_kind: str = "disparity",
+    ) -> None:
+        self.model_id = str(model_id)
+        self.device_name = str(device)
+        self.name = name or cache_backend_name(model_id, model_id)
+        self.output_kind = str(output_kind)
+        self.amp = bool(amp)
+        self.allow_cpu_fallback = bool(allow_cpu_fallback)
+        self.load_dtype = "fp32"
+        self.fallback_reason: str | None = None
+        self._processor = None
+        self._model = None
+        self._device = None
+        self._torch = None
+
+    def _ensure_loaded(self) -> None:
+        if self._model is not None:
+            return
+        try:
+            from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+        except ImportError as exc:
+            raise ImportError(
+                "Hugging Face depth models need the `transformers` package. "
+                "On the laptop: cd ml && ~/.local/bin/uv sync --all-groups --group depth"
+            ) from exc
+        import torch
+
+        wanted = resolve_torch_device(self.device_name)
+        attempts: list[tuple[str, object, bool]] = []
+        if wanted.type == "cuda":
+            if self.amp:
+                attempts.append(("cuda_fp16", wanted, True))
+            attempts.append(("cuda_fp32", wanted, False))
+            if self.allow_cpu_fallback:
+                attempts.append(("cpu_fp32", torch.device("cpu"), False))
+        else:
+            attempts.append(("cpu_fp32", torch.device("cpu"), False))
+
+        last_error: BaseException | None = None
+        self._processor = AutoImageProcessor.from_pretrained(self.model_id)
+        for label, device, use_amp in attempts:
+            try:
+                empty_cuda_cache()
+                model = AutoModelForDepthEstimation.from_pretrained(self.model_id)
+                model.to(device)
+                if use_amp and device.type == "cuda":
+                    model.half()
+                    self.load_dtype = "fp16"
+                else:
+                    model.float()
+                    self.load_dtype = "fp32"
+                model.eval()
+                self._model = model
+                self._device = device
+                self._torch = torch
+                if label != attempts[0][0]:
+                    self.fallback_reason = f"loaded via {label} after earlier failure: {last_error}"
+                return
+            except Exception as exc:  # noqa: BLE001 - VRAM / dtype failures must fall through
+                last_error = exc
+                self._model = None
+                empty_cuda_cache()
+                if not (_is_cuda_oom(exc) or "half" in str(exc).lower() or device.type == "cuda"):
+                    if device.type != "cuda":
+                        raise
+        raise RuntimeError(
+            f"could not load depth model {self.model_id} on {wanted}: {last_error}"
+        ) from last_error
+
+    def predict(self, rgb_uint8: np.ndarray) -> np.ndarray:
+        self._ensure_loaded()
+        from PIL import Image
+
+        rgb = np.asarray(rgb_uint8)
+        if rgb.ndim != 3 or rgb.shape[2] != 3:
+            raise ValueError(f"expected HxWx3 RGB, got {rgb.shape}")
+        image = Image.fromarray(rgb.astype(np.uint8), mode="RGB")
+        inputs = self._processor(images=image, return_tensors="pt")
+        try:
+            return self._predict_loaded(rgb, inputs)
+        except Exception as exc:  # noqa: BLE001
+            if self._device is not None and self._device.type == "cuda" and _is_cuda_oom(exc):
+                empty_cuda_cache()
+                if not self.allow_cpu_fallback:
+                    raise RuntimeError(
+                        f"{self.name} ran out of 4 GB VRAM and CPU fallback is disabled"
+                    ) from exc
+                self.fallback_reason = f"predict OOM on CUDA, retrying CPU: {exc}"
+                self._model.to("cpu")
+                self._model.float()
+                self._device = self._torch.device("cpu")
+                self.load_dtype = "fp32"
+                empty_cuda_cache()
+                return self._predict_loaded(rgb, inputs)
+            raise
+        finally:
+            empty_cuda_cache()
+
+    def _predict_loaded(self, rgb: np.ndarray, inputs: dict) -> np.ndarray:
+        torch = self._torch
+        device = self._device
+        moved = {}
+        for key, value in inputs.items():
+            tensor = value.to(device)
+            if self.load_dtype == "fp16" and tensor.is_floating_point():
+                tensor = tensor.half()
+            moved[key] = tensor
+        amp_on = bool(self.amp and device.type == "cuda")
+        with torch.no_grad():
+            with torch.amp.autocast(device_type=device.type, dtype=torch.float16, enabled=amp_on):
+                outputs = self._model(**moved)
+        predicted = outputs.predicted_depth
+        if predicted.ndim == 2:
+            predicted = predicted.unsqueeze(0)
+        interpolated = torch.nn.functional.interpolate(
+            predicted.unsqueeze(1).float(),
+            size=rgb.shape[:2],
+            mode="bicubic",
+            align_corners=False,
+        )
+        depth = interpolated.squeeze().detach().float().cpu().numpy().astype(np.float32)
+        if depth.shape != rgb.shape[:2]:
+            raise RuntimeError(f"depth shape {depth.shape} != image shape {rgb.shape[:2]}")
+        return depth
+
+
 def build_backend(
     name: str,
     *,
@@ -229,20 +435,47 @@ def build_backend(
     anydepth_checkpoint: str | Path | None = None,
     anydepth_variant: str = "dav2_sdt_vitb",
     model_id: str | None = None,
+    safe: bool = False,
+    amp: bool = True,
+    allow_cpu_fallback: bool = True,
+    output_kind: str = "disparity",
 ) -> DepthBackend:
-    key = str(name).strip().lower()
-    if key in {"dav2_small", "dav2-small", DAV2_SMALL_ID}:
-        return DepthAnythingV2Backend(model_id=model_id or DAV2_SMALL_ID, device=device, name="dav2_small")
-    if key in {"dav2_base", "dav2-base", DAV2_BASE_ID}:
-        return DepthAnythingV2Backend(model_id=model_id or DAV2_BASE_ID, device=device, name="dav2_base")
-    if key in {"anydepth", "any_depth"}:
+    key = str(name).strip()
+    lowered = key.lower().replace("-", "_")
+    if lowered in {"anydepth", "any_depth"}:
         return AnyDepthBackend(
             repo_dir=anydepth_repo,
             checkpoint_path=anydepth_checkpoint,
             variant=anydepth_variant,
             device=device,
         )
-    raise ValueError(f"unknown depth backend {name!r}; use dav2_small, dav2_base, or anydepth")
+    hf_id = None
+    cache_name = None
+    if lowered in {"dav2_small", "dav2_base", "dav2_large"}:
+        hf_id = model_id or HF_BACKEND_IDS[lowered]
+        cache_name = lowered
+    elif lowered in {DAV2_SMALL_ID, DAV2_BASE_ID, DAV2_LARGE_ID}:
+        hf_id = key
+        cache_name = cache_backend_name(key)
+    elif lowered == "hf" or model_id or "/" in key:
+        hf_id = resolve_hf_model_id(key if lowered != "hf" else (model_id or ""), model_id=model_id)
+        cache_name = cache_backend_name(hf_id, hf_id)
+    if hf_id is None:
+        raise ValueError(
+            f"unknown depth backend {name!r}; use dav2_small, dav2_base, dav2_large, anydepth, "
+            "hf, or a Hugging Face model id"
+        )
+    if safe or lowered in {"dav2_large", "hf"} or (model_id and lowered not in {"dav2_small", "dav2_base"}):
+        return SafeHFDepthBackend(
+            model_id=hf_id,
+            device=device,
+            name=cache_name,
+            amp=amp,
+            allow_cpu_fallback=allow_cpu_fallback,
+            output_kind=output_kind,
+        )
+    # EXP-010 path: keep the original Small/Base loader unchanged.
+    return DepthAnythingV2Backend(model_id=hf_id, device=device, name=cache_name)
 
 
 def time_backend(backend: DepthBackend, images: list[np.ndarray], warmup: int = 1) -> dict:
