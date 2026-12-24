@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "backend": "dav2_base",
+  "model_id": "depth-anything/Depth-Anything-V2-Base-hf",
+  "cache_dir": "/home/ali/www/nutrition-ai/ml/cache/v1_640",
+  "input_hw": [
+    480,
+    640
+  ],
+  "depth_hw": [
+    480,
+    640
+  ],
+  "load_dtype": "fp16",
+  "fallback_reason": null,
+  "peak_vram_mib": 587.0849609375,
+  "device": "auto"
+}

@@ -1,0 +1,92 @@
+{
+  "dav2_small_v1_640": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 0.1801,
+    "mean_s_per_image": 0.1811,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 277.9,
+    "peak_vram_reserved_mib": 382.0,
+    "est_full_extract_min_2990": 9.0
+  },
+  "dav2_base_v1_640": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 0.6099,
+    "mean_s_per_image": 0.6105,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 684.9,
+    "peak_vram_reserved_mib": 852.0,
+    "est_full_extract_min_2990": 30.4
+  },
+  "dav2_large_v1_640": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 2.0035,
+    "mean_s_per_image": 2.0013,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 1879.9,
+    "peak_vram_reserved_mib": 2216.0,
+    "est_full_extract_min_2990": 99.8
+  },
+  "dav2_small_v1_1024": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 0.2003,
+    "mean_s_per_image": 0.2011,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 278.7,
+    "peak_vram_reserved_mib": 382.0,
+    "est_full_extract_min_2990": 10.0
+  },
+  "dav2_base_v1_1024": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 0.7034,
+    "mean_s_per_image": 0.718,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 684.9,
+    "peak_vram_reserved_mib": 852.0,
+    "est_full_extract_min_2990": 35.1
+  },
+  "dav2_large_v1_1024": {
+    "device": "cuda",
+    "dtype": "fp32",
+    "fallback": null,
+    "model_input_hw": [
+      518,
+      686
+    ],
+    "median_s_per_image": 2.1493,
+    "mean_s_per_image": 2.1699,
+    "n_timed": 11,
+    "peak_vram_alloc_mib": 1879.9,
+    "peak_vram_reserved_mib": 2216.0,
+    "est_full_extract_min_2990": 107.1
+  }
+}

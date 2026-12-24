@@ -1,0 +1,5 @@
+backend,cache_size,baseline_backend,baseline_cache_size,model,eval_unit,view_mode,n_dishes,n_candidate_better,n_candidate_worse,n_tie,mean_abs_err_diff_ml,boot95_lo_ml,boot95_hi_ml,bootstrap_n,bootstrap_seed,sign_test_p_two_sided,wilcoxon_p_two_sided,volume_kind
+dav2_base_640,640,dav2_small,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,9,2,0,-2.3121715892444956,-4.328405657681551,-0.3770227345553327,10000,42,0.0654296875,0.0419921875,vol1_visual_ml
+dav2_large_640,640,dav2_small,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,10,1,0,-1.6349591341885654,-4.5934809424660425,2.5859249895269216,10000,42,0.01171875,0.0537109375,vol1_visual_ml
+dav2_small_1024,1024,dav2_small,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,7,4,0,-0.34547354958274146,-0.8169402295892888,0.12294198816472832,10000,42,0.548828125,0.2060546875,vol1_visual_ml
+dav2_base_1024,1024,dav2_small,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,9,2,0,-2.3278430591930044,-4.867069591175426,0.1486604863947088,10000,42,0.0654296875,0.0419921875,vol1_visual_ml

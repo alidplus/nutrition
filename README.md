@@ -2,7 +2,7 @@
 
 Food detection and **volume (mL)** estimation from one or several photos, with later versions adding weight and nutrition. v1 targets four Iranian foods (polo, ghormeh, gheymeh, estamboli) on six known plate types, and exports a single fast ONNX graph.
 
-Status: research prototype. Infrastructure, a Nutrition5k audit and pipeline smoke tests are done. **No model has been trained yet**, and the project's own v1 dataset (private) has not been received.
+Status: research prototype. The v1 dataset (private) was received and organized, and the Stage 1 segmentation and Stage 2 volume models are trained, evaluated on a held-out test set and exported to ONNX. The current best single model for visual volume is the neural Stage 2 model with plate-ruler and depth features (EXP-011, test primary MAE 24.82 mL, R² 0.917). Later experiments tested a neural + Ridge blend (EXP-012: untuned 50/50 blend 21.39 mL on 11 test dishes, not significant, so not adopted as the new best) and found that one photo per dish is enough (EXP-013). EXP-014 tested stronger depth models: Depth Anything V2 Base depth lowers the Ridge test dish primary MAE from 25.40 mL (Small) to 23.07 mL, while 1024 px inputs give no measurable gain. EXP-015 (stronger Stage 2 backbone, 384–512 px crops) code is in the repository; full training is pending. See [`report/README.md`](report/README.md) for the dated status history and every experiment.
 
 - `ml/` - training and export code (Python, uv), including the local job queue. See `ml/README.md`.
 - `dashboard/` - local React screen for that queue. `scripts/dev_dashboard.sh` starts the real queue; pass `--demo` for simulated jobs on a separate database.

@@ -1,0 +1,45 @@
+Volume is visual volume (vol1_visual_ml). Real volume (vol3) is not computed: the repository does not implement the class-dependent vol3/vol1 conversion.
+EXP-014 mode=extract backend=dav2_large device=cuda seed=42
+Loading weights:   0%|          | 0/503 [00:00<?, ?it/s]Loading weights:  41%|████▏     | 208/503 [00:00<00:00, 2078.16it/s]Loading weights:  83%|████████▎ | 416/503 [00:00<00:00, 1146.91it/s]Loading weights: 100%|██████████| 503/503 [00:00<00:00, 1168.43it/s]
+extract 50/2990 wrote=50 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 100/2990 wrote=100 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 150/2990 wrote=150 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 200/2990 wrote=200 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 250/2990 wrote=250 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 300/2990 wrote=300 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 350/2990 wrote=350 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 400/2990 wrote=400 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 450/2990 wrote=450 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 500/2990 wrote=500 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 550/2990 wrote=550 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 600/2990 wrote=600 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 650/2990 wrote=650 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 700/2990 wrote=700 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 750/2990 wrote=750 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 800/2990 wrote=800 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 850/2990 wrote=850 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 900/2990 wrote=900 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 950/2990 wrote=950 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1000/2990 wrote=1000 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1050/2990 wrote=1050 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1100/2990 wrote=1100 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1150/2990 wrote=1150 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1200/2990 wrote=1200 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1250/2990 wrote=1250 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1300/2990 wrote=1300 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1350/2990 wrote=1350 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1400/2990 wrote=1400 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1450/2990 wrote=1450 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1500/2990 wrote=1500 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1550/2990 wrote=1550 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1600/2990 wrote=1600 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1650/2990 wrote=1650 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1700/2990 wrote=1700 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1750/2990 wrote=1750 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1800/2990 wrote=1800 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1850/2990 wrote=1850 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1900/2990 wrote=1900 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 1950/2990 wrote=1950 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 2000/2990 wrote=2000 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 2050/2990 wrote=2050 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125
+extract 2100/2990 wrote=2100 skipped=0 missing=0 failed=0 peak_vram_mib=1881.3486328125

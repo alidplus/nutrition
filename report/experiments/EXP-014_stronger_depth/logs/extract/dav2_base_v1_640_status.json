@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "backend": "dav2_base_640",
+  "cache_size": 640,
+  "output_kind": "disparity",
+  "n_rows": 2990,
+  "n_wrote": 2990,
+  "n_skipped": 0,
+  "n_missing_images": 0,
+  "n_failed": 0,
+  "depth_cache": "/home/ali/www/nutrition-ai/ml/cache/depth/dav2_base_640",
+  "load_dtype": "fp32",
+  "fallback_reason": null,
+  "peak_vram_mib": 684.36767578125,
+  "wall_clock_s": 2531.191414054001
+}

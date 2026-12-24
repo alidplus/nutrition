@@ -299,3 +299,15 @@ Chronological record. Times are Asia/Tehran (UTC+3:30). Entries for 2026-12-02 w
 - **Results:** no EXP-014 or EXP-015 MAE is recorded. This environment has no GTX 1050 and no `ml/cache/v1_640` / `v1_1024` / depth maps.
 - **Record:** `experiments/EXP-014_stronger_depth/README.md`, `experiments/EXP-015_stronger_stage2/README.md`. Decision D-058.
 - **Next:** on the VivoBook, run the README commands, then commit the measured CSVs. Do not replace EXP-011 as the official best until those numbers exist.
+
+## J-035 - 2026-12-24 15:30 (Asia/Tehran) - EXP-014 stronger depth benchmark, laptop results
+- **Objective:** measure whether Depth Anything V2 Base / Large, or depth from the 1024 px cache, lowers the EXP-010 Ridge visual-volume error versus `dav2_small` 640 on the same grouped v1 split.
+- **Extraction:** five caches complete, 2,990/2,990 maps each, 0 failed: `dav2_small` (EXP-010), `dav2_small_1024` (1,237 s), `dav2_base_640` (2,531 s), `dav2_base_1024` (2,593 s), `dav2_large_640` (several sessions; interrupted twice by sudden laptop restarts, resumed). 29 zero-byte `dav2_large_640` files left by the restarts were re-extracted (29 written, 0 failed). Final check: 0 zero-byte, 0 unreadable files in all five caches. `dav2_large_1024` was not extracted. Daytime sessions ran under the dual-sensor thermal watchdog (GPU and CPU Tctl).
+- **Command:** `cd ml && .venv/bin/python -m nutrition_ml.exp014_stronger_depth --mode compare --compare-backends dav2_small,dav2_base,dav2_large --compare-cache-dirs cache/v1_640,cache/v1_1024 --charts --device auto --seed 42 --no-amp` (14:35–15:03, 1,673 s including cooldown pauses). Code commit `05e8eda`, GTX 1050, FP32.
+- **Result (test, dish primary MAE / K=1 MAE / dish R²):** `dav2_small` 640 `25.397 / 29.171 / 0.911`; `dav2_small_1024` `25.052 / 29.097 / 0.913`; `dav2_base_640` `23.085 / 28.229 / 0.927`; `dav2_base_1024` `23.069 / 28.023 / 0.927`; `dav2_large_640` `23.762 / 27.250 / 0.928` mL. The baseline reproduces EXP-010 exactly. The runner scores the test split only; no validation metric is produced.
+- **Paired vs `dav2_small` 640 (11 dishes):** Base 640 −2.31 mL, 95% CI [−4.33, −0.38], Wilcoxon p 0.042, sign p 0.065 (9/11 better); Base 1024 −2.33 mL, CI [−4.87, +0.15], Wilcoxon p 0.042, sign p 0.065 (9/11); Large 640 −1.63 mL, CI [−4.59, +2.59], Wilcoxon p 0.054, sign p 0.012 (10/11); Small 1024 −0.35 mL, CI [−0.82, +0.12], Wilcoxon p 0.206.
+- **640 vs 1024:** Base 1024 − Base 640 = −0.016 mL, CI [−0.81, +0.77], Wilcoxon p 0.898. Large 640 − Base 640 = +0.68 mL, CI [−1.24, +3.42].
+- **Conclusion:** Depth Anything V2 Base is the winning depth backend; 1024 px input gives no measurable gain. The gain over Small is consistent (about 2.3 mL) but not conclusive on 11 dishes. Decision D-059.
+- **Record:** `experiments/EXP-014_stronger_depth/README.md`.
+- **Next:** EXP-015 (ConvNeXt-Tiny Stage 2, 384–512 px crops) with Base depth; runtime/VRAM estimate measured separately.
+

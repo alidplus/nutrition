@@ -1,0 +1,5 @@
+{
+  "status": "missing_depth_cache",
+  "backend": "dav2_large_1024",
+  "note": "Tabular depth ablation needs readable cache masks and cached depth maps."
+}

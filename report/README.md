@@ -28,7 +28,9 @@ Status on 2026-12-23 (EXP-012): EXP-011 neural (`24.82` mL) stays the official s
 
 Status on 2026-12-23 (EXP-013): using 2 or 3 photos instead of 1 does not measurably change dish MAE (test 50/50 `22.79` / `22.62` / `22.47` mL at K=1/2/3), and more photos stay flat. One photo is enough in practice (J-033, D-057).
 
-Status on 2026-12-24 (EXP-014 / EXP-015): code for stronger depth models and a stronger Stage 2 backbone is in the repository (J-034, D-058). Laptop MAE numbers are not recorded yet. EXP-011 remains the official single-model best.
+Status on 2026-12-24 (EXP-014 / EXP-015): code for stronger depth models and a stronger Stage 2 backbone is in the repository (J-034, D-058).
+
+Status on 2026-12-24 (EXP-014 results): the stronger-depth benchmark finished on the laptop (J-035, D-059, [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md)). With the EXP-010 Ridge protocol, Depth Anything V2 Base depth lowers test dish primary MAE from `25.40` mL (`dav2_small` 640) to `23.07` mL (`dav2_base_1024`) and `23.09` mL (`dav2_base_640`); Large 640 scores `23.76` mL. The 1024 px input gives no measurable gain. EXP-015 laptop training is still pending.
 
 ## Index
 | Record | File / folder |
@@ -54,7 +56,7 @@ Status on 2026-12-24 (EXP-014 / EXP-015): code for stronger depth models and a s
 | EXP-011 neural Stage 2 with plate-ruler + depth features | [experiments/EXP-011_neural_ruler_depth/README.md](experiments/EXP-011_neural_ruler_depth/README.md) |
 | EXP-012 neural + Ridge blend (leakage-free) | [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md) |
 | EXP-013 multi-view photo count ablation | [experiments/EXP-013_multiview_count/README.md](experiments/EXP-013_multiview_count/README.md) |
-| EXP-014 stronger depth models and higher-resolution depth (laptop run pending) | [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md) |
+| EXP-014 stronger depth models and higher-resolution depth (laptop results recorded) | [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md) |
 | EXP-015 stronger Stage 2 backbone and 384–512 px crops (laptop run pending) | [experiments/EXP-015_stronger_stage2/README.md](experiments/EXP-015_stronger_stage2/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |

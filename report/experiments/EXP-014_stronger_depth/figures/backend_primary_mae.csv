@@ -1,0 +1,6 @@
+backend,cache_size,model,eval_unit,view_mode,n,n_dishes,mae_ml,rmse_ml,mape_pct,pct_mae,bias_ml,r2,fit_split,eval_split,volume_kind,status,label
+dav2_small,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,11,25.397233096036043,28.871373366984262,10.692769873233313,8.730298876762388,7.562526009299538,0.9110579363213467,train,test,vol1_visual_ml,ok,dav2_small
+dav2_base_640,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,11,23.085061506791547,26.205247386091884,9.529496346169388,7.935489892959594,5.744074734774503,0.9267261782552739,train,test,vol1_visual_ml,ok,dav2_base_640
+dav2_large_640,640,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,11,23.76227396184748,26.050884567176002,9.677722237971498,8.16828167438507,5.10340707952326,0.927586879193464,train,test,vol1_visual_ml,ok,dav2_large_640
+dav2_small_1024,1024,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,11,25.0517595464533,28.563175990201227,10.534619939575231,8.611542344093321,7.6960508173162285,0.912946686296021,train,test,vol1_visual_ml,ok,dav2_small_1024
+dav2_base_1024,1024,geo14_plus_ruler_plus_depth_ridge,dish,primary_evenly_spaced,11,11,23.06939003684304,26.107687152372236,9.530780371760438,7.930102825164793,5.806006691672585,0.9272707489047767,train,test,vol1_visual_ml,ok,dav2_base_1024
