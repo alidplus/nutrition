@@ -32,6 +32,17 @@ def _save(fig, fig_dir: Path, name: str, written: list[Path]) -> None:
     plt.close(fig)
 
 
+def _summary_label(row) -> str:
+    """Bar label for one neural_stage2_summary.csv row, derived from eval_unit / view_mode."""
+    unit = str(row.get("eval_unit", "")).strip().lower()
+    mode = str(row.get("view_mode", "")).strip().lower()
+    if unit == "dish" or mode.startswith("primary"):
+        return "EXP-015 dish\n(primary, evenly spaced)"
+    if mode == "k1":
+        return "EXP-015 K=1\n(single photo, per image)"
+    return f"EXP-015 {unit or 'row'} ({mode})" if mode else f"EXP-015 {unit or 'row'}"
+
+
 def generate_figures(out_dir: str | Path) -> list[Path]:
     out_dir = Path(out_dir)
     data, fig_dir = out_dir / "data", out_dir / "figures"
@@ -44,7 +55,12 @@ def generate_figures(out_dir: str | Path) -> list[Path]:
         dish = df[df["eval_unit"] == "dish"] if "eval_unit" in df.columns else df
         if not dish.empty:
             fig, ax = plt.subplots(figsize=(6.4, 4.2))
-            ax.bar(["EXP-015 dish", "EXP-015 K=1"][: len(df)], df["mae_ml"], color=COLORS.get("ours", "#1f77b4"))
+            # Label each bar from its own row, not from its position: the summary CSV
+            # lists the image-level K=1 row before the dish-level primary row.
+            labels = [_summary_label(row) for _, row in df.iterrows()]
+            bars = ax.bar(labels, df["mae_ml"], color=COLORS.get("ours", "#1f77b4"))
+            ax.bar_label(bars, fmt="%.2f mL", padding=3)
+            ax.set_ylim(0, float(df["mae_ml"].max()) * 1.15)
             ax.set_ylabel("MAE (mL)")
             ax.set_title("EXP-015 visual-volume MAE")
             fig.tight_layout()

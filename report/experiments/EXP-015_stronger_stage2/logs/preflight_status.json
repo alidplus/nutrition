@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "fits": true,
+  "device": "cuda",
+  "amp": false,
+  "batch_size": 2,
+  "max_views": 4,
+  "crop_size": 512,
+  "backbone": "convnext_tiny",
+  "grad_checkpoint": true,
+  "peak_vram_mib": 1276.06201171875,
+  "note": "Preflight uses a dummy batch. Official VRAM numbers need the GTX 1050."
+}

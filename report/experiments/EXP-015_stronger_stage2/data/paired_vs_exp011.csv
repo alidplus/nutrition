@@ -1,0 +1,2 @@
+model,baseline_model,eval_unit,view_mode,n_dishes,n_candidate_better,n_candidate_worse,n_tie,mean_abs_err_diff_ml,boot95_lo_ml,boot95_hi_ml,bootstrap_n,bootstrap_seed,sign_test_p_two_sided,wilcoxon_p_two_sided,volume_kind
+exp015_stronger_stage2,exp011_neural_ruler_depth,dish,primary_evenly_spaced,11,4,7,0,7.367696588689631,-6.723072814941406,21.987954087690866,10000,42,0.548828125,0.365234375,vol1_visual_ml

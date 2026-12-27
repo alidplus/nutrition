@@ -1,0 +1,12 @@
+model,dish_id,food_class,plate_type,n_images,true_vol1_ml,pred_ml,err_ml,abs_err_ml,eval_unit,view_mode,volume_kind,n_geo,backbone,crop_size
+exp015_stronger_stage2,ESTAMBOLI-14,estamboli,rice_pink_plate,39,340.0,370.47119140625,30.47119140625,30.47119140625,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,ESTAMBOLI-21,estamboli,rice_black_plate,39,440.0,430.5386657714844,-9.461334228515625,9.461334228515625,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,ESTAMBOLI-4,estamboli,rice_gray_plate,39,250.0,305.16058349609375,55.16058349609375,55.16058349609375,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,GHEIMEH-11,gheymeh,stew_pink_plate,39,220.0,191.8723602294922,-28.127639770507812,28.127639770507812,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,GHEIMEH-16,gheymeh,stew_gray_plate,39,270.0,280.8489685058594,10.848968505859375,10.848968505859375,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,GHEIMEH-21,gheymeh,stew_black_bowl,39,280.0,251.84217834472656,-28.157821655273438,28.157821655273438,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,GHORMEH-3,ghormeh,stew_black_bowl,39,140.0,177.9625244140625,37.9625244140625,37.9625244140625,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,GHORMEH-5,ghormeh,stew_pink_plate,39,160.0,206.26837158203125,46.26837158203125,46.26837158203125,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,POLO-13,polo,rice_gray_plate,39,410.0,431.0963134765625,21.0963134765625,21.0963134765625,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,POLO-17,polo,rice_pink_plate,39,420.0,409.48822021484375,-10.51177978515625,10.51177978515625,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512
+exp015_stronger_stage2,POLO-3,polo,rice_black_plate,39,270.0,345.9936828613281,75.99368286132812,75.99368286132812,dish,primary_evenly_spaced,vol1_visual_ml,48,convnext_tiny,512

@@ -30,7 +30,9 @@ Status on 2026-12-23 (EXP-013): using 2 or 3 photos instead of 1 does not measur
 
 Status on 2026-12-24 (EXP-014 / EXP-015): code for stronger depth models and a stronger Stage 2 backbone is in the repository (J-034, D-058).
 
-Status on 2026-12-24 (EXP-014 results): the stronger-depth benchmark finished on the laptop (J-035, D-059, [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md)). With the EXP-010 Ridge protocol, Depth Anything V2 Base depth lowers test dish primary MAE from `25.40` mL (`dav2_small` 640) to `23.07` mL (`dav2_base_1024`) and `23.09` mL (`dav2_base_640`); Large 640 scores `23.76` mL. The 1024 px input gives no measurable gain. EXP-015 laptop training is still pending.
+Status on 2026-12-24 (EXP-014 results): the stronger-depth benchmark finished on the laptop (J-035, D-059, [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md)). With the EXP-010 Ridge protocol, Depth Anything V2 Base depth lowers test dish primary MAE from `25.40` mL (`dav2_small` 640) to `23.07` mL (`dav2_base_1024`) and `23.09` mL (`dav2_base_640`); Large 640 scores `23.76` mL. The 1024 px input gives no measurable gain. EXP-015 laptop training was still pending at that date.
+
+Status on 2026-12-27 (EXP-015 results): the 512 px ConvNeXt-Tiny Stage 2 run with `dav2_base_1024` depth trained from 02:18 to 09:57 Asia/Tehran and stopped at epoch 46 of 60 when the laptop powered off; the saved checkpoint was then evaluated (J-036, D-060, [experiments/EXP-015_stronger_stage2/README.md](experiments/EXP-015_stronger_stage2/README.md)). Test dish primary MAE is `32.19` mL (K=1 `34.49` mL), worse than EXP-011 (`24.82` mL); EXP-015 was better on 4 of 11 test dishes. EXP-011 stays the official single-model best, and the next step is a change of strategy beyond larger end-to-end regressors on ~54 training dishes.
 
 ## Index
 | Record | File / folder |
@@ -57,7 +59,7 @@ Status on 2026-12-24 (EXP-014 results): the stronger-depth benchmark finished on
 | EXP-012 neural + Ridge blend (leakage-free) | [experiments/EXP-012_neural_ridge_blend/README.md](experiments/EXP-012_neural_ridge_blend/README.md) |
 | EXP-013 multi-view photo count ablation | [experiments/EXP-013_multiview_count/README.md](experiments/EXP-013_multiview_count/README.md) |
 | EXP-014 stronger depth models and higher-resolution depth (laptop results recorded) | [experiments/EXP-014_stronger_depth/README.md](experiments/EXP-014_stronger_depth/README.md) |
-| EXP-015 stronger Stage 2 backbone and 384–512 px crops (laptop run pending) | [experiments/EXP-015_stronger_stage2/README.md](experiments/EXP-015_stronger_stage2/README.md) |
+| EXP-015 stronger Stage 2 backbone and 384–512 px crops (laptop 512 px results recorded; negative result) | [experiments/EXP-015_stronger_stage2/README.md](experiments/EXP-015_stronger_stage2/README.md) |
 | Training queue and dashboard design | [design/training_engine_and_dashboard.md](design/training_engine_and_dashboard.md) |
 | Local pilot inference (testing API + UI) | [design/pilot_inference.md](design/pilot_inference.md) |
 | Curated report-ready figures (PNG+SVG+same-named CSV) | [figures/](figures/) (index: `figures/_figure_index.csv`) |

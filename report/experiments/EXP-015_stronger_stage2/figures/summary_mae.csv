@@ -1,0 +1,3 @@
+model,eval_unit,view_mode,n,n_dishes,mae_ml,rmse_ml,mape_pct,pct_mae,bias_ml,r2,fit_split,eval_split,volume_kind,status,n_geo,backbone,crop_size,depth_backend
+exp015_stronger_stage2,image,k1,429,11,34.48825610323108,42.40026378206929,14.326026015302812,11.855338035485682,20.84033982070176,0.8081731334889983,train,test,vol1_visual_ml,ok,48,convnext_tiny,512,dav2_base_1024
+exp015_stronger_stage2,dish,primary_evenly_spaced,11,11,32.187291925603695,37.749093595286425,13.805847319291944,11.06438159942627,18.32209639115767,0.8479503684839955,train,test,vol1_visual_ml,ok,48,convnext_tiny,512,dav2_base_1024

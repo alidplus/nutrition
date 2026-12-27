@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "n_geo": 48,
+  "k1_mae_ml": 34.48825610323108,
+  "primary_mae_ml": 32.187291925603695,
+  "paired_vs_exp011": {
+    "n_dishes": 11,
+    "n_candidate_better": 4,
+    "n_candidate_worse": 7,
+    "n_tie": 0,
+    "mean_abs_err_diff_ml": 7.367696588689631,
+    "boot95_lo_ml": -6.723072814941406,
+    "boot95_hi_ml": 21.987954087690866,
+    "bootstrap_n": 10000,
+    "bootstrap_seed": 42,
+    "bootstrap_unit": "dish",
+    "sign_test_p_two_sided": 0.548828125,
+    "wilcoxon_p_two_sided": 0.365234375
+  },
+  "volume_kind": "vol1_visual_ml",
+  "vol3_computed": false,
+  "checkpoint": "runs/volume/exp015_stronger_stage2/best.pt",
+  "exp011_committed_primary_mae_ml": 24.819595336914062
+}
